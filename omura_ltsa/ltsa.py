@@ -18,7 +18,7 @@ import hashlib
 import json
 import math
 import os
-from concurrent.futures import ProcessPoolExecutor, as_completed
+from concurrent.futures import FIRST_COMPLETED, ProcessPoolExecutor, wait
 from dataclasses import asdict, dataclass
 from pathlib import Path
 import re
@@ -463,17 +463,33 @@ def main(argv: list[str] | None = None) -> int:
     successes = []
     failures = []
     with ProcessPoolExecutor(max_workers=workers) as pool:
-        jobs = {pool.submit(process_file, str(path), options): path for path in files}
-        for future in as_completed(jobs):
-            path = jobs[future]
-            try:
-                result = future.result()
-                successes.append(result)
-                print(f"OK {path.name}: {result['candidate_count']} candidates, "
-                      f"{result['elapsed_seconds']}s{', resumed' if result.get('skipped') else ''}", flush=True)
-            except Exception as exc:
-                failures.append({"file": str(path), "error": str(exc)})
-                print(f"ERROR {path}: {exc}", file=sys.stderr, flush=True)
+        # Bounded outstanding futures: don't enqueue hundreds of thousands of
+        # recordings as separate Future objects and waste RAM on scheduler state.
+        iterator = iter(files)
+        pending = {}
+
+        def submit_up_to_limit() -> None:
+            while len(pending) < 2 * workers:
+                try:
+                    next_path = next(iterator)
+                except StopIteration:
+                    break
+                pending[pool.submit(process_file, str(next_path), options)] = next_path
+
+        submit_up_to_limit()
+        while pending:
+            completed, _ = wait(pending, return_when=FIRST_COMPLETED)
+            for future in completed:
+                path = pending.pop(future)
+                try:
+                    result = future.result()
+                    successes.append(result)
+                    print(f"OK {path.name}: {result['candidate_count']} candidates, "
+                          f"{result['elapsed_seconds']}s{', resumed' if result.get('skipped') else ''}", flush=True)
+                except Exception as exc:
+                    failures.append({"file": str(path), "error": str(exc)})
+                    print(f"ERROR {path}: {exc}", file=sys.stderr, flush=True)
+            submit_up_to_limit()
     consolidated = []
     for result in successes:
         with (Path(result["output"]) / "candidates.csv").open(newline="", encoding="utf-8") as f:
