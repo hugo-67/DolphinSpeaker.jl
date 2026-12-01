@@ -1,0 +1,13 @@
+[project]
+name = "omura-ltsa"
+version = "0.1.0"
+description = "Streaming 2 kHz LTSA screening of Omura's and Bryde's whale PAM recordings"
+requires-python = ">=3.11"
+dependencies = ["numpy>=1.26", "scipy>=1.12", "matplotlib>=3.8", "psutil>=5.9"]
+
+[project.optional-dependencies]
+gpu = ["cupy-cuda12x>=13.0"]
+
+[tool.uv]
+package = false
+
