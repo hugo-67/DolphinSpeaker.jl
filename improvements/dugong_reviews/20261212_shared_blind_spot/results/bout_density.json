@@ -1,0 +1,66 @@
+{
+  "budget10_W60": {
+    "threshold_alerts": 0,
+    "flagged_windows": 1902,
+    "false_windows": 1752,
+    "false_windows_per_hour": 14.207069296404082,
+    "total_windows": 7398,
+    "chirp_coverage": [
+      754,
+      834
+    ],
+    "trill_coverage": [
+      219,
+      240
+    ],
+    "review_reduction": 0.7429034874290349
+  },
+  "budget10_W300": {
+    "threshold_alerts": 0,
+    "flagged_windows": 491,
+    "false_windows": 394,
+    "false_windows_per_hour": 3.194968780127402,
+    "total_windows": 1478,
+    "chirp_coverage": [
+      814,
+      834
+    ],
+    "trill_coverage": [
+      217,
+      240
+    ],
+    "review_reduction": 0.6677943166441136
+  },
+  "budget50_W60": {
+    "threshold_alerts": 2,
+    "flagged_windows": 732,
+    "false_windows": 589,
+    "false_windows_per_hour": 4.776235054555939,
+    "total_windows": 7398,
+    "chirp_coverage": [
+      756,
+      834
+    ],
+    "trill_coverage": [
+      216,
+      240
+    ],
+    "review_reduction": 0.9010543390105434
+  },
+  "budget50_W300": {
+    "threshold_alerts": 2,
+    "flagged_windows": 501,
+    "false_windows": 415,
+    "false_windows_per_hour": 3.3652589942966293,
+    "total_windows": 1478,
+    "chirp_coverage": [
+      795,
+      834
+    ],
+    "trill_coverage": [
+      216,
+      240
+    ],
+    "review_reduction": 0.6610284167794316
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "normal_file_inference": {
+    "changed_alerts": 0,
+    "changed_subtypes": 0,
+    "max_abs_logit_difference": 0.0006473064422607422,
+    "max_abs_probability_difference": 4.980535599491409e-05,
+    "n_candidates": 2538,
+    "output_sha256": "8c5a854272ded0657497bdd321c3fd5802cc855c1bcde27b7bf7e42b25911a83",
+    "recording": "D1_080426/20260408_090547.flac"
+  },
+  "raven_recount": {
+    "ordinary": {
+      "f2": {
+        "joint_0.30": 340,
+        "joint_0.50": 301,
+        "time_0.30": 349,
+        "time_0.50": 309
+      },
+      "review_10": {
+        "joint_0.30": 132,
+        "joint_0.50": 116,
+        "time_0.30": 135,
+        "time_0.50": 119
+      }
+    },
+    "paired": {
+      "f2": {
+        "joint_0.30": 299,
+        "joint_0.50": 263,
+        "time_0.30": 306,
+        "time_0.50": 269
+      },
+      "review_10": {
+        "joint_0.30": 134,
+        "joint_0.50": 116,
+        "time_0.30": 135,
+        "time_0.50": 117
+      }
+    }
+  },
+  "reconstruction": {
+    "max_abs_mix_residual": 5.960464477539063e-08,
+    "output_sha256": "20862e8a5c07688b442970d3d575d78d2fd45cf48d8f759c7de7fba49d2da952",
+    "samples": 624000,
+    "start_sample": 1200000
+  },
+  "results_sha256": "42d62fcd012af44a2e8ca5a00f6c9573108c9691a2e0fe01160eb1cf6add2657",
+  "zero_frame_entry": "D1_120426/20260415_120000.flac"
+}

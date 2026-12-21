@@ -1,0 +1,49 @@
+{
+  "changed_files": [
+    "D1_080426/20260408_090547.flac"
+  ],
+  "conflicts": 52,
+  "context_changed": 27,
+  "features": {
+    "C": [
+      8529,
+      42
+    ],
+    "S": [
+      8529,
+      32
+    ],
+    "both63": [
+      8529,
+      63
+    ],
+    "displaced_refit": [
+      8529,
+      42
+    ],
+    "local31": [
+      8529,
+      31
+    ],
+    "simple": [
+      8529,
+      3
+    ]
+  },
+  "label_counts": {
+    "": 7306,
+    "ambiguous": 57,
+    "chirp": 798,
+    "conflict": 52,
+    "harmonic": 90,
+    "pulse": 7,
+    "trill": 195,
+    "whistle": 24
+  },
+  "removed": {
+    "chirp": 26,
+    "harmonic": 2,
+    "trill": 22,
+    "whistle": 2
+  }
+}

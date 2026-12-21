@@ -1,0 +1,10 @@
+{
+  "columns": [
+    "snr_db",
+    "level_db",
+    "fraction",
+    "phase_rad"
+  ],
+  "input": "67d412cc960f5ef7e397e8c978c2c403590093b5f824020ac8d785157f6e794f",
+  "output": "d40f04b8849e01a1bbf13bc4606f60a9df447fbd4067dff74ebf1968e6c3c3ca"
+}

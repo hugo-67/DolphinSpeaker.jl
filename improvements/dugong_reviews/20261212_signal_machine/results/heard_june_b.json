@@ -1,0 +1,163 @@
+{
+ "hours": 123.319,
+ "calls": 11108,
+ "references": {
+  "chirp": 834,
+  "trill": 240
+ },
+ "ear alone": {
+  "events": 11108,
+  "2/h": {
+   "chirp": 137,
+   "trill": 0,
+   "total": 137,
+   "reviewed": 247,
+   "found": {
+    "chirp": 137,
+    "trill": 0
+   }
+  },
+  "10/h": {
+   "chirp": 515,
+   "trill": 6,
+   "total": 521,
+   "reviewed": 1233,
+   "found": {
+    "chirp": 518,
+    "trill": 6
+   }
+  },
+  "50/h": {
+   "chirp": 733,
+   "trill": 191,
+   "total": 924,
+   "reviewed": 6166,
+   "found": {
+    "chirp": 743,
+    "trill": 221
+   }
+  },
+  "ceiling": {
+   "chirp": 738,
+   "trill": 193,
+   "total": 931,
+   "reviewed": 11108,
+   "found": {
+    "chirp": 748,
+    "trill": 223
+   }
+  }
+ },
+ "scrambled control": {
+  "0.1/h": {
+   "cut": 1.992013931274414,
+   "heard_per_hour": 13.8,
+   "chirp": 595,
+   "trill": 30
+  },
+  "0.5/h": {
+   "cut": 1.4634766578674316,
+   "heard_per_hour": 23.3,
+   "chirp": 691,
+   "trill": 124
+  },
+  "2/h": {
+   "cut": 1.0051681995391846,
+   "heard_per_hour": 38.1,
+   "chirp": 722,
+   "trill": 182
+  },
+  "10/h": {
+   "cut": 0.15033966302871704,
+   "heard_per_hour": 90.0,
+   "chirp": 738,
+   "trill": 193
+  }
+ },
+ "named by sound": {
+  "events": 11108,
+  "2/h": {
+   "chirp": 129,
+   "trill": 44,
+   "total": 173,
+   "reviewed": 247,
+   "found": {
+    "chirp": 132,
+    "trill": 54
+   }
+  },
+  "10/h": {
+   "chirp": 505,
+   "trill": 137,
+   "total": 642,
+   "reviewed": 1233,
+   "found": {
+    "chirp": 515,
+    "trill": 155
+   }
+  },
+  "50/h": {
+   "chirp": 734,
+   "trill": 193,
+   "total": 927,
+   "reviewed": 6166,
+   "found": {
+    "chirp": 744,
+    "trill": 223
+   }
+  },
+  "ceiling": {
+   "chirp": 738,
+   "trill": 193,
+   "total": 931,
+   "reviewed": 11108,
+   "found": {
+    "chirp": 748,
+    "trill": 223
+   }
+  }
+ },
+ "named by sound and company": {
+  "events": 11108,
+  "2/h": {
+   "chirp": 142,
+   "trill": 27,
+   "total": 169,
+   "reviewed": 247,
+   "found": {
+    "chirp": 145,
+    "trill": 33
+   }
+  },
+  "10/h": {
+   "chirp": 507,
+   "trill": 127,
+   "total": 634,
+   "reviewed": 1233,
+   "found": {
+    "chirp": 515,
+    "trill": 148
+   }
+  },
+  "50/h": {
+   "chirp": 736,
+   "trill": 193,
+   "total": 929,
+   "reviewed": 6166,
+   "found": {
+    "chirp": 746,
+    "trill": 223
+   }
+  },
+  "ceiling": {
+   "chirp": 738,
+   "trill": 193,
+   "total": 931,
+   "reviewed": 11108,
+   "found": {
+    "chirp": 748,
+    "trill": 223
+   }
+  }
+ }
+}

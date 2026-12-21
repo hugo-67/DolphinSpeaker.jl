@@ -1,0 +1,7 @@
+artifacts/
+__pycache__/
+# large and redrawn exactly by `reread.py draw` and `calibrate.py draw`
+results/blind_reread/*.png
+results/blind_calibration/*.png
+
+example/dugong_20260414_050954.flac

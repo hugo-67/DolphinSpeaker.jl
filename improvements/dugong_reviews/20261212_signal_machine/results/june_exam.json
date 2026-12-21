@@ -1,0 +1,160 @@
+{
+ "hours": 82.17,
+ "references": {
+  "chirp": 123,
+  "trill": 63
+ },
+ "frozen": {
+  "ear": "april_b.pt",
+  "ear_sha256": "7e7db9bca06698bc71b640ad069735be2fd6b3bd8267d504da5484b106ad0bb1",
+  "names_sha256": "33b0c8a13558f0801658af2472df77dc6a954dda2aaca83b60f2d685dc47639a",
+  "marks": 1041,
+  "april": "heard/april_b",
+  "june": "heard/april_b_on_june",
+  "june_calls_heard": 3540,
+  "june_scores_sha256": "ef3aceb5ee71fa27fb8cdf1e51a4e6c2ff8bf373cae2de11a92207555d4861ff",
+  "cuts": {
+   "10/h": 0.7916780197928548,
+   "24/h": -2.6027089115259328,
+   "40/h": -4.7626252717434365
+  }
+ },
+ "results": {
+  "frozen at April 10/h": {
+   "calls": 251,
+   "per_hour": 3.1,
+   "matched": {
+    "chirp": 81,
+    "trill": 32
+   },
+   "found": {
+    "chirp": 84,
+    "trill": 38
+   },
+   "recall": {
+    "chirp": 0.683,
+    "trill": 0.603
+   },
+   "unmatched": 138
+  },
+  "frozen at April 24/h": {
+   "calls": 923,
+   "per_hour": 11.2,
+   "matched": {
+    "chirp": 108,
+    "trill": 49
+   },
+   "found": {
+    "chirp": 115,
+    "trill": 61
+   },
+   "recall": {
+    "chirp": 0.935,
+    "trill": 0.968
+   },
+   "unmatched": 766
+  },
+  "frozen at April 40/h": {
+   "calls": 1863,
+   "per_hour": 22.7,
+   "matched": {
+    "chirp": 110,
+    "trill": 50
+   },
+   "found": {
+    "chirp": 117,
+    "trill": 62
+   },
+   "recall": {
+    "chirp": 0.951,
+    "trill": 0.984
+   },
+   "unmatched": 1703
+  },
+  "June top 2/h": {
+   "calls": 164,
+   "per_hour": 2.0,
+   "matched": {
+    "chirp": 70,
+    "trill": 25
+   },
+   "found": {
+    "chirp": 73,
+    "trill": 30
+   },
+   "recall": {
+    "chirp": 0.593,
+    "trill": 0.476
+   },
+   "unmatched": 69
+  },
+  "June top 7.3/h": {
+   "calls": 599,
+   "per_hour": 7.3,
+   "matched": {
+    "chirp": 103,
+    "trill": 47
+   },
+   "found": {
+    "chirp": 108,
+    "trill": 58
+   },
+   "recall": {
+    "chirp": 0.878,
+    "trill": 0.921
+   },
+   "unmatched": 449
+  },
+  "June top 10/h": {
+   "calls": 821,
+   "per_hour": 10.0,
+   "matched": {
+    "chirp": 108,
+    "trill": 48
+   },
+   "found": {
+    "chirp": 115,
+    "trill": 60
+   },
+   "recall": {
+    "chirp": 0.935,
+    "trill": 0.952
+   },
+   "unmatched": 665
+  },
+  "June top 24/h": {
+   "calls": 1972,
+   "per_hour": 24.0,
+   "matched": {
+    "chirp": 110,
+    "trill": 50
+   },
+   "found": {
+    "chirp": 117,
+    "trill": 62
+   },
+   "recall": {
+    "chirp": 0.951,
+    "trill": 0.984
+   },
+   "unmatched": 1812
+  },
+  "everything heard": {
+   "calls": 3540,
+   "per_hour": 43.1,
+   "matched": {
+    "chirp": 110,
+    "trill": 50
+   },
+   "found": {
+    "chirp": 117,
+    "trill": 62
+   },
+   "recall": {
+    "chirp": 0.951,
+    "trill": 0.984
+   },
+   "unmatched": 3380
+  }
+ }
+}

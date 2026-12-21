@@ -1,0 +1,9 @@
+{
+  "archive": {
+    "annotations.json": "ce7a499f9a6fa424f712d943c4c6bac3507869e240dbf2fba34041503dfb7f16",
+    "inventory.json": "89657bf0c9ead91b5accb3eb5336289157da0fc7e7c23c5f09122c1406764dfa",
+    "splits.json": "1b4c4ce85ab83a163d0b884834a79a4de3b876e6c666d131b3c56567134a845c"
+  },
+  "preparation_sha256": "77031c269313b46c80ecba305dfc50b5300868c59ae97025eed5717005316efa",
+  "protocol": "e1585aa3d707606adcb4a450b96dc360aef649afdb570d268a003e42d9d209d8"
+}

@@ -1,0 +1,118 @@
+{
+ "named_by_sound": {
+  "April 10": {
+   "found": 39,
+   "of": 62
+  },
+  "April 11": {
+   "found": 240,
+   "of": 385
+  },
+  "April 12": {
+   "found": 38,
+   "of": 46
+  },
+  "April 13": {
+   "found": 143,
+   "of": 172
+  },
+  "April 14": {
+   "found": 98,
+   "of": 145
+  },
+  "April 15": {
+   "found": 125,
+   "of": 185
+  },
+  "April 8": {
+   "found": 1,
+   "of": 1
+  },
+  "April 9": {
+   "found": 28,
+   "of": 78
+  },
+  "above 8 kHz": {
+   "found": 18,
+   "of": 47
+  },
+  "all": {
+   "found": 712,
+   "of": 1074
+  },
+  "chirp": {
+   "found": 557,
+   "of": 834
+  },
+  "faint": {
+   "found": 30,
+   "of": 106
+  },
+  "isolated (none within 10 s)": {
+   "found": 58,
+   "of": 88
+  },
+  "trill": {
+   "found": 155,
+   "of": 240
+  }
+ },
+ "named_by_sound_and_company": {
+  "April 10": {
+   "found": 26,
+   "of": 62
+  },
+  "April 11": {
+   "found": 271,
+   "of": 385
+  },
+  "April 12": {
+   "found": 36,
+   "of": 46
+  },
+  "April 13": {
+   "found": 147,
+   "of": 172
+  },
+  "April 14": {
+   "found": 96,
+   "of": 145
+  },
+  "April 15": {
+   "found": 130,
+   "of": 185
+  },
+  "April 8": {
+   "found": 1,
+   "of": 1
+  },
+  "April 9": {
+   "found": 22,
+   "of": 78
+  },
+  "above 8 kHz": {
+   "found": 16,
+   "of": 47
+  },
+  "all": {
+   "found": 729,
+   "of": 1074
+  },
+  "chirp": {
+   "found": 593,
+   "of": 834
+  },
+  "faint": {
+   "found": 27,
+   "of": 106
+  },
+  "isolated (none within 10 s)": {
+   "found": 42,
+   "of": 88
+  },
+  "trill": {
+   "found": 136,
+   "of": 240
+  }
+ }
+}

@@ -1,0 +1,18 @@
+{
+  "clips": [
+    {
+      "first_sample": 103608512,
+      "parent": 4581,
+      "recording": "D1_120426/20260412_150000.flac",
+      "samples": 78720
+    },
+    {
+      "first_sample": 43356352,
+      "parent": 4318,
+      "recording": "D1_120426/20260412_140000.flac",
+      "samples": 117376
+    }
+  ],
+  "gap_seconds": 0.6,
+  "peak_per_clip": 0.85
+}

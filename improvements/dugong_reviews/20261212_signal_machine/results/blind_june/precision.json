@@ -1,0 +1,40 @@
+{
+ "judged": {
+  "251-923": {
+   "call": 36,
+   "possible": 11,
+   "other": 20,
+   "none": 3
+  },
+  "0-251": {
+   "call": 27,
+   "other": 10,
+   "possible": 3
+  },
+  "scrambled": {
+   "none": 22,
+   "possible": 8
+  },
+  "annotated": {
+   "call": 20
+  }
+ },
+ "cumulative": {
+  "top 251": {
+   "clear": 0.832,
+   "clear_or_possible": 0.871,
+   "clear_90_percent": [
+    0.767,
+    0.896
+   ]
+  },
+  "top 923": {
+   "clear": 0.641,
+   "clear_or_possible": 0.753,
+   "clear_90_percent": [
+    0.576,
+    0.707
+   ]
+  }
+ }
+}

@@ -1,0 +1,36 @@
+{
+  "purpose": "Constructed illustration from existing reviewed cases. No performance measurement.",
+  "review_export_sha256": "c9e1517bb08b4d381e6fb18a73492ab98bf64c446f431adb34674bbd12d18e55",
+  "donor": "D1_080426/20260410_160000.flac",
+  "donor_id": "case-07",
+  "donor_samples": [
+    136180933,
+    136186372
+  ],
+  "band_hz": [
+    1485.13793945,
+    2618.70214844
+  ],
+  "recipient": "D1_120426/20260413_170000.flac",
+  "recipient_id": "case-08",
+  "recipient_samples": [
+    21491547,
+    21529947
+  ],
+  "insertion_samples": [
+    16480,
+    21919
+  ],
+  "stem_gain": 3.0432678906926918,
+  "relative_band_rms_db": 3,
+  "waveform_playback_gain": 3.6274538745387455,
+  "difference_identity_max_abs": 6.938893903907228e-18,
+  "sample_rate": 48000,
+  "audio_order": [
+    "recipient",
+    "recipient plus estimated chirp",
+    "recipient plus sham"
+  ],
+  "seconds_per_clip": 0.8,
+  "silence_seconds": 0.3
+}

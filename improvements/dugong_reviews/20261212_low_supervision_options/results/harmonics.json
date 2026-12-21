@@ -1,0 +1,367 @@
+{
+  "inputs": {
+    "annotations.json": "ce7a499f9a6fa424f712d943c4c6bac3507869e240dbf2fba34041503dfb7f16",
+    "inventory.json": "89657bf0c9ead91b5accb3eb5336289157da0fc7e7c23c5f09122c1406764dfa"
+  },
+  "queue_digest": "ff6fc53c208f6476aa53fdb947e7f8855d04dad1618e0ac434a042513fee5414",
+  "by_cohort": {
+    "reference": {
+      "all": {
+        "n": 1074,
+        "scored": 1037,
+        "files": 49,
+        "above_3db": 85,
+        "reversed_above_3db": 21,
+        "median_db": 0.5000845064542876,
+        "median_reversed_db": 0.16728416721883832
+      },
+      "by_ref_type": {
+        "chirp": {
+          "n": 834,
+          "scored": 800,
+          "files": 28,
+          "above_3db": 67,
+          "reversed_above_3db": 19,
+          "median_db": 0.45019188579471625,
+          "median_reversed_db": 0.19046422814857666
+        },
+        "trill": {
+          "n": 240,
+          "scored": 237,
+          "files": 42,
+          "above_3db": 18,
+          "reversed_above_3db": 2,
+          "median_db": 0.6138805812527162,
+          "median_reversed_db": 0.11228823706253088
+        }
+      },
+      "by_april_group": {
+        "A": {
+          "n": 186,
+          "scored": 179,
+          "files": 7,
+          "above_3db": 18,
+          "reversed_above_3db": 4,
+          "median_db": 0.6067147312098427,
+          "median_reversed_db": 0.195355408388993
+        },
+        "B": {
+          "n": 223,
+          "scored": 208,
+          "files": 16,
+          "above_3db": 10,
+          "reversed_above_3db": 5,
+          "median_db": 0.40414851016731745,
+          "median_reversed_db": 0.10740464145979067
+        },
+        "C": {
+          "n": 234,
+          "scored": 225,
+          "files": 17,
+          "above_3db": 25,
+          "reversed_above_3db": 7,
+          "median_db": 0.6133959698990035,
+          "median_reversed_db": 0.1768166199605412
+        },
+        "D": {
+          "n": 431,
+          "scored": 425,
+          "files": 9,
+          "above_3db": 32,
+          "reversed_above_3db": 5,
+          "median_db": 0.4700218998398977,
+          "median_reversed_db": 0.186973810809149
+        }
+      }
+    },
+    "joint": {
+      "all": {
+        "n": 371,
+        "scored": 368,
+        "files": 36,
+        "above_3db": 47,
+        "reversed_above_3db": 10,
+        "median_db": 0.9408978568586077,
+        "median_reversed_db": 0.1385259124536451
+      },
+      "by_ref_type": {
+        "chirp": {
+          "n": 264,
+          "scored": 262,
+          "files": 17,
+          "above_3db": 38,
+          "reversed_above_3db": 10,
+          "median_db": 0.9722737983409058,
+          "median_reversed_db": 0.15758158903264652
+        },
+        "trill": {
+          "n": 107,
+          "scored": 106,
+          "files": 29,
+          "above_3db": 9,
+          "reversed_above_3db": 0,
+          "median_db": 0.8664437073827478,
+          "median_reversed_db": 0.06752797874951733
+        }
+      },
+      "by_april_group": {
+        "A": {
+          "n": 62,
+          "scored": 61,
+          "files": 6,
+          "above_3db": 12,
+          "reversed_above_3db": 4,
+          "median_db": 1.2197668587630042,
+          "median_reversed_db": 0.18814177549890854
+        },
+        "B": {
+          "n": 32,
+          "scored": 31,
+          "files": 7,
+          "above_3db": 3,
+          "reversed_above_3db": 1,
+          "median_db": 0.68533028318677,
+          "median_reversed_db": -0.005995773230065282
+        },
+        "C": {
+          "n": 114,
+          "scored": 113,
+          "files": 15,
+          "above_3db": 19,
+          "reversed_above_3db": 3,
+          "median_db": 1.1489546690165522,
+          "median_reversed_db": 0.1304433943247556
+        },
+        "D": {
+          "n": 163,
+          "scored": 163,
+          "files": 8,
+          "above_3db": 13,
+          "reversed_above_3db": 2,
+          "median_db": 0.705527672941384,
+          "median_reversed_db": 0.17744103719151338
+        }
+      }
+    },
+    "time_only": {
+      "all": {
+        "n": 13,
+        "scored": 12,
+        "files": 4,
+        "above_3db": 1,
+        "reversed_above_3db": 0,
+        "median_db": 0.6920706236951033,
+        "median_reversed_db": -0.05147882022111805
+      },
+      "by_ref_type": {
+        "chirp": {
+          "n": 6,
+          "scored": 6,
+          "files": 2,
+          "above_3db": 1,
+          "reversed_above_3db": 0,
+          "median_db": 0.015245710264733425,
+          "median_reversed_db": -0.08762455409807846
+        },
+        "trill": {
+          "n": 7,
+          "scored": 6,
+          "files": 3,
+          "above_3db": 0,
+          "reversed_above_3db": 0,
+          "median_db": 1.3200108571255287,
+          "median_reversed_db": 0.0006170089781143417
+        }
+      },
+      "by_april_group": {
+        "A": {
+          "n": 0,
+          "scored": 0,
+          "files": 0,
+          "above_3db": 0,
+          "reversed_above_3db": 0,
+          "median_db": null,
+          "median_reversed_db": null
+        },
+        "B": {
+          "n": 0,
+          "scored": 0,
+          "files": 0,
+          "above_3db": 0,
+          "reversed_above_3db": 0,
+          "median_db": null,
+          "median_reversed_db": null
+        },
+        "C": {
+          "n": 5,
+          "scored": 5,
+          "files": 1,
+          "above_3db": 1,
+          "reversed_above_3db": 0,
+          "median_db": 1.6057586373305055,
+          "median_reversed_db": -0.05667723033998495
+        },
+        "D": {
+          "n": 8,
+          "scored": 7,
+          "files": 3,
+          "above_3db": 0,
+          "reversed_above_3db": 0,
+          "median_db": 0.4765095442579277,
+          "median_reversed_db": 0.057911248296213635
+        }
+      }
+    },
+    "near": {
+      "all": {
+        "n": 411,
+        "scored": 400,
+        "files": 28,
+        "above_3db": 79,
+        "reversed_above_3db": 9,
+        "median_db": 1.026537584950888,
+        "median_reversed_db": 0.17540752417359207
+      },
+      "by_ref_type": {},
+      "by_april_group": {
+        "A": {
+          "n": 40,
+          "scored": 40,
+          "files": 4,
+          "above_3db": 7,
+          "reversed_above_3db": 1,
+          "median_db": 1.032349382115288,
+          "median_reversed_db": 0.1798068030301374
+        },
+        "B": {
+          "n": 21,
+          "scored": 21,
+          "files": 6,
+          "above_3db": 0,
+          "reversed_above_3db": 1,
+          "median_db": 0.45537100581420686,
+          "median_reversed_db": 0.1797483169744023
+        },
+        "C": {
+          "n": 81,
+          "scored": 80,
+          "files": 9,
+          "above_3db": 11,
+          "reversed_above_3db": 0,
+          "median_db": 0.863949948233578,
+          "median_reversed_db": 0.058198077948185656
+        },
+        "D": {
+          "n": 269,
+          "scored": 259,
+          "files": 9,
+          "above_3db": 61,
+          "reversed_above_3db": 7,
+          "median_db": 1.1360228968165593,
+          "median_reversed_db": 0.19154744723642825
+        }
+      }
+    },
+    "distant": {
+      "all": {
+        "n": 438,
+        "scored": 385,
+        "files": 76,
+        "above_3db": 74,
+        "reversed_above_3db": 14,
+        "median_db": 0.8729893539588325,
+        "median_reversed_db": 0.2539798693939552
+      },
+      "by_ref_type": {},
+      "by_april_group": {
+        "A": {
+          "n": 22,
+          "scored": 20,
+          "files": 8,
+          "above_3db": 0,
+          "reversed_above_3db": 2,
+          "median_db": 0.4751363148551071,
+          "median_reversed_db": 0.40378743876614154
+        },
+        "B": {
+          "n": 61,
+          "scored": 43,
+          "files": 14,
+          "above_3db": 2,
+          "reversed_above_3db": 1,
+          "median_db": 0.2793428225632777,
+          "median_reversed_db": 0.22930535251154627
+        },
+        "C": {
+          "n": 130,
+          "scored": 124,
+          "files": 34,
+          "above_3db": 8,
+          "reversed_above_3db": 3,
+          "median_db": 0.5112722661080136,
+          "median_reversed_db": 0.18984231954816067
+        },
+        "D": {
+          "n": 225,
+          "scored": 198,
+          "files": 20,
+          "above_3db": 64,
+          "reversed_above_3db": 8,
+          "median_db": 1.6937816178137628,
+          "median_reversed_db": 0.26276290836366445
+        }
+      }
+    }
+  },
+  "pairs": {
+    "all": {
+      "total": 74,
+      "valid": 73,
+      "wins": 44,
+      "files": 10,
+      "median_delta_db": 0.6227947141181569
+    },
+    "A": {
+      "total": 0,
+      "valid": 0,
+      "wins": 0,
+      "files": 0,
+      "median_delta_db": null
+    },
+    "B": {
+      "total": 11,
+      "valid": 10,
+      "wins": 6,
+      "files": 1,
+      "median_delta_db": 1.0119975775840735
+    },
+    "C": {
+      "total": 25,
+      "valid": 25,
+      "wins": 18,
+      "files": 5,
+      "median_delta_db": 0.8490880240366712
+    },
+    "D": {
+      "total": 38,
+      "valid": 38,
+      "wins": 20,
+      "files": 4,
+      "median_delta_db": 0.2661155961738768
+    },
+    "chirp": {
+      "total": 37,
+      "valid": 36,
+      "wins": 25,
+      "files": 7,
+      "median_delta_db": 1.0035184781215336
+    },
+    "trill": {
+      "total": 37,
+      "valid": 37,
+      "wins": 19,
+      "files": 5,
+      "median_delta_db": 0.45749939054719135
+    }
+  }
+}

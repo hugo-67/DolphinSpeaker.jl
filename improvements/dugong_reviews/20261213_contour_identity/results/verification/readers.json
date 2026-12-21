@@ -1,0 +1,13 @@
+{
+  "hashes": {
+    "combined.json": "230e36cc6512b0ca8964c7b4dd7e23a6dea307dcf3ef8a50cccefb4f5d34de4e",
+    "disagreements.tsv": "427c458401cebb619cd93f6757902effbd3464cfa3379c4a0cdf2813d430bfe9",
+    "index.html": "fbcbadb40159679e06a24bd9471ea6e743631472a4d5f8c9c214d647cf927478",
+    "panels.tsv": "c8ab5fab2428dd21d1a953439c3659a903b93409c122c7721d6fbe76555185d9"
+  },
+  "memberships": 1040,
+  "panels": 1009,
+  "proportions_recounted": 64,
+  "real": 787,
+  "real_disagreements": 455
+}

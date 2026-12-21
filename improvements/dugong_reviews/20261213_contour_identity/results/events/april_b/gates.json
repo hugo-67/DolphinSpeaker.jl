@@ -1,0 +1,19 @@
+{
+  "cost": 3452,
+  "natural_pass": false,
+  "primary": "conservative",
+  "rules": {
+    "equal_conservative": {
+      "more_trills_at_half": true,
+      "preserves_chirps": true,
+      "preserves_parent_coverage": true,
+      "strictly_more_trills": true
+    },
+    "grown": {
+      "more_trills_at_half": true,
+      "preserves_chirps": true,
+      "preserves_parent_coverage": false,
+      "strictly_more_trills": true
+    }
+  }
+}

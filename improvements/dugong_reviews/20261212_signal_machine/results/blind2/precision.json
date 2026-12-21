@@ -1,0 +1,42 @@
+{
+ "judged": {
+  "3000-5000": {
+   "possible": 11,
+   "none": 16,
+   "call": 3
+  },
+  "1233-3000": {
+   "possible": 12,
+   "none": 6,
+   "call": 22
+  },
+  "0-1233": {
+   "none": 6,
+   "call": 22,
+   "possible": 2
+  },
+  "annotated": {
+   "call": 28,
+   "possible": 1,
+   "none": 1
+  },
+  "scrambled": {
+   "none": 23,
+   "possible": 7
+  }
+ },
+ "cumulative": {
+  "top 1233": {
+   "clear": 0.905,
+   "clear_or_possible": 0.929
+  },
+  "top 3000": {
+   "clear": 0.758,
+   "clear_or_possible": 0.903
+  },
+  "top 5000": {
+   "clear": 0.529,
+   "clear_or_possible": 0.749
+  }
+ }
+}

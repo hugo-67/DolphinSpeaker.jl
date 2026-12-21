@@ -1,0 +1,46 @@
+{
+  "comparisons": {
+    "april_b_broad": {
+      "added": 185,
+      "new": "R_28",
+      "old": "C_28",
+      "removed": 248,
+      "shared": 2956
+    },
+    "april_b_short": {
+      "added": 52,
+      "new": "R_1233",
+      "old": "C_1233",
+      "removed": 52,
+      "shared": 1181
+    },
+    "june_b2_broad": {
+      "added": 323,
+      "new": "R_28",
+      "old": "C_28",
+      "removed": 319,
+      "shared": 2917
+    },
+    "june_b2_short": {
+      "added": 48,
+      "new": "R_1233",
+      "old": "C_1233",
+      "removed": 48,
+      "shared": 1185
+    }
+  },
+  "members": "db279f8387954573c792f25c1c5586a3558340f27594a2741404adc5e591f69a",
+  "seed": 940741,
+  "sources": {
+    "AUDIT.md": "ec1d37922b93cb0f25916300aca6785c37bdc9c349bb50afb8cccee18933171e",
+    "DIAGNOSTICS.md": "ea1da85adcb05bfc60892cf3d2206a0bf6b9f9526ec1b47c7c1ce6e132d09dfd",
+    "ROUTE_AUDIT.md": "6a14cde35cd2693de8f521cc52f05d5a76161160de15da388a672ea17f8accb7",
+    "results/audit/judgments.json": "6f4ec59a407283b41a4339f13ca99de39ab92be37084403758b035d9c50ccf43",
+    "results/null/april_b.json": "aff7b460cce086e03e1653a2f91f4e5c50238a1cd1f61012d06bc904e0bd7406",
+    "results/null/june_b2.json": "9b6ecf354180019598212afeaa10ca5f949a5dabd6d3aa32f209db4d9f4131ab",
+    "results/rank/april_b/predictions.npz": "25723afb851acee517bc2ab36481252f54f7fd3e373a9aefe5c5ab2013da1aa4",
+    "results/rank/june_b2/predictions.npz": "c8f037744f020809c314142d540843e5713dcfbc5fc40425777ba35454c9abe6",
+    "results/routing/april_b/predictions.npz": "4c3bb820d01f2d06c3b169ede3c9ba070e45ce375364a024d88781c9aaa5d021",
+    "results/routing/june_b2/predictions.npz": "3c9e6ccf3acb807fb389c5b38257161368efef7daa4c3cc2129cd8f5e1f1d744"
+  }
+}

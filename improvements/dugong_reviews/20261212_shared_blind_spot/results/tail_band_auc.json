@@ -1,0 +1,370 @@
+{
+  "0": {
+    "n_pos": 15,
+    "n_neg": 118,
+    "features": {
+      "duration": {
+        "auc": 0.6053672316384181,
+        "best": 0.6053672316384181
+      },
+      "mid_hz": {
+        "auc": 0.4454802259887006,
+        "best": 0.5545197740112995
+      },
+      "raw_contrast_med": {
+        "auc": 0.7632768361581921,
+        "best": 0.7632768361581921
+      },
+      "frac_gt3": {
+        "auc": 0.7064971751412429,
+        "best": 0.7064971751412429
+      },
+      "frac_gt6": {
+        "auc": 0.7528248587570622,
+        "best": 0.7528248587570622
+      },
+      "path_mean_abs_step_hz": {
+        "auc": 0.3375706214689266,
+        "best": 0.6624293785310734
+      },
+      "upsweep_frac": {
+        "auc": 0.48418079096045197,
+        "best": 0.515819209039548
+      },
+      "path_excursion_oct": {
+        "auc": 0.5008474576271187,
+        "best": 0.5008474576271187
+      },
+      "lowband_ratio": {
+        "auc": 0.3610169491525424,
+        "best": 0.6389830508474577
+      },
+      "highband_ratio": {
+        "auc": 0.6192090395480226,
+        "best": 0.6192090395480226
+      },
+      "pulse_frac": {
+        "auc": 0.5929378531073446,
+        "best": 0.5929378531073446
+      },
+      "contrast_nonpulse_med": {
+        "auc": 0.7933884297520661,
+        "best": 0.7933884297520661
+      },
+      "contrast_med15_retrack_med": {
+        "auc": 0.7282485875706215,
+        "best": 0.7282485875706215
+      },
+      "drop_med15": {
+        "auc": 0.4152542372881356,
+        "best": 0.5847457627118644
+      },
+      "cont_far_med_db": {
+        "auc": 0.34519774011299437,
+        "best": 0.6548022598870056
+      },
+      "cont_far_frac3": {
+        "auc": 0.41129943502824856,
+        "best": 0.5887005649717514
+      }
+    }
+  },
+  "1": {
+    "n_pos": 6,
+    "n_neg": 138,
+    "features": {
+      "duration": {
+        "auc": 0.6147342995169082,
+        "best": 0.6147342995169082
+      },
+      "mid_hz": {
+        "auc": 0.3393719806763285,
+        "best": 0.6606280193236715
+      },
+      "raw_contrast_med": {
+        "auc": 0.8695652173913043,
+        "best": 0.8695652173913043
+      },
+      "frac_gt3": {
+        "auc": 0.8091787439613527,
+        "best": 0.8091787439613527
+      },
+      "frac_gt6": {
+        "auc": 0.8586956521739131,
+        "best": 0.8586956521739131
+      },
+      "path_mean_abs_step_hz": {
+        "auc": 0.37077294685990336,
+        "best": 0.6292270531400966
+      },
+      "upsweep_frac": {
+        "auc": 0.41243961352657005,
+        "best": 0.58756038647343
+      },
+      "path_excursion_oct": {
+        "auc": 0.6117149758454107,
+        "best": 0.6117149758454107
+      },
+      "lowband_ratio": {
+        "auc": 0.4420289855072464,
+        "best": 0.5579710144927537
+      },
+      "highband_ratio": {
+        "auc": 0.6123188405797102,
+        "best": 0.6123188405797102
+      },
+      "pulse_frac": {
+        "auc": 0.5960144927536232,
+        "best": 0.5960144927536232
+      },
+      "contrast_nonpulse_med": {
+        "auc": NaN,
+        "best": null
+      },
+      "contrast_med15_retrack_med": {
+        "auc": 0.8043478260869565,
+        "best": 0.8043478260869565
+      },
+      "drop_med15": {
+        "auc": 0.6570048309178744,
+        "best": 0.6570048309178744
+      },
+      "cont_far_med_db": {
+        "auc": 0.5458937198067633,
+        "best": 0.5458937198067633
+      },
+      "cont_far_frac3": {
+        "auc": 0.5495169082125604,
+        "best": 0.5495169082125604
+      }
+    }
+  },
+  "2": {
+    "n_pos": 3,
+    "n_neg": 151,
+    "features": {
+      "duration": {
+        "auc": NaN,
+        "best": null
+      },
+      "mid_hz": {
+        "auc": NaN,
+        "best": null
+      },
+      "raw_contrast_med": {
+        "auc": NaN,
+        "best": null
+      },
+      "frac_gt3": {
+        "auc": NaN,
+        "best": null
+      },
+      "frac_gt6": {
+        "auc": NaN,
+        "best": null
+      },
+      "path_mean_abs_step_hz": {
+        "auc": NaN,
+        "best": null
+      },
+      "upsweep_frac": {
+        "auc": NaN,
+        "best": null
+      },
+      "path_excursion_oct": {
+        "auc": NaN,
+        "best": null
+      },
+      "lowband_ratio": {
+        "auc": NaN,
+        "best": null
+      },
+      "highband_ratio": {
+        "auc": NaN,
+        "best": null
+      },
+      "pulse_frac": {
+        "auc": NaN,
+        "best": null
+      },
+      "contrast_nonpulse_med": {
+        "auc": NaN,
+        "best": null
+      },
+      "contrast_med15_retrack_med": {
+        "auc": NaN,
+        "best": null
+      },
+      "drop_med15": {
+        "auc": NaN,
+        "best": null
+      },
+      "cont_far_med_db": {
+        "auc": NaN,
+        "best": null
+      },
+      "cont_far_frac3": {
+        "auc": NaN,
+        "best": null
+      }
+    }
+  },
+  "3": {
+    "n_pos": 1,
+    "n_neg": 158,
+    "features": {
+      "duration": {
+        "auc": NaN,
+        "best": null
+      },
+      "mid_hz": {
+        "auc": NaN,
+        "best": null
+      },
+      "raw_contrast_med": {
+        "auc": NaN,
+        "best": null
+      },
+      "frac_gt3": {
+        "auc": NaN,
+        "best": null
+      },
+      "frac_gt6": {
+        "auc": NaN,
+        "best": null
+      },
+      "path_mean_abs_step_hz": {
+        "auc": NaN,
+        "best": null
+      },
+      "upsweep_frac": {
+        "auc": NaN,
+        "best": null
+      },
+      "path_excursion_oct": {
+        "auc": NaN,
+        "best": null
+      },
+      "lowband_ratio": {
+        "auc": NaN,
+        "best": null
+      },
+      "highband_ratio": {
+        "auc": NaN,
+        "best": null
+      },
+      "pulse_frac": {
+        "auc": NaN,
+        "best": null
+      },
+      "contrast_nonpulse_med": {
+        "auc": NaN,
+        "best": null
+      },
+      "contrast_med15_retrack_med": {
+        "auc": NaN,
+        "best": null
+      },
+      "drop_med15": {
+        "auc": NaN,
+        "best": null
+      },
+      "cont_far_med_db": {
+        "auc": NaN,
+        "best": null
+      },
+      "cont_far_frac3": {
+        "auc": NaN,
+        "best": null
+      }
+    }
+  },
+  "4": {
+    "n_pos": 0,
+    "n_neg": 164,
+    "features": {
+      "duration": {
+        "auc": NaN,
+        "best": null
+      },
+      "mid_hz": {
+        "auc": NaN,
+        "best": null
+      },
+      "raw_contrast_med": {
+        "auc": NaN,
+        "best": null
+      },
+      "frac_gt3": {
+        "auc": NaN,
+        "best": null
+      },
+      "frac_gt6": {
+        "auc": NaN,
+        "best": null
+      },
+      "path_mean_abs_step_hz": {
+        "auc": NaN,
+        "best": null
+      },
+      "upsweep_frac": {
+        "auc": NaN,
+        "best": null
+      },
+      "path_excursion_oct": {
+        "auc": NaN,
+        "best": null
+      },
+      "lowband_ratio": {
+        "auc": NaN,
+        "best": null
+      },
+      "highband_ratio": {
+        "auc": NaN,
+        "best": null
+      },
+      "pulse_frac": {
+        "auc": NaN,
+        "best": null
+      },
+      "contrast_nonpulse_med": {
+        "auc": NaN,
+        "best": null
+      },
+      "contrast_med15_retrack_med": {
+        "auc": NaN,
+        "best": null
+      },
+      "drop_med15": {
+        "auc": NaN,
+        "best": null
+      },
+      "cont_far_med_db": {
+        "auc": NaN,
+        "best": null
+      },
+      "cont_far_frac3": {
+        "auc": NaN,
+        "best": null
+      }
+    }
+  },
+  "deep_tail_mean_auc": {
+    "duration": null,
+    "mid_hz": null,
+    "raw_contrast_med": null,
+    "frac_gt3": null,
+    "frac_gt6": null,
+    "path_mean_abs_step_hz": null,
+    "upsweep_frac": null,
+    "path_excursion_oct": null,
+    "lowband_ratio": null,
+    "highband_ratio": null,
+    "pulse_frac": null,
+    "contrast_nonpulse_med": null,
+    "contrast_med15_retrack_med": null,
+    "drop_med15": null,
+    "cont_far_med_db": null,
+    "cont_far_frac3": null
+  }
+}

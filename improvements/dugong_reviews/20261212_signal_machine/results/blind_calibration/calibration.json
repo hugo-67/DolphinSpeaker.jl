@@ -1,0 +1,61 @@
+{
+ "noise_clear": [
+  4,
+  180
+ ],
+ "bands": {
+  "0-1233": {
+   "reader_clear": 0.833,
+   "clear_when_confirmed": 0.907,
+   "confirmed": 54,
+   "real_share": 0.916,
+   "real_share_90": [
+    0.766,
+    1.0
+   ]
+  },
+  "1233-2467": {
+   "reader_clear": 0.578,
+   "clear_when_confirmed": 0.767,
+   "confirmed": 43,
+   "real_share": 0.745,
+   "real_share_90": [
+    0.564,
+    0.96
+   ]
+  },
+  "2467-3453": {
+   "reader_clear": 0.446,
+   "clear_when_confirmed": 0.353,
+   "confirmed": 17,
+   "real_share": 1.0,
+   "real_share_90": [
+    0.743,
+    1.0
+   ]
+  }
+ },
+ "cumulative": {
+  "top 1233": {
+   "precision": 0.976,
+   "interval_90": [
+    0.932,
+    1.0
+   ]
+  },
+  "top 2467": {
+   "precision": 0.903,
+   "interval_90": [
+    0.838,
+    0.974
+   ]
+  },
+  "top 3453": {
+   "precision": 0.931,
+   "interval_90": [
+    0.857,
+    0.978
+   ]
+  }
+ }
+}

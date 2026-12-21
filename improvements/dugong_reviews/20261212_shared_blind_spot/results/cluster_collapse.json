@@ -1,0 +1,46 @@
+{
+  "strict_boxes": 234348,
+  "strict_hits": {
+    "chirp": 751,
+    "trill": 217
+  },
+  "strict_unmatched": 233380,
+  "variants": {
+    "0.0": {
+      "clusters": 188889,
+      "hits": {
+        "chirp": 593,
+        "trill": 107
+      },
+      "unmatched": 188189,
+      "mean_boxes_per_cluster": 1.2545589762656175
+    },
+    "0.35": {
+      "clusters": 164559,
+      "hits": {
+        "chirp": 464,
+        "trill": 92
+      },
+      "unmatched": 164003,
+      "mean_boxes_per_cluster": 1.4090448170545402
+    },
+    "1.0": {
+      "clusters": 132782,
+      "hits": {
+        "chirp": 263,
+        "trill": 76
+      },
+      "unmatched": 132443,
+      "mean_boxes_per_cluster": 1.7059883319557725
+    },
+    "2.0": {
+      "clusters": 97728,
+      "hits": {
+        "chirp": 182,
+        "trill": 68
+      },
+      "unmatched": 97478,
+      "mean_boxes_per_cluster": 2.2867513536107835
+    }
+  }
+}

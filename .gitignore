@@ -26,3 +26,7 @@ notebooks/av_sync_offset_drift/.venv
 notebooks/av_sync_offset_drift/outputs
 
 notebooks/old_device_sync/cache
+src/clicker_calibration/calibrations/registry_backups
+docs/error.log
+docs/error.log
+.CondaPkg/meta

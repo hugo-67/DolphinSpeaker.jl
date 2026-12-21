@@ -1,0 +1,35 @@
+{
+  "batch": 8,
+  "ear": "7e7db9bca06698bc71b640ad069735be2fd6b3bd8267d504da5484b106ad0bb1",
+  "files": {
+    "20260412_084505.flac": {
+      "accepted": 97,
+      "digest": "0540c9a719a85cff8857a820601be39935a4e244a0a88f736ec5ba5bf057b6b0",
+      "eligible": 115,
+      "intervals": null,
+      "raw": 115,
+      "seconds": 295.0,
+      "unlogged": true
+    },
+    "20260413_200000.flac": {
+      "accepted": 539,
+      "digest": "ba98da5a8d1201bb230d350793f20297498feb88c4d0fddb6da9b38b91fa0fb3",
+      "eligible": 637,
+      "intervals": null,
+      "raw": 637,
+      "seconds": 3000.0,
+      "unlogged": true
+    },
+    "20260415_120000.flac": {
+      "accepted": 0,
+      "digest": "629a28ce304313f8c3c26ebd4c1907bc1bbdd58cf1f4760a7d64ddb377d82716",
+      "eligible": 0,
+      "intervals": null,
+      "raw": 0,
+      "seconds": 0.0,
+      "unlogged": true
+    }
+  },
+  "model": "33b0c8a13558f0801658af2472df77dc6a954dda2aaca83b60f2d685dc47639a",
+  "score": -2.6027089115259328
+}

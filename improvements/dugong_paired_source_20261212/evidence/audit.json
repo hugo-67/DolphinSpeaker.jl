@@ -1,0 +1,81 @@
+{
+  "code_and_report_sha256": {
+    ".gitattributes": "b79b54574e363d1bd2a61f81a7019e2533f3f95cf4ae75221d60fe52eb115273",
+    ".gitignore": "7fec622d304c6ec1ffd6659d73cbfedf28a91c3f34e6f117e7ec6d3b419a1f98",
+    "AUDIT_PROTOCOL.md": "9f530c04f1d3c9d06e04883d08d8c19d55cd3882fb5ce10ee5226eebe596652d",
+    "BRIEF.md": "5351959ad940fc4c3a1b5ab17b42ad949615318db215bb87354b41afa3c0be4e",
+    "FINAL_REVIEW.md": "545614e549aa983968a4d1529733e038ec544519d305eb76e4f357f22b5a7b26",
+    "PROTOCOL.md": "6d16ccbc7024d0c8b45ef8c36291e40ee800d55e7d6133e2984678a3c4d92e18",
+    "REPORT.md": "b803fd1df3df08e5e9bfb0b94b8276d788f4dfd34cd269f6f5ce298901e6d439",
+    "REPRODUCE.md": "2095c360d7fc24285561e640dcaa902bd5ed144849acb7bc2e2a70268128480f",
+    "context_bound.py": "f6e0813cc35ac050287fa56f0ca44d552c0c2cdc859ee77a40888bd53fa0968a",
+    "diagnose.py": "51a750bf21799b74abc5f9cf8945e7628fb78464fb8f2a7de672ebdbfc4ab3e9",
+    "encounter_replay.py": "38c0a81a86c00c8b3626f0fc9d442aa005cb9668203c786efedf10f0f89517e1",
+    "evaluate_april.py": "f52262fc3c847ecf403c562e380c6f15e428ed73eb9bf9b6484607647d4d266c",
+    "fit.py": "94db89f358d987ec0acf7077d9b82bb1d8f9f5dab6489a8ccab916779ac6aacd",
+    "learnings.md": "8dba3ff61e5e70831e6869789d6cc9f0c680c3804c391c636e3803f6b9051b99",
+    "measure.py": "3996d964043ab6b9107fb184ce270287f8614719f3778611ace7686897ad8589",
+    "parent_audit.py": "000550c5bab7a8d4301052e6a484ae31701b8b3edce0c6d9d46b8749d84ad87b",
+    "prepare.py": "77031c269313b46c80ecba305dfc50b5300868c59ae97025eed5717005316efa",
+    "project.py": "db301af980f945d80c6e86c969b3d75efd2bbd62c6cbe99aad3abff88c5ba764",
+    "protocol.json": "e1585aa3d707606adcb4a450b96dc360aef649afdb570d268a003e42d9d209d8",
+    "recount_archive.py": "da7bdb986f3f3c78b4520853b17e2f469d92e00481bacdfc2c43e142e515527e",
+    "render.py": "9c78623cf80a1e020b92fd9f7ad4ff4e9518ba6cb88e8db6e0518b21eef74887",
+    "scan.py": "9dd6aa60745ebc5ff5bea33b77fe44e8ccac18b8d6b56e50fdc07dcd44783ce6",
+    "separator.py": "3622d662101c43972b82f3492c91ae6dc32b0bc20e1bfdb4b8c1e3f47a342108",
+    "snapshot.py": "d1b953d9b8d79de4147d16b6665f296638e53c1efcd6f26bad2fa08077f5e2a8",
+    "verify.py": "0c32f677b5f439678e07b355bab295b415a3c3fbb04d55dcf7e78ad88586bbb9",
+    "verify_exports.py": "62c9b2e5e7c68d9e8f2cbc7586949cdf84f8cd324b40defcea4fbd9523397d0a"
+  },
+  "exposure_hours": 123.31888888888889,
+  "files_sha256": {
+    "archive/calibration_targets.json": "fd17db9779cd422a126d82f0cb827e76e21ba3bef06557d4f31e6cf7d0e9cb24",
+    "archive/extent_recount.json": "0154ee290b535a5966e7137001b0b164bdd955ea2cb37e250dea958da1305254",
+    "archive/queues.json": "1cca36aee64ce645ccc654996ebe7bf720c5971d007e8e803ff0de475a5fba64",
+    "banks/inputs.json": "774f0624df5d645db82dab32d38e9b07a705bacf5071965c01a194ea65fdd1be",
+    "banks/summary.json": "e47be3b10993daad2864e728cd3ed9e1a3894b25af6eba3de53e94b1e1681741",
+    "diagnostics/held_interventions.json": "b0ae9b59103091278d4683eef4d02a72ec79beb35f046895aa70e21dae59475b",
+    "evaluation/calibration/FREEZE.json": "6af16075a36a380003197ca4f40fe48bd903738bf4daf0393a788f607b576726",
+    "evaluation/encounter_errors.json": "3e395a77920dbae0c163ab92ca493f26df2804366408417f6b04e1f12ca30606",
+    "evaluation/oracle.json": "963de43b5ff1e3ca7c60a5e1cba70f09b2e1fa7a81b9ca0d68fb5538ec1a4d51",
+    "evaluation/results.json": "42d62fcd012af44a2e8ca5a00f6c9573108c9691a2e0fe01160eb1cf6add2657",
+    "fit/A/finished.json": "bc5ec42bd54ddc36fa31540b3908252c16becb2129eca52cf41f5e0510c5ab31",
+    "fit/A/recipe.json": "56c25c4e920c0cb83ef43222474caa8dad62c4b7ffdf5f91c00f51d81fa5392d",
+    "fit/B/finished.json": "206d3d2e02f75ae08d4bcf4d9e4643acbad8ba1234cc4770009faa7d6277b2c6",
+    "fit/B/recipe.json": "89e9eba42e689339f2778e673ee8a3301e3bcd39d5c3fc048217f01e23812219",
+    "fit/C/finished.json": "c679d9bde6638652ea51eec4795656fae5840d700b05a0831c3339a87147b77e",
+    "fit/C/recipe.json": "c8f1ff914ffbe369feac349bfe81b9a1bec27ea78f29384fcb9d195cbd76bc64",
+    "fit/D/finished.json": "beae38978676f3c7c76abde60e5236264bc862c2f4e96aefb67a3d357ab6f1f6",
+    "fit/D/recipe.json": "8f2322c14fd81c7b578e0cf58a0373621d47684f6a335d0e59ccb846814f6610",
+    "parent_review/context_bound.json": "65a092c6590300c0ccc952f168f02770465ed4ed0c6a0e1db14d1e563ff7930e",
+    "parent_review/encounter_replay.json": "9ccf9687fb6db6f3e25992e2b5640b2e1020e92626997fb35fa2a37cccf1add6",
+    "parent_review/excerpt_cpu.wav": "bfe7a3ff136945c3002bfcdb4eb8ffcca2a56e2212addde24c58f3e227570f93",
+    "parent_review/excerpt_cpu.wav.json": "9e0c3e13049bae9c9ca66730bbd8e64965c72fe1e56b9417454b6248648e9232",
+    "parent_review/export_verification.json": "b4960a4c11cd831be678cbdf651110c1a7fa618dc05ca8e25d0ca297cff174e7",
+    "parent_review/independent_recount.json": "926cf5a9b1ab1b3d697ab4c4f1b89d86520e54175a83c1f05a20d39d15cd51a6",
+    "verification/fit_lineage.json": "5745080a435307324ee03b7c8cce9e949efa71648d592933ecf7c0a69077fb36",
+    "verification/receipt.json": "20ee58ac82ee0e744ef5b7e1b6917ff8a9630e98009a07be69ecb13209b65e3f",
+    "worker_handoff/audit.json": "21df002637ba5b70716ea7c5a481c6a50fb2a7c8ffcb3a5d3405b77294920c14"
+  },
+  "recordings": 150,
+  "review": "Independent April recount, corrected Raven generator type, encounter replay and conditional lower bound. Original receipt in worker_handoff/audit.json.",
+  "verified_candidate_receipts": 300,
+  "weights_sha256": {
+    "A": {
+      "ordinary": "63911f24aff9b8c9640ee85ca323e9b64a86592c611596ee876dd2168220db25",
+      "paired": "f49e0b6f3289717faefec98bc1c2f7f1fffd77d73d8264d33e304ca631e2a9d8"
+    },
+    "B": {
+      "ordinary": "f8de117ace1301d825e6039bb56c717c04beea528c5059a0e1736afc865d72eb",
+      "paired": "516a81468c61e1492d9ba7e715bebadae45a809138691e12e15814aff7fcc543"
+    },
+    "C": {
+      "ordinary": "efe523d2bf9e404f2d20e9183aed9374dc22c31098c2bfc983e8a9dae71a44aa",
+      "paired": "8e52e561491305cacc211c6a7fbfe5a1e502962db60f705180e175ad69fef3d7"
+    },
+    "D": {
+      "ordinary": "c193b3cbf8dbddacae8a0918bd62bf41c50995778593cce8d358bfcc59d6b908",
+      "paired": "45fb95c67c1970f00007caea3081fc6b8a4130d564a012bc780f44e90fff5b19"
+    }
+  }
+}

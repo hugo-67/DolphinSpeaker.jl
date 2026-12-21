@@ -1,0 +1,44 @@
+{
+  "comparisons": {
+    "broad_G": {
+      "added": 271,
+      "new": "G_24",
+      "old": "C_28",
+      "removed": 736,
+      "shared": 2500
+    },
+    "broad_S": {
+      "added": 469,
+      "new": "S_24",
+      "old": "C_28",
+      "removed": 894,
+      "shared": 2342
+    },
+    "exploratory_G28": {
+      "added": 414,
+      "new": "G_28",
+      "old": "C_28",
+      "removed": 407,
+      "shared": 2829
+    },
+    "short_G": {
+      "added": 133,
+      "new": "G_1233",
+      "old": "C_1233",
+      "removed": 133,
+      "shared": 1100
+    },
+    "short_S": {
+      "added": 212,
+      "new": "S_1233",
+      "old": "C_1233",
+      "removed": 212,
+      "shared": 1021
+    }
+  },
+  "design": "ec1d37922b93cb0f25916300aca6785c37bdc9c349bb50afb8cccee18933171e",
+  "members": "b25288e1e8e88a3cdec319419524c932e605dae5a1f4c2959fe5d24ead14b402",
+  "primary": "june_b2",
+  "protocol": "12626599354eac8b61570f638d93cf9cf9598304e6cb55ae3eda765be5373759",
+  "source": "c8f037744f020809c314142d540843e5713dcfbc5fc40425777ba35454c9abe6"
+}

@@ -1,0 +1,769 @@
+{
+  "inputs": {
+    "annotations.json": "ce7a499f9a6fa424f712d943c4c6bac3507869e240dbf2fba34041503dfb7f16",
+    "inventory.json": "89657bf0c9ead91b5accb3eb5336289157da0fc7e7c23c5f09122c1406764dfa"
+  },
+  "queue_digests": {
+    "2": "4e7aba5aa2807a0c2f6815ff7b489c53e76758aec764256883bf8cb5947ee851",
+    "10": "ff6fc53c208f6476aa53fdb947e7f8855d04dad1618e0ac434a042513fee5414",
+    "50": "e6fe00b89ac0204598a1cb6b648cc2e0787f81ebb1e593900dea1c9397eb9d95"
+  },
+  "candidate_pool": 6166,
+  "eligible": 1176,
+  "shifted_eligible": 131,
+  "variants": {
+    "global_rank": {
+      "total": {
+        "slots": 1233,
+        "time30_trill": 114,
+        "time30_correct_type": 361,
+        "joint30_trill": 112,
+        "joint30_correct_type": 356,
+        "time50_trill": 96,
+        "time50_correct_type": 318,
+        "time30_chirp": 270,
+        "joint30_chirp": 266,
+        "time50_chirp": 239
+      },
+      "by_date": {
+        "20260408": {
+          "slots": 8,
+          "time30_trill": 1,
+          "time30_correct_type": 1,
+          "joint30_trill": 1,
+          "joint30_correct_type": 1,
+          "time50_trill": 1,
+          "time50_correct_type": 1
+        },
+        "20260409": {
+          "slots": 21,
+          "time30_trill": 7,
+          "time30_correct_type": 7,
+          "joint30_trill": 7,
+          "joint30_correct_type": 7,
+          "time50_trill": 5,
+          "time50_correct_type": 5,
+          "time30_chirp": 1,
+          "joint30_chirp": 1,
+          "time50_chirp": 1
+        },
+        "20260410": {
+          "slots": 80,
+          "time30_trill": 10,
+          "time30_correct_type": 21,
+          "joint30_trill": 10,
+          "joint30_correct_type": 21,
+          "time50_trill": 9,
+          "time50_correct_type": 19,
+          "time30_chirp": 15,
+          "joint30_chirp": 15,
+          "time50_chirp": 13
+        },
+        "20260411": {
+          "slots": 293,
+          "time30_trill": 33,
+          "time30_correct_type": 130,
+          "joint30_trill": 33,
+          "joint30_correct_type": 128,
+          "time50_trill": 29,
+          "time50_correct_type": 118,
+          "time30_chirp": 103,
+          "joint30_chirp": 101,
+          "time50_chirp": 94
+        },
+        "20260412": {
+          "slots": 372,
+          "time30_trill": 35,
+          "time30_correct_type": 29,
+          "joint30_trill": 34,
+          "joint30_correct_type": 29,
+          "time50_trill": 29,
+          "time50_correct_type": 24
+        },
+        "20260413": {
+          "slots": 250,
+          "time30_trill": 12,
+          "time30_correct_type": 91,
+          "joint30_trill": 11,
+          "joint30_correct_type": 88,
+          "time50_trill": 9,
+          "time50_correct_type": 75,
+          "time30_chirp": 82,
+          "joint30_chirp": 80,
+          "time50_chirp": 67
+        },
+        "20260414": {
+          "slots": 93,
+          "time30_trill": 8,
+          "time30_correct_type": 22,
+          "joint30_trill": 8,
+          "joint30_correct_type": 22,
+          "time50_trill": 7,
+          "time50_correct_type": 20,
+          "time30_chirp": 16,
+          "joint30_chirp": 16,
+          "time50_chirp": 15
+        },
+        "20260415": {
+          "slots": 116,
+          "time30_trill": 8,
+          "time30_correct_type": 60,
+          "joint30_trill": 8,
+          "joint30_correct_type": 60,
+          "time50_trill": 7,
+          "time50_correct_type": 56,
+          "time30_chirp": 53,
+          "joint30_chirp": 53,
+          "time50_chirp": 49
+        }
+      },
+      "changed_from_archive": 0,
+      "delta_matches_by_date": {
+        "20260408": 0,
+        "20260409": 0,
+        "20260410": 0,
+        "20260411": 0,
+        "20260412": 0,
+        "20260413": 0,
+        "20260414": 0,
+        "20260415": 0
+      },
+      "delta_omitting_each_date": {
+        "20260408": 0,
+        "20260409": 0,
+        "20260410": 0,
+        "20260411": 0,
+        "20260412": 0,
+        "20260413": 0,
+        "20260414": 0,
+        "20260415": 0
+      }
+    },
+    "local_rank": {
+      "total": {
+        "slots": 1233,
+        "time30_trill": 114,
+        "time30_correct_type": 361,
+        "joint30_trill": 112,
+        "joint30_correct_type": 356,
+        "time50_trill": 96,
+        "time50_correct_type": 318,
+        "time30_chirp": 270,
+        "joint30_chirp": 266,
+        "time50_chirp": 239
+      },
+      "by_date": {
+        "20260408": {
+          "slots": 8,
+          "time30_trill": 1,
+          "time30_correct_type": 1,
+          "joint30_trill": 1,
+          "joint30_correct_type": 1,
+          "time50_trill": 1,
+          "time50_correct_type": 1
+        },
+        "20260409": {
+          "slots": 21,
+          "time30_trill": 7,
+          "time30_correct_type": 7,
+          "joint30_trill": 7,
+          "joint30_correct_type": 7,
+          "time50_trill": 5,
+          "time50_correct_type": 5,
+          "time30_chirp": 1,
+          "joint30_chirp": 1,
+          "time50_chirp": 1
+        },
+        "20260410": {
+          "slots": 80,
+          "time30_trill": 10,
+          "time30_correct_type": 21,
+          "joint30_trill": 10,
+          "joint30_correct_type": 21,
+          "time50_trill": 9,
+          "time50_correct_type": 19,
+          "time30_chirp": 15,
+          "joint30_chirp": 15,
+          "time50_chirp": 13
+        },
+        "20260411": {
+          "slots": 293,
+          "time30_trill": 33,
+          "time30_correct_type": 130,
+          "joint30_trill": 33,
+          "joint30_correct_type": 128,
+          "time50_trill": 29,
+          "time50_correct_type": 118,
+          "time30_chirp": 103,
+          "joint30_chirp": 101,
+          "time50_chirp": 94
+        },
+        "20260412": {
+          "slots": 372,
+          "time30_trill": 35,
+          "time30_correct_type": 29,
+          "joint30_trill": 34,
+          "joint30_correct_type": 29,
+          "time50_trill": 29,
+          "time50_correct_type": 24
+        },
+        "20260413": {
+          "slots": 250,
+          "time30_trill": 12,
+          "time30_correct_type": 91,
+          "joint30_trill": 11,
+          "joint30_correct_type": 88,
+          "time50_trill": 9,
+          "time50_correct_type": 75,
+          "time30_chirp": 82,
+          "joint30_chirp": 80,
+          "time50_chirp": 67
+        },
+        "20260414": {
+          "slots": 93,
+          "time30_trill": 8,
+          "time30_correct_type": 22,
+          "joint30_trill": 8,
+          "joint30_correct_type": 22,
+          "time50_trill": 7,
+          "time50_correct_type": 20,
+          "time30_chirp": 16,
+          "joint30_chirp": 16,
+          "time50_chirp": 15
+        },
+        "20260415": {
+          "slots": 116,
+          "time30_trill": 8,
+          "time30_correct_type": 60,
+          "joint30_trill": 8,
+          "joint30_correct_type": 60,
+          "time50_trill": 7,
+          "time50_correct_type": 56,
+          "time30_chirp": 53,
+          "joint30_chirp": 53,
+          "time50_chirp": 49
+        }
+      },
+      "changed_from_archive": 0,
+      "delta_matches_by_date": {
+        "20260408": 0,
+        "20260409": 0,
+        "20260410": 0,
+        "20260411": 0,
+        "20260412": 0,
+        "20260413": 0,
+        "20260414": 0,
+        "20260415": 0
+      },
+      "delta_omitting_each_date": {
+        "20260408": 0,
+        "20260409": 0,
+        "20260410": 0,
+        "20260411": 0,
+        "20260412": 0,
+        "20260413": 0,
+        "20260414": 0,
+        "20260415": 0
+      }
+    },
+    "shifted_rank": {
+      "total": {
+        "slots": 1233,
+        "time30_trill": 112,
+        "time30_correct_type": 350,
+        "joint30_trill": 111,
+        "joint30_correct_type": 346,
+        "time50_trill": 93,
+        "time50_correct_type": 305,
+        "time30_chirp": 259,
+        "joint30_chirp": 255,
+        "time50_chirp": 227
+      },
+      "by_date": {
+        "20260408": {
+          "slots": 8,
+          "time30_trill": 1,
+          "time30_correct_type": 1,
+          "joint30_trill": 1,
+          "joint30_correct_type": 1,
+          "time50_trill": 1,
+          "time50_correct_type": 1
+        },
+        "20260409": {
+          "slots": 21,
+          "time30_trill": 7,
+          "time30_correct_type": 7,
+          "joint30_trill": 7,
+          "joint30_correct_type": 7,
+          "time50_trill": 5,
+          "time50_correct_type": 5,
+          "time30_chirp": 1,
+          "joint30_chirp": 1,
+          "time50_chirp": 1
+        },
+        "20260410": {
+          "slots": 71,
+          "time30_trill": 8,
+          "time30_correct_type": 19,
+          "joint30_trill": 8,
+          "joint30_correct_type": 19,
+          "time50_trill": 8,
+          "time50_correct_type": 18,
+          "time30_chirp": 15,
+          "joint30_chirp": 15,
+          "time50_chirp": 13
+        },
+        "20260411": {
+          "slots": 284,
+          "time30_trill": 33,
+          "time30_correct_type": 125,
+          "joint30_trill": 33,
+          "joint30_correct_type": 123,
+          "time50_trill": 29,
+          "time50_correct_type": 113,
+          "time30_chirp": 98,
+          "joint30_chirp": 96,
+          "time50_chirp": 89
+        },
+        "20260412": {
+          "slots": 402,
+          "time30_trill": 36,
+          "time30_correct_type": 31,
+          "joint30_trill": 36,
+          "joint30_correct_type": 32,
+          "time50_trill": 28,
+          "time50_correct_type": 24
+        },
+        "20260413": {
+          "slots": 250,
+          "time30_trill": 11,
+          "time30_correct_type": 88,
+          "time30_chirp": 80,
+          "joint30_trill": 10,
+          "joint30_correct_type": 85,
+          "joint30_chirp": 78,
+          "time50_chirp": 65,
+          "time50_correct_type": 72,
+          "time50_trill": 8
+        },
+        "20260414": {
+          "slots": 86,
+          "time30_trill": 8,
+          "time30_correct_type": 21,
+          "joint30_trill": 8,
+          "joint30_correct_type": 21,
+          "time50_trill": 7,
+          "time50_correct_type": 19,
+          "time30_chirp": 14,
+          "joint30_chirp": 14,
+          "time50_chirp": 13
+        },
+        "20260415": {
+          "slots": 111,
+          "time30_trill": 8,
+          "time30_correct_type": 58,
+          "joint30_trill": 8,
+          "joint30_correct_type": 58,
+          "time50_trill": 7,
+          "time50_correct_type": 53,
+          "time30_chirp": 51,
+          "joint30_chirp": 51,
+          "time50_chirp": 46
+        }
+      },
+      "changed_from_archive": 79,
+      "delta_matches_by_date": {
+        "20260408": 0,
+        "20260409": 0,
+        "20260410": -2,
+        "20260411": -5,
+        "20260412": 1,
+        "20260413": -3,
+        "20260414": -2,
+        "20260415": -2
+      },
+      "delta_omitting_each_date": {
+        "20260408": -13,
+        "20260409": -13,
+        "20260410": -11,
+        "20260411": -8,
+        "20260412": -14,
+        "20260413": -10,
+        "20260414": -11,
+        "20260415": -11
+      }
+    },
+    "local_shape": {
+      "total": {
+        "slots": 1233,
+        "time30_trill": 110,
+        "time30_correct_type": 405,
+        "joint30_trill": 108,
+        "joint30_correct_type": 397,
+        "time50_trill": 89,
+        "time50_correct_type": 359,
+        "time30_chirp": 324,
+        "joint30_chirp": 317,
+        "time50_chirp": 293
+      },
+      "by_date": {
+        "20260408": {
+          "slots": 8,
+          "time30_trill": 1,
+          "time30_correct_type": 1,
+          "joint30_trill": 1,
+          "joint30_correct_type": 1,
+          "time50_trill": 1,
+          "time50_correct_type": 1
+        },
+        "20260409": {
+          "slots": 17,
+          "time30_trill": 6,
+          "time30_correct_type": 6,
+          "joint30_trill": 6,
+          "joint30_correct_type": 6,
+          "time50_trill": 5,
+          "time50_correct_type": 5
+        },
+        "20260410": {
+          "slots": 65,
+          "time30_trill": 7,
+          "time30_correct_type": 15,
+          "joint30_trill": 7,
+          "joint30_correct_type": 15,
+          "time50_trill": 7,
+          "time50_correct_type": 14,
+          "time30_chirp": 12,
+          "joint30_chirp": 12,
+          "time50_chirp": 10
+        },
+        "20260411": {
+          "slots": 361,
+          "time30_trill": 33,
+          "time30_correct_type": 174,
+          "joint30_trill": 33,
+          "joint30_correct_type": 172,
+          "time50_trill": 29,
+          "time50_correct_type": 164,
+          "time30_chirp": 156,
+          "joint30_chirp": 154,
+          "time50_chirp": 149
+        },
+        "20260412": {
+          "slots": 339,
+          "time30_trill": 37,
+          "time30_correct_type": 32,
+          "joint30_trill": 36,
+          "joint30_correct_type": 32,
+          "time50_trill": 27,
+          "time50_correct_type": 23
+        },
+        "20260413": {
+          "slots": 264,
+          "time30_trill": 12,
+          "time30_correct_type": 104,
+          "time30_chirp": 95,
+          "joint30_trill": 11,
+          "joint30_correct_type": 98,
+          "joint30_chirp": 90,
+          "time50_chirp": 78,
+          "time50_correct_type": 86,
+          "time50_trill": 9
+        },
+        "20260414": {
+          "slots": 76,
+          "time30_trill": 9,
+          "time30_correct_type": 18,
+          "joint30_trill": 9,
+          "joint30_correct_type": 18,
+          "time50_trill": 7,
+          "time50_correct_type": 15,
+          "time30_chirp": 10,
+          "joint30_chirp": 10,
+          "time50_chirp": 9
+        },
+        "20260415": {
+          "slots": 103,
+          "time30_chirp": 51,
+          "time30_correct_type": 55,
+          "joint30_chirp": 51,
+          "joint30_correct_type": 55,
+          "time50_chirp": 47,
+          "time50_correct_type": 51,
+          "time30_trill": 5,
+          "joint30_trill": 5,
+          "time50_trill": 4
+        }
+      },
+      "changed_from_archive": 236,
+      "delta_matches_by_date": {
+        "20260408": 0,
+        "20260409": -2,
+        "20260410": -6,
+        "20260411": 53,
+        "20260412": 2,
+        "20260413": 13,
+        "20260414": -5,
+        "20260415": -5
+      },
+      "delta_omitting_each_date": {
+        "20260408": 50,
+        "20260409": 52,
+        "20260410": 56,
+        "20260411": -3,
+        "20260412": 48,
+        "20260413": 37,
+        "20260414": 55,
+        "20260415": 55
+      }
+    },
+    "sham_shape": {
+      "total": {
+        "slots": 1233,
+        "time30_trill": 110,
+        "time30_correct_type": 404,
+        "joint30_trill": 109,
+        "joint30_correct_type": 400,
+        "time50_trill": 89,
+        "time50_correct_type": 359,
+        "time30_chirp": 323,
+        "joint30_chirp": 319,
+        "time50_chirp": 294
+      },
+      "by_date": {
+        "20260408": {
+          "slots": 8,
+          "time30_trill": 1,
+          "time30_correct_type": 1,
+          "joint30_trill": 1,
+          "joint30_correct_type": 1,
+          "time50_trill": 1,
+          "time50_correct_type": 1
+        },
+        "20260409": {
+          "slots": 17,
+          "time30_trill": 6,
+          "time30_correct_type": 6,
+          "joint30_trill": 6,
+          "joint30_correct_type": 6,
+          "time50_trill": 5,
+          "time50_correct_type": 5
+        },
+        "20260410": {
+          "slots": 67,
+          "time30_trill": 7,
+          "time30_correct_type": 15,
+          "joint30_trill": 7,
+          "joint30_correct_type": 15,
+          "time50_trill": 7,
+          "time50_correct_type": 14,
+          "time30_chirp": 13,
+          "joint30_chirp": 13,
+          "time50_chirp": 11
+        },
+        "20260411": {
+          "slots": 364,
+          "time30_trill": 34,
+          "time30_correct_type": 175,
+          "joint30_trill": 34,
+          "joint30_correct_type": 174,
+          "time50_trill": 30,
+          "time50_correct_type": 165,
+          "time30_chirp": 156,
+          "joint30_chirp": 155,
+          "time50_chirp": 149
+        },
+        "20260412": {
+          "slots": 333,
+          "time30_trill": 35,
+          "time30_correct_type": 31,
+          "joint30_trill": 35,
+          "joint30_correct_type": 32,
+          "time50_trill": 26,
+          "time50_correct_type": 22
+        },
+        "20260413": {
+          "slots": 261,
+          "time30_trill": 11,
+          "time30_correct_type": 98,
+          "time30_chirp": 90,
+          "joint30_trill": 10,
+          "joint30_correct_type": 94,
+          "joint30_chirp": 87,
+          "time50_chirp": 74,
+          "time50_correct_type": 81,
+          "time50_trill": 8
+        },
+        "20260414": {
+          "slots": 72,
+          "time30_trill": 10,
+          "time30_correct_type": 19,
+          "joint30_trill": 10,
+          "joint30_correct_type": 19,
+          "time50_trill": 7,
+          "time50_correct_type": 15,
+          "time30_chirp": 10,
+          "joint30_chirp": 10,
+          "time50_chirp": 9
+        },
+        "20260415": {
+          "slots": 111,
+          "time30_chirp": 54,
+          "time30_correct_type": 59,
+          "joint30_chirp": 54,
+          "joint30_correct_type": 59,
+          "time50_chirp": 51,
+          "time50_correct_type": 56,
+          "time30_trill": 6,
+          "joint30_trill": 6,
+          "time50_trill": 5
+        }
+      },
+      "changed_from_archive": 237,
+      "delta_matches_by_date": {
+        "20260408": 0,
+        "20260409": -2,
+        "20260410": -5,
+        "20260411": 54,
+        "20260412": 0,
+        "20260413": 7,
+        "20260414": -4,
+        "20260415": -1
+      },
+      "delta_omitting_each_date": {
+        "20260408": 49,
+        "20260409": 51,
+        "20260410": 54,
+        "20260411": -5,
+        "20260412": 49,
+        "20260413": 42,
+        "20260414": 53,
+        "20260415": 50
+      }
+    },
+    "geometry_only_posthoc": {
+      "total": {
+        "slots": 1233,
+        "time30_trill": 112,
+        "time30_correct_type": 406,
+        "joint30_trill": 110,
+        "joint30_correct_type": 399,
+        "time50_trill": 91,
+        "time50_correct_type": 363,
+        "time30_chirp": 324,
+        "joint30_chirp": 318,
+        "time50_chirp": 296
+      },
+      "by_date": {
+        "20260408": {
+          "slots": 8,
+          "time30_trill": 1,
+          "time30_correct_type": 1,
+          "joint30_trill": 1,
+          "joint30_correct_type": 1,
+          "time50_trill": 1,
+          "time50_correct_type": 1
+        },
+        "20260409": {
+          "slots": 18,
+          "time30_trill": 6,
+          "time30_correct_type": 6,
+          "joint30_trill": 6,
+          "joint30_correct_type": 6,
+          "time50_trill": 5,
+          "time50_correct_type": 5
+        },
+        "20260410": {
+          "slots": 63,
+          "time30_trill": 7,
+          "time30_correct_type": 15,
+          "joint30_trill": 7,
+          "joint30_correct_type": 15,
+          "time50_trill": 7,
+          "time50_correct_type": 14,
+          "time30_chirp": 12,
+          "joint30_chirp": 12,
+          "time50_chirp": 10
+        },
+        "20260411": {
+          "slots": 351,
+          "time30_trill": 35,
+          "time30_correct_type": 169,
+          "joint30_trill": 35,
+          "joint30_correct_type": 169,
+          "time50_trill": 30,
+          "time50_correct_type": 157,
+          "time30_chirp": 150,
+          "joint30_chirp": 150,
+          "time50_chirp": 142
+        },
+        "20260412": {
+          "slots": 331,
+          "time30_trill": 37,
+          "time30_correct_type": 32,
+          "joint30_trill": 36,
+          "joint30_correct_type": 32,
+          "time50_trill": 27,
+          "time50_correct_type": 23
+        },
+        "20260413": {
+          "slots": 271,
+          "time30_trill": 12,
+          "time30_correct_type": 104,
+          "time30_chirp": 95,
+          "joint30_trill": 11,
+          "joint30_correct_type": 97,
+          "joint30_chirp": 89,
+          "time50_chirp": 81,
+          "time50_correct_type": 89,
+          "time50_trill": 9
+        },
+        "20260414": {
+          "slots": 82,
+          "time30_trill": 8,
+          "time30_correct_type": 17,
+          "joint30_trill": 8,
+          "joint30_correct_type": 17,
+          "time50_trill": 7,
+          "time50_correct_type": 15,
+          "time30_chirp": 10,
+          "joint30_chirp": 10,
+          "time50_chirp": 9
+        },
+        "20260415": {
+          "slots": 109,
+          "time30_chirp": 57,
+          "time30_correct_type": 62,
+          "joint30_chirp": 57,
+          "joint30_correct_type": 62,
+          "time50_chirp": 54,
+          "time50_correct_type": 59,
+          "time30_trill": 6,
+          "joint30_trill": 6,
+          "time50_trill": 5
+        }
+      },
+      "changed_from_archive": 235,
+      "delta_matches_by_date": {
+        "20260408": 0,
+        "20260409": -2,
+        "20260410": -6,
+        "20260411": 49,
+        "20260412": 2,
+        "20260413": 13,
+        "20260414": -6,
+        "20260415": 2
+      },
+      "delta_omitting_each_date": {
+        "20260408": 52,
+        "20260409": 54,
+        "20260410": 58,
+        "20260411": 3,
+        "20260412": 50,
+        "20260413": 39,
+        "20260414": 58,
+        "20260415": 50
+      }
+    }
+  }
+}

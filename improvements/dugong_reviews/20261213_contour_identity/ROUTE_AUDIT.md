@@ -1,0 +1,5 @@
+# Exploratory subtype switch audit
+
+A new sampling seed and new readings for four frozen contrasts, independent of the first draw. Use the same [blind design](AUDIT.md), with 50 additions, 50 losses, 100 shared cases and 25 marked and 35 screened scrambled controls in each. The main short comparison has only 48 changes each way. Take all 96 and redistribute the four slots to shared. Each detector gets its own surrogate scans. Pool identical sample IDs inside these four new comparisons, then randomly shuffle them across detectors. Images repeated from the previous study are intentionally re-read without linking their answers. Summarize consistency only after the new answers are frozen. This remains one reader on reused dates.
+
+Compare R versus C at 1,233 and at transferred 28/h on each detector. Keep the five-point lower paired margin and required replication. The original cost-reduction gate remains failed at 24/h even if the morphology audit is favorable. This can support a development queue, never a field qualification or an automatic event counter.

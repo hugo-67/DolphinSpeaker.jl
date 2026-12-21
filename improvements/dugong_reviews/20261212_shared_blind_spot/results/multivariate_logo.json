@@ -1,0 +1,82 @@
+[
+  {
+    "task": "joint_vs_distant",
+    "n_pos": 371,
+    "n_neg": 438,
+    "leave_one_group_out": {
+      "auc": 0.6952331721005797,
+      "dist_retained_at_90pct_pos": 0.6666666666666666,
+      "per_group_auc": {
+        "A": 0.6326979472140762,
+        "B": 0.6818647540983608,
+        "C": 0.7510796221322537,
+        "D": 0.716428084526244
+      }
+    },
+    "groupkfold_recording": {
+      "auc": 0.750698470135017,
+      "dist_retained_at_90pct_pos": 0.6073059360730594,
+      "per_group_auc": {}
+    }
+  },
+  {
+    "task": "ref_all_vs_distant",
+    "n_pos": 1074,
+    "n_neg": 438,
+    "leave_one_group_out": {
+      "auc": 0.6625086094742481,
+      "dist_retained_at_90pct_pos": 0.7465753424657534,
+      "per_group_auc": {
+        "A": 0.5865102639296187,
+        "B": 0.6630155112842755,
+        "C": 0.7476002629848784,
+        "D": 0.7839546274813096
+      }
+    },
+    "groupkfold_recording": {
+      "auc": 0.7078922306403748,
+      "dist_retained_at_90pct_pos": 0.728310502283105,
+      "per_group_auc": {}
+    }
+  },
+  {
+    "task": "ref_chirp_vs_distant",
+    "n_pos": 834,
+    "n_neg": 438,
+    "leave_one_group_out": {
+      "auc": 0.8099766761932921,
+      "dist_retained_at_90pct_pos": 0.5,
+      "per_group_auc": {
+        "A": 0.8576483396842678,
+        "B": 0.8294641874793707,
+        "C": 0.7857371794871796,
+        "D": 0.9470483980913429
+      }
+    },
+    "groupkfold_recording": {
+      "auc": 0.8260323248250715,
+      "dist_retained_at_90pct_pos": 0.4406392694063927,
+      "per_group_auc": {}
+    }
+  },
+  {
+    "task": "ref_trill_vs_distant",
+    "n_pos": 240,
+    "n_neg": 438,
+    "leave_one_group_out": {
+      "auc": 0.7575627853881278,
+      "dist_retained_at_90pct_pos": 0.5662100456621004,
+      "per_group_auc": {
+        "A": 0.6626794258373205,
+        "B": 0.7390341160832964,
+        "C": 0.8994505494505494,
+        "D": 0.7558518518518519
+      }
+    },
+    "groupkfold_recording": {
+      "auc": 0.8255041856925419,
+      "dist_retained_at_90pct_pos": 0.4155251141552511,
+      "per_group_auc": {}
+    }
+  }
+]

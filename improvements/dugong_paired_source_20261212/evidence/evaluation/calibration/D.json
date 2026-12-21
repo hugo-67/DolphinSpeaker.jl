@@ -1,0 +1,602 @@
+{
+  "archive_target_sha256": "fd17db9779cd422a126d82f0cb827e76e21ba3bef06557d4f31e6cf7d0e9cb24",
+  "arms": {
+    "archive_box": {
+      "f2": {
+        "cutoff": 0.9984021782875061,
+        "detections": 708,
+        "f1": 0.2751677852348993,
+        "f2": 0.42355371900826444,
+        "fn": 63,
+        "fp": 585,
+        "hits": [
+          109,
+          14
+        ],
+        "precision": 0.17372881355932204,
+        "recalls": [
+          0.6526946107784432,
+          0.7368421052631579
+        ],
+        "totals": [
+          167,
+          19
+        ],
+        "tp": 123
+      },
+      "high": {
+        "cutoff": 0.055005285888910294,
+        "detections": 5397,
+        "f1": 0.060540927816586064,
+        "f2": 0.13759973945611464,
+        "fn": 17,
+        "fp": 5228,
+        "hits": [
+          151,
+          18
+        ],
+        "precision": 0.031313692792292014,
+        "recalls": [
+          0.9041916167664671,
+          0.9473684210526315
+        ],
+        "totals": [
+          167,
+          19
+        ],
+        "tp": 169
+      },
+      "high_fallback": {
+        "cutoff": 0.055005285888910294,
+        "detections": 5397,
+        "f1": 0.060540927816586064,
+        "f2": 0.13759973945611464,
+        "fn": 17,
+        "fp": 5228,
+        "hits": [
+          151,
+          18
+        ],
+        "precision": 0.031313692792292014,
+        "recalls": [
+          0.9041916167664671,
+          0.9473684210526315
+        ],
+        "totals": [
+          167,
+          19
+        ],
+        "tp": 169
+      },
+      "moderate": {
+        "cutoff": 0.9984021782875061,
+        "detections": 708,
+        "f1": 0.2751677852348993,
+        "f2": 0.42355371900826444,
+        "fn": 63,
+        "fp": 585,
+        "hits": [
+          109,
+          14
+        ],
+        "precision": 0.17372881355932204,
+        "recalls": [
+          0.6526946107784432,
+          0.7368421052631579
+        ],
+        "totals": [
+          167,
+          19
+        ],
+        "tp": 123
+      },
+      "moderate_fallback": {
+        "cutoff": 0.9984021782875061,
+        "detections": 708,
+        "f1": 0.2751677852348993,
+        "f2": 0.42355371900826444,
+        "fn": 63,
+        "fp": 585,
+        "hits": [
+          109,
+          14
+        ],
+        "precision": 0.17372881355932204,
+        "recalls": [
+          0.6526946107784432,
+          0.7368421052631579
+        ],
+        "totals": [
+          167,
+          19
+        ],
+        "tp": 123
+      }
+    },
+    "cnn": {
+      "f2": {
+        "cutoff": 0.3849121630191803,
+        "detections": 1715,
+        "f1": 0.09258285113098369,
+        "f2": 0.17893452623017486,
+        "fn": 98,
+        "fp": 1627,
+        "hits": [
+          76,
+          12
+        ],
+        "precision": 0.05131195335276968,
+        "recalls": [
+          0.4550898203592814,
+          0.631578947368421
+        ],
+        "totals": [
+          167,
+          19
+        ],
+        "tp": 88
+      },
+      "high": {
+        "cutoff": 0.16885694861412048,
+        "detections": 23437,
+        "f1": 0.014308089573720527,
+        "f2": 0.03494479136512137,
+        "fn": 17,
+        "fp": 23268,
+        "hits": [
+          151,
+          18
+        ],
+        "precision": 0.007210820497503947,
+        "recalls": [
+          0.9041916167664671,
+          0.9473684210526315
+        ],
+        "totals": [
+          167,
+          19
+        ],
+        "tp": 169
+      },
+      "high_fallback": {
+        "cutoff": 0.16885694861412048,
+        "detections": 23437,
+        "f1": 0.014308089573720527,
+        "f2": 0.03494479136512137,
+        "fn": 17,
+        "fp": 23268,
+        "hits": [
+          151,
+          18
+        ],
+        "precision": 0.007210820497503947,
+        "recalls": [
+          0.9041916167664671,
+          0.9473684210526315
+        ],
+        "totals": [
+          167,
+          19
+        ],
+        "tp": 169
+      },
+      "moderate": {
+        "cutoff": 0.29421496391296387,
+        "detections": 4437,
+        "f1": 0.054510058403634,
+        "f2": 0.12159814707585408,
+        "fn": 60,
+        "fp": 4311,
+        "hits": [
+          111,
+          15
+        ],
+        "precision": 0.028397565922920892,
+        "recalls": [
+          0.6646706586826348,
+          0.7894736842105263
+        ],
+        "totals": [
+          167,
+          19
+        ],
+        "tp": 126
+      },
+      "moderate_fallback": {
+        "cutoff": 0.29421496391296387,
+        "detections": 4437,
+        "f1": 0.054510058403634,
+        "f2": 0.12159814707585408,
+        "fn": 60,
+        "fp": 4311,
+        "hits": [
+          111,
+          15
+        ],
+        "precision": 0.028397565922920892,
+        "recalls": [
+          0.6646706586826348,
+          0.7894736842105263
+        ],
+        "totals": [
+          167,
+          19
+        ],
+        "tp": 126
+      }
+    },
+    "ordinary": {
+      "f2": {
+        "cutoff": 0.9990268178988119,
+        "detections": 767,
+        "f1": 0.14690451206715635,
+        "f2": 0.2316346790205162,
+        "fn": 116,
+        "fp": 697,
+        "hits": [
+          60,
+          10
+        ],
+        "precision": 0.09126466753585398,
+        "recalls": [
+          0.3592814371257485,
+          0.5263157894736842
+        ],
+        "totals": [
+          167,
+          19
+        ],
+        "tp": 70
+      },
+      "high": {
+        "cutoff": 0.6577137889251571,
+        "detections": 32146,
+        "f1": 0.010454039341828529,
+        "f2": 0.025691699604743084,
+        "fn": 17,
+        "fp": 31977,
+        "hits": [
+          151,
+          18
+        ],
+        "precision": 0.005257263734212655,
+        "recalls": [
+          0.9041916167664671,
+          0.9473684210526315
+        ],
+        "totals": [
+          167,
+          19
+        ],
+        "tp": 169
+      },
+      "high_fallback": {
+        "cutoff": 0.6577137889251571,
+        "detections": 32146,
+        "f1": 0.010454039341828529,
+        "f2": 0.025691699604743084,
+        "fn": 17,
+        "fp": 31977,
+        "hits": [
+          151,
+          18
+        ],
+        "precision": 0.005257263734212655,
+        "recalls": [
+          0.9041916167664671,
+          0.9473684210526315
+        ],
+        "totals": [
+          167,
+          19
+        ],
+        "tp": 169
+      },
+      "moderate": {
+        "cutoff": 0.946787354580753,
+        "detections": 6149,
+        "f1": 0.040410418310970794,
+        "f2": 0.09284781662556217,
+        "fn": 58,
+        "fp": 6021,
+        "hits": [
+          115,
+          13
+        ],
+        "precision": 0.020816392909416167,
+        "recalls": [
+          0.688622754491018,
+          0.6842105263157895
+        ],
+        "totals": [
+          167,
+          19
+        ],
+        "tp": 128
+      },
+      "moderate_fallback": {
+        "cutoff": 0.946787354580753,
+        "detections": 6149,
+        "f1": 0.040410418310970794,
+        "f2": 0.09284781662556217,
+        "fn": 58,
+        "fp": 6021,
+        "hits": [
+          115,
+          13
+        ],
+        "precision": 0.020816392909416167,
+        "recalls": [
+          0.688622754491018,
+          0.6842105263157895
+        ],
+        "totals": [
+          167,
+          19
+        ],
+        "tp": 128
+      }
+    },
+    "paired": {
+      "f2": {
+        "cutoff": 0.9990554551723022,
+        "detections": 480,
+        "f1": 0.14414414414414414,
+        "f2": 0.19607843137254902,
+        "fn": 138,
+        "fp": 432,
+        "hits": [
+          41,
+          7
+        ],
+        "precision": 0.1,
+        "recalls": [
+          0.24550898203592814,
+          0.3684210526315789
+        ],
+        "totals": [
+          167,
+          19
+        ],
+        "tp": 48
+      },
+      "high": {
+        "cutoff": 0.49196757382906786,
+        "detections": 69245,
+        "f1": 0.005012170356180957,
+        "f2": 0.012430524796753776,
+        "fn": 12,
+        "fp": 69071,
+        "hits": [
+          156,
+          18
+        ],
+        "precision": 0.0025128168098779696,
+        "recalls": [
+          0.9341317365269461,
+          0.9473684210526315
+        ],
+        "totals": [
+          167,
+          19
+        ],
+        "tp": 174
+      },
+      "high_fallback": {
+        "cutoff": 0.49196757382906786,
+        "detections": 69245,
+        "f1": 0.005012170356180957,
+        "f2": 0.012430524796753776,
+        "fn": 12,
+        "fp": 69071,
+        "hits": [
+          156,
+          18
+        ],
+        "precision": 0.0025128168098779696,
+        "recalls": [
+          0.9341317365269461,
+          0.9473684210526315
+        ],
+        "totals": [
+          167,
+          19
+        ],
+        "tp": 174
+      },
+      "moderate": {
+        "cutoff": 0.8930363759626493,
+        "detections": 7839,
+        "f1": 0.03165109034267913,
+        "f2": 0.07398345566818129,
+        "fn": 59,
+        "fp": 7712,
+        "hits": [
+          114,
+          13
+        ],
+        "precision": 0.01620104605179232,
+        "recalls": [
+          0.6826347305389222,
+          0.6842105263157895
+        ],
+        "totals": [
+          167,
+          19
+        ],
+        "tp": 127
+      },
+      "moderate_fallback": {
+        "cutoff": 0.8930363759626493,
+        "detections": 7839,
+        "f1": 0.03165109034267913,
+        "f2": 0.07398345566818129,
+        "fn": 59,
+        "fp": 7712,
+        "hits": [
+          114,
+          13
+        ],
+        "precision": 0.01620104605179232,
+        "recalls": [
+          0.6826347305389222,
+          0.6842105263157895
+        ],
+        "totals": [
+          167,
+          19
+        ],
+        "tp": 127
+      }
+    }
+  },
+  "code": {
+    "evaluate_april.py": "f52262fc3c847ecf403c562e380c6f15e428ed73eb9bf9b6484607647d4d266c",
+    "measure.py": "3996d964043ab6b9107fb184ce270287f8614719f3778611ace7686897ad8589",
+    "protocol.json": "e1585aa3d707606adcb4a450b96dc360aef649afdb570d268a003e42d9d209d8"
+  },
+  "group": "A",
+  "rank_sha256": "c811e12853b538b17d129b1613d23e60a447b335d4aca554a5aa221f0c475844",
+  "reference_hits": [
+    109,
+    13
+  ],
+  "rotation": "D",
+  "sources": {
+    "D1_080426/20260408_090547.flac": {
+      "archive_box": "117c50abcecb78c9ccca17e11c31b6280fe1549bc3b5da5c94ce401dd02e54c7",
+      "natural": "d2220c1cf6c2725de9650e2f2e0f00e35ed5e762ea80745727945fd0db0ae384",
+      "proposal": "5863711d5bdba8bfb300111b22d70260f84e3bb3be5a982df142a772fc9f08a1"
+    },
+    "D1_080426/20260408_100000.flac": {
+      "archive_box": "664e147718825b6183dccbabddb8fe6fb6df7005aa3543e6c93cc03a44e87da8",
+      "natural": "a25725df0530f83c1cd006c43042a5b32f3e97918c30e792fd789f762cbaf624",
+      "proposal": "1c8394774dfde473537f97704bccd6d30fec4c492f4087d2cb7d677502c041d6"
+    },
+    "D1_080426/20260408_110000.flac": {
+      "archive_box": "d7544fd4f69fbbd9f87a95972e705768127842bfc6d6eebee1c10d15b19256b5",
+      "natural": "259166ed859675c56633bb5e613fd00190ffbe6c07ee8b45233d0e717e30d5d6",
+      "proposal": "7aff3350654a3eb1ea3b8a6f4f73e928db949898acfc1937abd3c0ab45b33452"
+    },
+    "D1_080426/20260408_120000.flac": {
+      "archive_box": "b14e4e51ef93dc3151721e606306b64c6c9bf311a7df9588b7cc4f82721f3428",
+      "natural": "0402eeb03fff19ecaac020345d7527e407f4df5bbd5c5180569467f1867c8b3a",
+      "proposal": "6f8648059c2d79695d9bef96d5398e31846dd6f43ac5236d72cc349a23babaa6"
+    },
+    "D1_080426/20260408_130000.flac": {
+      "archive_box": "d1f81d3cd5c221b1e28ec3a5b3168e3727a326cc7b1dea0e84957a06a7cef3bf",
+      "natural": "0317f17ed6ff7304ff49fc6ee77fe89a67574311cb9c0736127a5f13afd9ddef",
+      "proposal": "f3b1523f65781c7052209a6aad885cf51bf7d1f9d1124085f33122858e6fffd0"
+    },
+    "D1_080426/20260408_140000.flac": {
+      "archive_box": "30ab21541d7794806f5084280852cdce0a352bc7e8f248ef6e088c47ae798332",
+      "natural": "f0af007c5924d8dce8e150d045e36d5f888c51ca535f2d1ae4af89f003015d77",
+      "proposal": "fd566aeaebba179febc74c763a4bb254b17743ff38dec7d56ecf137c1e6fd751"
+    },
+    "D1_080426/20260408_150000.flac": {
+      "archive_box": "cd1b3dd8bc58c35b04968c09fa90bbb3bd72966dcb267404b65bb5060ed7f1b8",
+      "natural": "6bcb4be8fda233728ab5173a9f434f73b39b7b8a578d60d5a7714f1364d557b7",
+      "proposal": "cc4f87f4016f34b1026e60f5e12afcbde1eac9ba884bb1f03f76b713edb53466"
+    },
+    "D1_080426/20260408_160000.flac": {
+      "archive_box": "8e258f999ff3d88dff7c3f6f63c1d736fddd30347b43a29f3044fa447cc0bb5d",
+      "natural": "6fa5e5fbf1fd2e9d9931e1819d7a77c55b259d8b1f6d3ba5f3f0026c54159106",
+      "proposal": "0b64492116f9099f810c3a9b713e323639b636e898a9d2a4b672b27ffbbd836f"
+    },
+    "D1_080426/20260408_170000.flac": {
+      "archive_box": "d5a7bf680d9d6616c4584915562aa5fe2c02dc425a2677dce669ecf3e6a93893",
+      "natural": "0a25784551afcf7a9446be70d8838c21e238bc3e2fc4749972c5b4fd8d5eecc4",
+      "proposal": "1a8e258ace3d149e3a0d4b8d860138a23fb74fe10a7efcfd9675c5c112a42981"
+    },
+    "D1_080426/20260408_180000.flac": {
+      "archive_box": "e3ff67c6497cb977a0de43a260ee7f44204b109d96146bcf82f7c0375eeeaee1",
+      "natural": "5bce8cb0d6285c65eb944b3778001905b464d3926c097fa2d8222a415c4c56db",
+      "proposal": "3d0e0a77018ec1bfb175e16b4ae83858ef636c58b4dae149094ce66690e0bf48"
+    },
+    "D1_080426/20260408_190000.flac": {
+      "archive_box": "dcc45ef561c7d36f776c74911eec2ee59bca0349e806708eb2c688d2c89103ad",
+      "natural": "4872b8da9a9a14e5babc89da0ddaa15cb4372d9017f02a9bf2764ddd1689e0af",
+      "proposal": "55fa154eb3b71b41d31498ecbda7a3472df8502ec7911609e384b2fd6cfc2140"
+    },
+    "D1_080426/20260408_200000.flac": {
+      "archive_box": "531f21d990f6f389cf54e7cf18a20e691a62ec58d95ee5c2a9a3ff0c603030d2",
+      "natural": "d212fd97863c453572dcbf78eab5185c3097ff6409dab51f7a0e1ec286219b46",
+      "proposal": "24c7acff9ae76f4a21803d325630d9ab845f9bb1211e1b2977df65128b8557f5"
+    },
+    "D1_080426/20260408_220000.flac": {
+      "archive_box": "00bd7135ab0fc3931abea2806e369c284b4806558e5508fac11e9be4995c93e5",
+      "natural": "dd2bb8bfc66e6fd61c4b11b6ac1f4470bb91dc63931a06e60bc3564e0d4ac0ce",
+      "proposal": "b54fbb7b889ea77fc57af8eec461c01aa01a490bd33211fd184e302a90acbf1a"
+    },
+    "D1_080426/20260408_230000.flac": {
+      "archive_box": "f5f295141791dfdb2c5281f4af68573c6f5b0f2217ac63caefea752192070c77",
+      "natural": "14e7d66058871bcdbe1039c6bd907de39eee71fe569a11d7559b8b31bfd14a00",
+      "proposal": "3791517a54ad848f6cfca7ad4f67fa91fba70bc736cdd81f17dd5e90ae78426c"
+    },
+    "D1_120426/20260415_000000.flac": {
+      "archive_box": "0a6d4e70a97be9f590b555351b22183ea469f6e23105388794d7fb874035658d",
+      "natural": "edbd81e389613bd3bdda2556b29b582e646c933422898df397222954ba1b184d",
+      "proposal": "eb71fea379346fb3607ffc84848da7cc3d2160209f65470e37419c91fa77fdef"
+    },
+    "D1_120426/20260415_010000.flac": {
+      "archive_box": "73c9c2c6ce86ff567d31125f7f883b64a21272ef40c27aafce293ddb2af4f57a",
+      "natural": "80f9e88b866805af5524a962f436875d6b2d8d392c8cf1f9e1709c733b91cde8",
+      "proposal": "22cf489640abd99573eca17aeff9878a81c5a095462443796fd22993dba0b8ee"
+    },
+    "D1_120426/20260415_020000.flac": {
+      "archive_box": "f9052662fb9350bf0e53b81be86ee41a6bebeaa66aa3dc98061a18571f96bbc2",
+      "natural": "54eb6f2d8bc8000227cfcd0a31ec5973e18cd44ddde96ca4f44326cc6aa4183d",
+      "proposal": "072e1dd0aeb871e103a83e468f935ff3da249dcc788bb5ab92667b424a292874"
+    },
+    "D1_120426/20260415_030000.flac": {
+      "archive_box": "f26d05ec16217fb098c41a864d90c54b013fa916d6fc0fc130c7d9700a3cdf81",
+      "natural": "dc89d9cb25dc968f6fe14495dc0efbc0c9575ef6075135eb3aed35d35e4a04a0",
+      "proposal": "0a9245ed2b5d3af919bae81f0228aa9d7a114614961adb6dc4c1467cc337fc0f"
+    },
+    "D1_120426/20260415_040000.flac": {
+      "archive_box": "26f2519d9ace725e2b5935be100a6f339c5599157f5b15c747b379dcddc46bf8",
+      "natural": "1a6d6afc66eb22266537a901a4dc639f868309ea7b13821845c49a8b63a68464",
+      "proposal": "915a00586d877331bd380070176d73fc73ed37a07a53c82f38120ec852cef4aa"
+    },
+    "D1_120426/20260415_050000.flac": {
+      "archive_box": "48ebe98e1124d9b9f2165b661b6fb499671dbe48050538800d1f127e4cbe188d",
+      "natural": "65bea5f136be7fa37967596d1363b170611d44bc086a982e81314663f3f6eb43",
+      "proposal": "d914891d2f823a15184df95f19b42f51150be5791869fddfddfb1573d4d3be5b"
+    },
+    "D1_120426/20260415_060000.flac": {
+      "archive_box": "831dfb1b9f354790a893e0e4d0d7c67841caed51a752b8b14ec7bf5ed8787bdd",
+      "natural": "70f7548084aa0d3de3a055301332cd7bb3b0c9da1516e22a80592821ff613307",
+      "proposal": "e90f9805f24ee0f319b30b19d5bb0baef33df4be2ceb009411014a72a7899a00"
+    },
+    "D1_120426/20260415_070000.flac": {
+      "archive_box": "3e3285f803ecbc4925c0f38ed36c4c3a3edff0c329a9591e55fef3d3fc407b87",
+      "natural": "4654d16f715023f167f4a268fc0f38f2448e4a0cd4fbff83b1315138b7f9f091",
+      "proposal": "d009a607b6cf7c647c9f5fe1ac8168147f9fbee302cbdc9732219c9c4fbab827"
+    },
+    "D1_120426/20260415_080000.flac": {
+      "archive_box": "e7ac2ffee534e348c420f50f860c1eaf15b9158c50fd3475a66a6a8b469655a4",
+      "natural": "4dc17272e51ca594410989f1886ceb313b5367a8e9b23e7c97d6fb3a20ed7b34",
+      "proposal": "4859ed41aaff81f258c5834dd8d0b5fa830f43721cf37a542fc1352affbbf2ae"
+    },
+    "D1_120426/20260415_090000.flac": {
+      "archive_box": "5b9c6b859ed1a60668d7ea9d34feefa711a828d1bc9c9ee6e636440754dd56d2",
+      "natural": "41fa7e7503e124eb4cc6c6dac251f0a1f22870a5aa0fe77d4fc51b47d0802fb5",
+      "proposal": "f1ac20b7a3569237f826c0522b9c01df6ac923e28d28a856ac963b6738f16e04"
+    },
+    "D1_120426/20260415_100000.flac": {
+      "archive_box": "2e991e113d3dadee5285732f7f6cfa6cce3d2d7ca209439b2d84e4c34bea35e0",
+      "natural": "d5457e2f045f871e218582243b34ef3e6ead586475b7f41a2554abbd90a439c3",
+      "proposal": "6a7664190aabdde81bacd5a8a18e36ce1626011c264c20b10e3023fafe72c360"
+    },
+    "D1_120426/20260415_110000.flac": {
+      "archive_box": "2ecbca1b487fd32f322c60ac722180c41da72d9607a10bbb15f139759601a3b9",
+      "natural": "ea42bbcbc64ce8f0fee91985dc07762df82c08cdf8943692f0d33e15600bffc4",
+      "proposal": "b1e75dc380077b5f62d4f0d176a87b9dd34c90f9e0d835c44366404bb7a60a43"
+    },
+    "D1_120426/20260415_120000.flac": {
+      "archive_box": "28019f74da0e93d3a7ab43cc22f69a023820a763d07f37e1f646032a7774b65f",
+      "natural": "7031dc6d9e916f1fe421c18ba5d06fe541eb16aa10f6744eb528219b20b67df8",
+      "proposal": "653ad93e318f396440bc18efaddd82536c9dd302cba28265c8d6319d563f5dc6"
+    }
+  }
+}

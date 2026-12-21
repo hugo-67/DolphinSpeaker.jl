@@ -1,0 +1,25 @@
+test_cardinality_and_no_fake_support (test_contract.Ranking.test_cardinality_and_no_fake_support) ... ok
+test_invariant_unseen_labels (test_contract.Ranking.test_invariant_unseen_labels) ... /home/spin/miniconda3/lib/python3.12/site-packages/sklearn/preprocessing/_data.py:2912: UserWarning: n_quantiles (200) is greater than the total number of samples (101). n_quantiles is set to n_samples.
+  warnings.warn(
+/home/spin/miniconda3/lib/python3.12/site-packages/sklearn/preprocessing/_data.py:2912: UserWarning: n_quantiles (200) is greater than the total number of samples (81). n_quantiles is set to n_samples.
+  warnings.warn(
+/home/spin/miniconda3/lib/python3.12/site-packages/sklearn/preprocessing/_data.py:2912: UserWarning: n_quantiles (200) is greater than the total number of samples (90). n_quantiles is set to n_samples.
+  warnings.warn(
+/home/spin/miniconda3/lib/python3.12/site-packages/sklearn/preprocessing/_data.py:2912: UserWarning: n_quantiles (200) is greater than the total number of samples (110). n_quantiles is set to n_samples.
+  warnings.warn(
+/home/spin/miniconda3/lib/python3.12/site-packages/sklearn/preprocessing/_data.py:2912: UserWarning: n_quantiles (200) is greater than the total number of samples (101). n_quantiles is set to n_samples.
+  warnings.warn(
+/home/spin/miniconda3/lib/python3.12/site-packages/sklearn/preprocessing/_data.py:2912: UserWarning: n_quantiles (200) is greater than the total number of samples (197). n_quantiles is set to n_samples.
+  warnings.warn(
+/home/spin/miniconda3/lib/python3.12/site-packages/sklearn/preprocessing/_data.py:2912: UserWarning: n_quantiles (200) is greater than the total number of samples (174). n_quantiles is set to n_samples.
+  warnings.warn(
+ok
+test_mask_and_empty_recording (test_contract.Ranking.test_mask_and_empty_recording) ... ok
+test_sampling_redistribution (test_contract.Ranking.test_sampling_redistribution) ... ok
+test_sibling_and_displaced_self_exclusion (test_contract.Ranking.test_sibling_and_displaced_self_exclusion) ... ok
+test_union_and_ties (test_contract.Ranking.test_union_and_ties) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 21.757s
+
+OK

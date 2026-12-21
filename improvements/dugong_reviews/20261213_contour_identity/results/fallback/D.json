@@ -1,0 +1,197 @@
+{
+  "cal": "A",
+  "candidates_sha256": "e5193e29a03cf2242fd4638f529a008ebc2d1b256487278b8c31a9948801b708",
+  "cut_hours": 7.353611111111111,
+  "cut_sha256": "231bda1d09b0ea04066e014a2d6b6fa92c48e42564b9a01dc2acb14b4a49d12f",
+  "fit": "BC",
+  "generator": "0ed106050eaeedd7ebf77abf785d7e14d4e4f509e3cdb86665fcb64d2ac9461d",
+  "generator_lineage": {
+    "candidate_mining": [],
+    "donor": [
+      "B",
+      "C"
+    ],
+    "early_stopping": [],
+    "normalization": [],
+    "review_acquisition": [],
+    "weights": [
+      "B",
+      "C"
+    ]
+  },
+  "model": "324d5a7c45b9d2023580a53e87a94bfb3845e62fda36007f0fb582224c9d3418",
+  "roles": {
+    "D1_080426/20260408_090547.flac": "cut",
+    "D1_080426/20260408_100000.flac": "overlay",
+    "D1_080426/20260408_110000.flac": "overlay",
+    "D1_080426/20260408_120000.flac": "cut",
+    "D1_080426/20260408_130000.flac": "overlay",
+    "D1_080426/20260408_140000.flac": "overlay",
+    "D1_080426/20260408_150000.flac": "cut",
+    "D1_080426/20260408_160000.flac": "overlay",
+    "D1_080426/20260408_170000.flac": "overlay",
+    "D1_080426/20260408_180000.flac": "cut",
+    "D1_080426/20260408_190000.flac": "overlay",
+    "D1_080426/20260408_200000.flac": "overlay",
+    "D1_080426/20260408_220000.flac": "cut",
+    "D1_080426/20260408_230000.flac": "overlay",
+    "D1_080426/20260411_000000.flac": "held",
+    "D1_080426/20260411_010000.flac": "held",
+    "D1_080426/20260411_020000.flac": "held",
+    "D1_080426/20260411_030000.flac": "held",
+    "D1_080426/20260411_040000.flac": "held",
+    "D1_080426/20260411_050000.flac": "held",
+    "D1_080426/20260411_060000.flac": "held",
+    "D1_080426/20260411_070000.flac": "held",
+    "D1_080426/20260411_080000.flac": "held",
+    "D1_080426/20260411_090000.flac": "held",
+    "D1_080426/20260411_100000.flac": "held",
+    "D1_120426/20260412_084505.flac": "held",
+    "D1_120426/20260412_090000.flac": "held",
+    "D1_120426/20260412_100000.flac": "held",
+    "D1_120426/20260412_110000.flac": "held",
+    "D1_120426/20260412_120000.flac": "held",
+    "D1_120426/20260412_130000.flac": "held",
+    "D1_120426/20260412_140000.flac": "held",
+    "D1_120426/20260412_150000.flac": "held",
+    "D1_120426/20260412_160000.flac": "held",
+    "D1_120426/20260412_170000.flac": "held",
+    "D1_120426/20260412_180000.flac": "held",
+    "D1_120426/20260412_190000.flac": "held",
+    "D1_120426/20260412_200000.flac": "held",
+    "D1_120426/20260412_210000.flac": "held",
+    "D1_120426/20260412_220000.flac": "held",
+    "D1_120426/20260412_230000.flac": "held",
+    "D1_120426/20260415_000000.flac": "cut",
+    "D1_120426/20260415_010000.flac": "overlay",
+    "D1_120426/20260415_020000.flac": "overlay",
+    "D1_120426/20260415_030000.flac": "cut",
+    "D1_120426/20260415_040000.flac": "overlay",
+    "D1_120426/20260415_050000.flac": "overlay",
+    "D1_120426/20260415_060000.flac": "cut",
+    "D1_120426/20260415_070000.flac": "overlay",
+    "D1_120426/20260415_080000.flac": "overlay",
+    "D1_120426/20260415_090000.flac": "cut",
+    "D1_120426/20260415_100000.flac": "overlay",
+    "D1_120426/20260415_110000.flac": "overlay",
+    "D1_120426/20260415_120000.flac": "cut"
+  },
+  "scores": {
+    "D1_080426/20260408_090547.flac": "b15109a7248f5eecc3dc2085e6fa560f65c656fe904fbd29774c723d6e59afe0",
+    "D1_080426/20260408_120000.flac": "deb3937953aec2644af934779b86f1a62175ae8a72ec94be0bdc84da7c6b629f",
+    "D1_080426/20260408_150000.flac": "6d6301438573372c54d04140b1a42e3e0ad1308c20b40e0f2083fab98ed647e9",
+    "D1_080426/20260408_180000.flac": "c1f4b5bf15e2fe089a8c2a2223400b539bbbcf22befbb7eaa780c2a4e5098c1e",
+    "D1_080426/20260408_220000.flac": "341c792e0bd77c88c3101429187de1230b9e21c87e6b7523a326b1abbec4cb82",
+    "D1_080426/20260411_000000.flac": "ca02d0c4f4768f76b644a6cdf3c24f1e4e820296eb7f843a30780c7a3b174a96",
+    "D1_080426/20260411_010000.flac": "466bc3770e273c01d9b7b641912ccbd467f35b5fcb83d8274f4ba6fabad9f258",
+    "D1_080426/20260411_020000.flac": "fe5940b045ecdb0034189a27a99f3300b5d7b6eee9f516ec14cca48a28a50d4c",
+    "D1_080426/20260411_030000.flac": "13b6bf7feb2eff01eabc5542f2450b6ed6134bfc4935986e4cb884a6d768589a",
+    "D1_080426/20260411_040000.flac": "f56e7cfddb03908f61f68e833afb697ffbd75fe0df5b3ac8eb9636208b7355ba",
+    "D1_080426/20260411_050000.flac": "82427d81cad1a5b83b1d1607dff2dee29309cc93c34ccab817e102bf380e42bf",
+    "D1_080426/20260411_060000.flac": "6657f88c7c0d9d609c6b99bafd25bb17036ef39d28b8581f089e578ba41cd37e",
+    "D1_080426/20260411_070000.flac": "645e9003ea62515013041c2a1bfb33cfa576338aaf489cace71687fe91672591",
+    "D1_080426/20260411_080000.flac": "78d8df915ea5ee78d7da923542761cb7a96880e6e67a11326c73c7e299657db4",
+    "D1_080426/20260411_090000.flac": "f0d1a2f7a3a4dc588eb769356e35d765d2e3ab603656b0f76a49a460bdcb7a20",
+    "D1_080426/20260411_100000.flac": "54ea6a3b31951025c69f25273fc253f3fa133b9920956e45489894ca33a30fce",
+    "D1_120426/20260412_084505.flac": "15eccbe088c8dbf71bf48432a50f57ce949371658393afe140cccaddf45ef9b6",
+    "D1_120426/20260412_090000.flac": "ee8a9788fa03a06d8bc4dcd30b21e9b039f796ef4523d0b7b82b869daa5568eb",
+    "D1_120426/20260412_100000.flac": "574476f4ae3368f22392a9b59d36db01fe25e3872e86ddb9b5605db09032abeb",
+    "D1_120426/20260412_110000.flac": "179d35f587aa99b0eeeb1aff964567bc0c01797968dacdd7fa0bb69ad244c697",
+    "D1_120426/20260412_120000.flac": "bd123366d31b286269e33e398ae375a8e56ff3c461abf3886edd9a35abf9ad39",
+    "D1_120426/20260412_130000.flac": "40d5fc93c02513ccbf21e5b1708dc7c6fee8356ca00fb744cb36f7ad5bc2e4ee",
+    "D1_120426/20260412_140000.flac": "0548f9e9e0463d07e9487f74b7457a0f5eb24eafbc9c8e4a755064b797a115df",
+    "D1_120426/20260412_150000.flac": "6c8c3197d3bfca9ac3e9f1d64bec6e520c3a6b077d3da7719f8b1b068316e628",
+    "D1_120426/20260412_160000.flac": "adf826e357afa64b6037630b1209fdd764ea908f24cdc5bdc61f57db02f960c0",
+    "D1_120426/20260412_170000.flac": "49e63e22515016557cc9dae9d32f6913ab4a0836606715f8e1c4f9304dccf101",
+    "D1_120426/20260412_180000.flac": "40a770b37acec85c76298ee9b5738a73442e7a896ab0d8835401e76715fcc397",
+    "D1_120426/20260412_190000.flac": "df8016893e5474919e302d773a2690fbe9a67fa72c1abedaa40ec6c8ae7237fe",
+    "D1_120426/20260412_200000.flac": "4e5a7104f350a80310c7e51b665c7a1c2afb865702c81a333e9ccd598e1b95b4",
+    "D1_120426/20260412_210000.flac": "ce0c2965f43e00751187efc1ee1a2fbd24a672758f4c5dd43f805ce1ccb25a92",
+    "D1_120426/20260412_220000.flac": "6738a35e5b62eb2496ee07d1cc1d98fa22ecdfb9a7db4e8210b6875d2d4bb3e6",
+    "D1_120426/20260412_230000.flac": "1b6b4f6b7217f0373635ab0f2a885055f9df223b5c24abb829f59bd9eba399c4",
+    "D1_120426/20260415_000000.flac": "017f00f5b0b8cac5a9ec43890d1162909be6b852604b4c45d4dcd7d689a219fb",
+    "D1_120426/20260415_030000.flac": "d92e1375aa7458c16829dfd02bb52e1ab585de6fc6ed6b86a278b788c83afa4f",
+    "D1_120426/20260415_060000.flac": "496087ef9515ada229f7fb30d6d9540b7069dd7de8dea17b2c30d2facf990c3d",
+    "D1_120426/20260415_090000.flac": "8c5fdceff501457a77c4b435638b6f36dded472644991a6845e250dc777011c9",
+    "D1_120426/20260415_120000.flac": "fd8682e540a69d31d9c3c0046d969e6fd943f00445b9b2755c69ea33ab5c362e"
+  },
+  "training": {
+    "bags": 1,
+    "base": "legacy five-leaf overlay",
+    "expanded_fit_rows": 540290,
+    "files": 17,
+    "fit_rows": 279529,
+    "inner": {
+      "0": {
+        "fit": 126517,
+        "positive": 308,
+        "scored": 153012
+      },
+      "1": {
+        "fit": 153012,
+        "positive": 7,
+        "scored": 126517
+      }
+    },
+    "inner_bags": 1,
+    "marking_rate": 0.0006354294556636552,
+    "positive_weight": 315.0,
+    "positives": 315,
+    "posterior_residual": 0.3,
+    "share_mean": 0.19908593722968082,
+    "share_sum": 55587.5808776481,
+    "unmarked_at_one": 18434
+  },
+  "verifiers": {
+    "0.05": {
+      "cross": {
+        "B": "C",
+        "C": "B"
+      },
+      "fit": "d69bff6334e7a47e151ebe191594eec4a9190b33e01a974ace29f908ea020b3f",
+      "groups": {
+        "donor": [],
+        "early_stopping": [],
+        "feature_normalization": [
+          "B",
+          "C"
+        ],
+        "mining": [],
+        "review_acquisition": [],
+        "weights": [
+          "B",
+          "C"
+        ]
+      },
+      "models": "60511e1bee7e43d3c16044a9155fd3c423f0e6e6e9cd6ccd0cc178a62e3f2390"
+    },
+    "0.075": {
+      "cross": {
+        "B": "C",
+        "C": "B"
+      },
+      "fit": "7a2fe62091a5ac6b79f2ffa33b31e8a959ef3e04f45b2947e34ccef5dd0986ac",
+      "groups": {
+        "donor": [
+          "B",
+          "C"
+        ],
+        "early_stopping": [],
+        "feature_normalization": [
+          "B",
+          "C"
+        ],
+        "mining": [
+          "B",
+          "C"
+        ],
+        "review_acquisition": [],
+        "weights": [
+          "B",
+          "C"
+        ]
+      },
+      "models": "bf30a083758dda15fe40e52d4a145d6e828c5a4e85a3ef85461799bb36569038"
+    }
+  }
+}

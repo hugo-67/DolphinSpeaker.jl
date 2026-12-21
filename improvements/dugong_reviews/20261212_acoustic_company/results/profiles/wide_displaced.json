@@ -1,0 +1,669 @@
+{
+  "1233": {
+    "days": {
+      "20260408": {
+        "frames": 1999344000,
+        "reference": 1,
+        "selections": 57,
+        "trill": 1
+      },
+      "20260409": {
+        "chirp": 10,
+        "frames": 3456000000,
+        "reference": 78,
+        "selections": 137,
+        "trill": 13
+      },
+      "20260410": {
+        "chirp": 16,
+        "frames": 3456000000,
+        "reference": 62,
+        "selections": 187,
+        "trill": 13
+      },
+      "20260411": {
+        "chirp": 10,
+        "frames": 1584000000,
+        "reference": 385,
+        "selections": 36,
+        "trill": 1
+      },
+      "20260412": {
+        "frames": 2174160000,
+        "reference": 46,
+        "selections": 86,
+        "trill": 11
+      },
+      "20260413": {
+        "chirp": 52,
+        "frames": 3456000000,
+        "reference": 172,
+        "selections": 256,
+        "trill": 12
+      },
+      "20260414": {
+        "chirp": 32,
+        "frames": 3456000000,
+        "reference": 145,
+        "selections": 448,
+        "trill": 17
+      },
+      "20260415": {
+        "chirp": 4,
+        "frames": 1728000000,
+        "reference": 185,
+        "selections": 26,
+        "trill": 6
+      }
+    },
+    "f2": 0.17905588714053175,
+    "fn": 876,
+    "hits": {
+      "chirp": 124,
+      "trill": 74
+    },
+    "hours": 123.31888888888889,
+    "isolated": {
+      "chirp": 7,
+      "trill": 16
+    },
+    "joint": {
+      "chirp": 120,
+      "trill": 72
+    },
+    "n": 1074,
+    "precision": 0.16058394160583941,
+    "selections": 1233,
+    "time50": {
+      "chirp": 103,
+      "trill": 64
+    },
+    "tp": 198,
+    "unmatched": 1035,
+    "unmatched_per_hour": 8.392874841197617
+  },
+  "24305": {
+    "days": {
+      "20260408": {
+        "frames": 1999344000,
+        "reference": 1,
+        "selections": 1404,
+        "trill": 1
+      },
+      "20260409": {
+        "chirp": 13,
+        "frames": 3456000000,
+        "reference": 78,
+        "selections": 1358,
+        "trill": 26
+      },
+      "20260410": {
+        "chirp": 30,
+        "frames": 3456000000,
+        "reference": 62,
+        "selections": 1041,
+        "trill": 24
+      },
+      "20260411": {
+        "chirp": 178,
+        "frames": 1584000000,
+        "reference": 385,
+        "selections": 1215,
+        "trill": 43
+      },
+      "20260412": {
+        "frames": 2174160000,
+        "reference": 46,
+        "selections": 1319,
+        "trill": 39
+      },
+      "20260413": {
+        "chirp": 129,
+        "frames": 3456000000,
+        "reference": 172,
+        "selections": 8278,
+        "trill": 15
+      },
+      "20260414": {
+        "chirp": 94,
+        "frames": 3456000000,
+        "reference": 145,
+        "selections": 8110,
+        "trill": 26
+      },
+      "20260415": {
+        "chirp": 146,
+        "frames": 1728000000,
+        "reference": 185,
+        "selections": 1580,
+        "trill": 16
+      }
+    },
+    "f2": 0.136358868571029,
+    "fn": 294,
+    "hits": {
+      "chirp": 590,
+      "trill": 190
+    },
+    "hours": 123.31888888888889,
+    "isolated": {
+      "chirp": 17,
+      "trill": 33
+    },
+    "joint": {
+      "chirp": 581,
+      "trill": 188
+    },
+    "n": 1074,
+    "precision": 0.03209216210656243,
+    "selections": 24305,
+    "time50": {
+      "chirp": 541,
+      "trill": 163
+    },
+    "tp": 780,
+    "unmatched": 23525,
+    "unmatched_per_hour": 190.76558515862217
+  },
+  "247": {
+    "days": {
+      "20260408": {
+        "frames": 1999344000,
+        "reference": 1,
+        "selections": 22,
+        "trill": 1
+      },
+      "20260409": {
+        "chirp": 7,
+        "frames": 3456000000,
+        "reference": 78,
+        "selections": 42,
+        "trill": 8
+      },
+      "20260410": {
+        "chirp": 4,
+        "frames": 3456000000,
+        "reference": 62,
+        "selections": 23,
+        "trill": 2
+      },
+      "20260411": {
+        "frames": 1584000000,
+        "reference": 385,
+        "selections": 5
+      },
+      "20260412": {
+        "frames": 2174160000,
+        "reference": 46,
+        "selections": 24,
+        "trill": 1
+      },
+      "20260413": {
+        "chirp": 6,
+        "frames": 3456000000,
+        "reference": 172,
+        "selections": 20,
+        "trill": 1
+      },
+      "20260414": {
+        "chirp": 9,
+        "frames": 3456000000,
+        "reference": 145,
+        "selections": 111,
+        "trill": 13
+      },
+      "20260415": {
+        "frames": 1728000000,
+        "reference": 185,
+        "selections": 0
+      }
+    },
+    "f2": 0.05723090468853181,
+    "fn": 1022,
+    "hits": {
+      "chirp": 26,
+      "trill": 26
+    },
+    "hours": 123.31888888888889,
+    "isolated": {
+      "chirp": 3,
+      "trill": 5
+    },
+    "joint": {
+      "chirp": 26,
+      "trill": 26
+    },
+    "n": 1074,
+    "precision": 0.21052631578947367,
+    "selections": 247,
+    "time50": {
+      "chirp": 25,
+      "trill": 20
+    },
+    "tp": 52,
+    "unmatched": 195,
+    "unmatched_per_hour": 1.5812662744285366
+  },
+  "6166": {
+    "days": {
+      "20260408": {
+        "frames": 1999344000,
+        "reference": 1,
+        "selections": 218,
+        "trill": 1
+      },
+      "20260409": {
+        "chirp": 12,
+        "frames": 3456000000,
+        "reference": 78,
+        "selections": 403,
+        "trill": 20
+      },
+      "20260410": {
+        "chirp": 28,
+        "frames": 3456000000,
+        "reference": 62,
+        "selections": 445,
+        "trill": 21
+      },
+      "20260411": {
+        "chirp": 74,
+        "frames": 1584000000,
+        "reference": 385,
+        "selections": 320,
+        "trill": 20
+      },
+      "20260412": {
+        "frames": 2174160000,
+        "reference": 46,
+        "selections": 455,
+        "trill": 29
+      },
+      "20260413": {
+        "chirp": 110,
+        "frames": 3456000000,
+        "reference": 172,
+        "selections": 1839,
+        "trill": 13
+      },
+      "20260414": {
+        "chirp": 65,
+        "frames": 3456000000,
+        "reference": 145,
+        "selections": 2191,
+        "trill": 24
+      },
+      "20260415": {
+        "chirp": 67,
+        "frames": 1728000000,
+        "reference": 185,
+        "selections": 295,
+        "trill": 11
+      }
+    },
+    "f2": 0.23657044542152553,
+    "fn": 579,
+    "hits": {
+      "chirp": 356,
+      "trill": 139
+    },
+    "hours": 123.31888888888889,
+    "isolated": {
+      "chirp": 11,
+      "trill": 26
+    },
+    "joint": {
+      "chirp": 349,
+      "trill": 137
+    },
+    "n": 1074,
+    "precision": 0.08027894907557574,
+    "selections": 6166,
+    "time50": {
+      "chirp": 316,
+      "trill": 121
+    },
+    "tp": 495,
+    "unmatched": 5671,
+    "unmatched_per_hour": 45.986466883508875
+  },
+  "f2": {
+    "days": {
+      "20260408": {
+        "frames": 1999344000,
+        "reference": 1,
+        "selections": 702,
+        "trill": 1
+      },
+      "20260409": {
+        "chirp": 10,
+        "frames": 3456000000,
+        "reference": 78,
+        "selections": 137,
+        "trill": 13
+      },
+      "20260410": {
+        "chirp": 25,
+        "frames": 3456000000,
+        "reference": 62,
+        "selections": 350,
+        "trill": 19
+      },
+      "20260411": {
+        "chirp": 150,
+        "frames": 1584000000,
+        "reference": 385,
+        "selections": 736,
+        "trill": 39
+      },
+      "20260412": {
+        "frames": 2174160000,
+        "reference": 46,
+        "selections": 845,
+        "trill": 37
+      },
+      "20260413": {
+        "chirp": 93,
+        "frames": 3456000000,
+        "reference": 172,
+        "selections": 990,
+        "trill": 13
+      },
+      "20260414": {
+        "chirp": 29,
+        "frames": 3456000000,
+        "reference": 145,
+        "selections": 434,
+        "trill": 17
+      },
+      "20260415": {
+        "chirp": 125,
+        "frames": 1728000000,
+        "reference": 185,
+        "selections": 935,
+        "trill": 15
+      }
+    },
+    "f2": 0.31087533156498676,
+    "fn": 488,
+    "hits": {
+      "chirp": 432,
+      "trill": 154
+    },
+    "hours": 123.31888888888889,
+    "isolated": {
+      "chirp": 14,
+      "trill": 28
+    },
+    "joint": {
+      "chirp": 426,
+      "trill": 152
+    },
+    "n": 1074,
+    "precision": 0.11425229089491129,
+    "selections": 5129,
+    "time50": {
+      "chirp": 388,
+      "trill": 128
+    },
+    "tp": 586,
+    "unmatched": 4543,
+    "unmatched_per_hour": 36.83944966527611
+  },
+  "hindsight": {
+    "ceiling": {
+      "cutoff": 4.115273990315281e-05,
+      "detections": 2192434,
+      "f1": 0.00095463522357794,
+      "f2": 0.0023830875892804303,
+      "fn": 27,
+      "fp": 2191387,
+      "hits": [
+        815,
+        232
+      ],
+      "precision": 0.0004775514337033635,
+      "recalls": [
+        0.9772182254196643,
+        0.9666666666666667
+      ],
+      "totals": [
+        834,
+        240
+      ],
+      "tp": 1047
+    },
+    "f2": {
+      "cutoff": 0.7476314305019376,
+      "detections": 5944,
+      "f1": 0.13935594186377886,
+      "f2": 0.23876953125,
+      "fn": 585,
+      "fp": 5455,
+      "hits": [
+        352,
+        137
+      ],
+      "precision": 0.0822678331090175,
+      "recalls": [
+        0.42206235011990406,
+        0.5708333333333333
+      ],
+      "totals": [
+        834,
+        240
+      ],
+      "tp": 489
+    },
+    "moderate": {
+      "cutoff": 0.5665066273986341,
+      "detections": 10137,
+      "f1": 0.113995183302114,
+      "f2": 0.22136769902307213,
+      "fn": 435,
+      "fp": 9498,
+      "hits": [
+        473,
+        166
+      ],
+      "precision": 0.0630364013021604,
+      "recalls": [
+        0.5671462829736211,
+        0.6916666666666667
+      ],
+      "totals": [
+        834,
+        240
+      ],
+      "tp": 639
+    },
+    "strict": {
+      "cutoff": 0.0006344802920678217,
+      "detections": 425038,
+      "f1": 0.0045856488434965455,
+      "f2": 0.011378087922223723,
+      "fn": 97,
+      "fp": 424061,
+      "hits": [
+        751,
+        226
+      ],
+      "precision": 0.0022986180059194707,
+      "recalls": [
+        0.9004796163069544,
+        0.9416666666666667
+      ],
+      "totals": [
+        834,
+        240
+      ],
+      "tp": 977
+    }
+  },
+  "moderate": {
+    "days": {
+      "20260408": {
+        "frames": 1999344000,
+        "reference": 1,
+        "selections": 1018,
+        "trill": 1
+      },
+      "20260409": {
+        "chirp": 10,
+        "frames": 3456000000,
+        "reference": 78,
+        "selections": 137,
+        "trill": 13
+      },
+      "20260410": {
+        "chirp": 24,
+        "frames": 3456000000,
+        "reference": 62,
+        "selections": 333,
+        "trill": 19
+      },
+      "20260411": {
+        "chirp": 153,
+        "frames": 1584000000,
+        "reference": 385,
+        "selections": 783,
+        "trill": 39
+      },
+      "20260412": {
+        "frames": 2174160000,
+        "reference": 46,
+        "selections": 907,
+        "trill": 38
+      },
+      "20260413": {
+        "chirp": 89,
+        "frames": 3456000000,
+        "reference": 172,
+        "selections": 823,
+        "trill": 13
+      },
+      "20260414": {
+        "chirp": 29,
+        "frames": 3456000000,
+        "reference": 145,
+        "selections": 434,
+        "trill": 17
+      },
+      "20260415": {
+        "chirp": 137,
+        "frames": 1728000000,
+        "reference": 185,
+        "selections": 1250,
+        "trill": 16
+      }
+    },
+    "f2": 0.29956918144474504,
+    "fn": 476,
+    "hits": {
+      "chirp": 442,
+      "trill": 156
+    },
+    "hours": 123.31888888888889,
+    "isolated": {
+      "chirp": 15,
+      "trill": 28
+    },
+    "joint": {
+      "chirp": 437,
+      "trill": 154
+    },
+    "n": 1074,
+    "precision": 0.10518909410729992,
+    "selections": 5685,
+    "time50": {
+      "chirp": 404,
+      "trill": 131
+    },
+    "tp": 598,
+    "unmatched": 5087,
+    "unmatched_per_hour": 41.25077711804085
+  },
+  "strict": {
+    "days": {
+      "20260408": {
+        "frames": 1999344000,
+        "reference": 1,
+        "selections": 125593,
+        "trill": 1
+      },
+      "20260409": {
+        "chirp": 13,
+        "frames": 3456000000,
+        "reference": 78,
+        "selections": 780,
+        "trill": 24
+      },
+      "20260410": {
+        "chirp": 30,
+        "frames": 3456000000,
+        "reference": 62,
+        "selections": 1340,
+        "trill": 24
+      },
+      "20260411": {
+        "chirp": 243,
+        "frames": 1584000000,
+        "reference": 385,
+        "selections": 5139,
+        "trill": 57
+      },
+      "20260412": {
+        "frames": 2174160000,
+        "reference": 46,
+        "selections": 5302,
+        "trill": 43
+      },
+      "20260413": {
+        "chirp": 131,
+        "frames": 3456000000,
+        "reference": 172,
+        "selections": 10868,
+        "trill": 15
+      },
+      "20260414": {
+        "chirp": 85,
+        "frames": 3456000000,
+        "reference": 145,
+        "selections": 4750,
+        "trill": 26
+      },
+      "20260415": {
+        "chirp": 166,
+        "frames": 1728000000,
+        "reference": 185,
+        "selections": 129326,
+        "trill": 18
+      }
+    },
+    "f2": 0.01524040167853191,
+    "fn": 198,
+    "hits": {
+      "chirp": 668,
+      "trill": 208
+    },
+    "hours": 123.31888888888889,
+    "isolated": {
+      "chirp": 17,
+      "trill": 37
+    },
+    "joint": {
+      "chirp": 658,
+      "trill": 207
+    },
+    "n": 1074,
+    "precision": 0.0030943348239832144,
+    "selections": 283098,
+    "time50": {
+      "chirp": 628,
+      "trill": 185
+    },
+    "tp": 876,
+    "unmatched": 282222,
+    "unmatched_per_hour": 2288.5545153936946
+  }
+}

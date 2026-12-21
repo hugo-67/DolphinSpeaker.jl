@@ -1,0 +1,31 @@
+{
+  "calibration_group": "D",
+  "device": "cuda",
+  "held_group": "C",
+  "input_receipt_sha256": "774f0624df5d645db82dab32d38e9b07a705bacf5071965c01a194ea65fdd1be",
+  "rotation": "C",
+  "seed": 5057431267316533198,
+  "settings": {
+    "batch": 12,
+    "call_delta": 0.85,
+    "delta_outside_weight": 0.25,
+    "end_lr_fraction": 0.15,
+    "learning_rate": 0.0015,
+    "nuisance_delta": 0.4,
+    "ordinary_sham_order_weight": 0.2,
+    "other_delta": 0.35,
+    "steps": 1800,
+    "weak_unlabelled": 0.22
+  },
+  "sources": {
+    "PROTOCOL.md": "6d16ccbc7024d0c8b45ef8c36291e40ee800d55e7d6133e2984678a3c4d92e18",
+    "fit.py": "94db89f358d987ec0acf7077d9b82bb1d8f9f5dab6489a8ccab916779ac6aacd",
+    "prepare.py": "77031c269313b46c80ecba305dfc50b5300868c59ae97025eed5717005316efa",
+    "project.py": "db301af980f945d80c6e86c969b3d75efd2bbd62c6cbe99aad3abff88c5ba764",
+    "protocol.json": "e1585aa3d707606adcb4a450b96dc360aef649afdb570d268a003e42d9d209d8",
+    "render.py": "9c78623cf80a1e020b92fd9f7ad4ff4e9518ba6cb88e8db6e0518b21eef74887",
+    "separator.py": "3622d662101c43972b82f3492c91ae6dc32b0bc20e1bfdb4b8c1e3f47a342108"
+  },
+  "torch": "2.11.0+cu130",
+  "training_groups": "AB"
+}

@@ -1,0 +1,181 @@
+{
+  "audit": {
+    "comparisons": 5,
+    "hash": "6f4ec59a407283b41a4339f13ca99de39ab92be37084403758b035d9c50ccf43",
+    "readings": 1122
+  },
+  "cli": "c10a71064252ef37ef442125277cb5d7f8bce584e2f8ea0e3a51c4f7793f0691",
+  "fallback_audit": {
+    "comparisons": 1,
+    "hash": "b072ce210bc880d6331e8e75f0b267e8ace5435fafe9f842489efe70bda44ec5",
+    "readings": 260
+  },
+  "fits": {
+    "events/april_b/conservative": {
+      "arms": 3,
+      "reloaded_models": 48,
+      "rows": 9740,
+      "sha256": "a295ec40f29df1861a314d0b95f17f92ed6b33a5733e124fdb6af2a8392d1502",
+      "thresholds": 36
+    },
+    "events/april_b/core": {
+      "arms": 3,
+      "reloaded_models": 48,
+      "rows": 8529,
+      "sha256": "c996eaddeb1676ad209ba1b16f715e4bc116af2a2e108cf6e46dd006d4cd5812",
+      "thresholds": 36
+    },
+    "events/april_b/equal": {
+      "arms": 3,
+      "reloaded_models": 48,
+      "rows": 9829,
+      "sha256": "419c1a19df4dff88c7e782558867c07448136fe1ee50071584abd0a16fc2cdb3",
+      "thresholds": 36
+    },
+    "events/april_b/equal_conservative": {
+      "arms": 3,
+      "reloaded_models": 48,
+      "rows": 9740,
+      "sha256": "c48c9caefdcc00e7921047acaadd786ea550735a1203c4b9d7902c582d28ff2f",
+      "thresholds": 36
+    },
+    "events/april_b/padded": {
+      "arms": 3,
+      "reloaded_models": 48,
+      "rows": 8529,
+      "sha256": "da634bbbdc31a178ec54b1cecd87ea4854f8bae7b994b8861a3446f5fc13a707",
+      "thresholds": 36
+    },
+    "events/april_b/valley": {
+      "arms": 3,
+      "reloaded_models": 48,
+      "rows": 9829,
+      "sha256": "d740a6418673a4f79fa3b1aff34df95ca817ceab369ceacbd49ef12b0de5690a",
+      "thresholds": 36
+    },
+    "events/june_b2/conservative": {
+      "arms": 3,
+      "reloaded_models": 48,
+      "rows": 12150,
+      "sha256": "b5612cb851a2d7db4f1b5a0bbe7c815107c44630b38cc8da4ce73a1d78170da9",
+      "thresholds": 36
+    },
+    "events/june_b2/core": {
+      "arms": 3,
+      "reloaded_models": 48,
+      "rows": 10661,
+      "sha256": "ce00f941ccab9962ffc7161f738849bcdd2c2a723b9e394490344d9abb47af50",
+      "thresholds": 36
+    },
+    "events/june_b2/equal": {
+      "arms": 3,
+      "reloaded_models": 48,
+      "rows": 12255,
+      "sha256": "41a9c08bfeb9009af54573c4d68a2379db5cb140bcc1acbefda887dbf393a1c0",
+      "thresholds": 36
+    },
+    "events/june_b2/equal_conservative": {
+      "arms": 3,
+      "reloaded_models": 48,
+      "rows": 12150,
+      "sha256": "18e26bbd16b82fa97cebd3e258a798a0490048b3bf2a4b61511e42cdfed01885",
+      "thresholds": 36
+    },
+    "events/june_b2/padded": {
+      "arms": 3,
+      "reloaded_models": 48,
+      "rows": 10661,
+      "sha256": "67809ba78ec9e3b9ef66532310d13b941832ad0579c7d39f968092e98d5e666f",
+      "thresholds": 36
+    },
+    "events/june_b2/valley": {
+      "arms": 3,
+      "reloaded_models": 48,
+      "rows": 12255,
+      "sha256": "49e49832a532687d6fb6b2b19849f1a6103c2ead81ea498401048bd40474dba8",
+      "thresholds": 36
+    },
+    "full/april_b": {
+      "arms": 3,
+      "reloaded_models": 48,
+      "rows": 8790,
+      "sha256": "2b8f69c56b019da68725721761d85dff611f50bbdb2bc50accfae79e589cb2d1",
+      "thresholds": 36
+    },
+    "full/june_b2": {
+      "arms": 3,
+      "reloaded_models": 48,
+      "rows": 11066,
+      "sha256": "6c207adefba7104912320634fbc5b3f8596d110e7e61abc3286b0f105335a6a4",
+      "thresholds": 36
+    },
+    "pilot/april_b": {
+      "arms": 9,
+      "reloaded_models": 192,
+      "rows": 8529,
+      "sha256": "42bca739b55474c6c599f58ae428a1f7a6436f22bde6591ed103227fcf7e7028",
+      "thresholds": 108
+    },
+    "pilot/june_b2": {
+      "arms": 9,
+      "reloaded_models": 192,
+      "rows": 10661,
+      "sha256": "07848a7b176bfedadf133d8723bfc4c2faf1300718be43f0e5a514756c12239e",
+      "thresholds": 108
+    },
+    "rank/april_b": {
+      "arms": 10,
+      "reloaded_models": 192,
+      "rows": 8529,
+      "sha256": "25723afb851acee517bc2ab36481252f54f7fd3e373a9aefe5c5ab2013da1aa4",
+      "thresholds": 120
+    },
+    "rank/june_b2": {
+      "arms": 10,
+      "reloaded_models": 192,
+      "rows": 10661,
+      "sha256": "c8f037744f020809c314142d540843e5713dcfbc5fc40425777ba35454c9abe6",
+      "thresholds": 120
+    }
+  },
+  "injections": {
+    "matched_pitch_range": true,
+    "max_relative_energy_error": 1.5965568866960211e-09,
+    "pairs": 400,
+    "policy_rows": 39200,
+    "stimuli": "e4ed5ddcf85072902701ebe5c07bf20cbbe5f562f2ffc6ce90ee69aa971112b0"
+  },
+  "raven": "cbb2b10ff127bdf2baf3400ba8b81f8c62f110e1e6232e86aa262c3764683936",
+  "route": {
+    "april_b": {
+      "checked": 24,
+      "predictions": "4c3bb820d01f2d06c3b169ede3c9ba070e45ce375364a024d88781c9aaa5d021"
+    },
+    "june_b2": {
+      "checked": 24,
+      "predictions": "3c9e6ccf3acb807fb389c5b38257161368efef7daa4c3cc2129cd8f5e1f1d744"
+    }
+  },
+  "source": {
+    "frozen": "ef3aceb5ee71fa27fb8cdf1e51a4e6c2ff8bf373cae2de11a92207555d4861ff",
+    "live_source_differs": [
+      "improvements/dugong_reviews/20261212_signal_machine/blind.py",
+      "improvements/dugong_reviews/20261212_signal_machine/data.py",
+      "improvements/dugong_reviews/20261212_signal_machine/ear.py",
+      "improvements/dugong_reviews/20261212_signal_machine/find_calls.py",
+      "improvements/dugong_reviews/20261212_signal_machine/june.py",
+      "improvements/dugong_reviews/20261212_signal_machine/name.py",
+      "improvements/dugong_reviews/20261212_signal_machine/review_table.py"
+    ],
+    "manifest": "479f6d337b3404abe7af6abc2a740527e838bf8c806484ccb908d80d807039ac",
+    "pinned_source_commit": "ea90fa9bc42e22f9bb5defff3043ed8604bc9b9a",
+    "scans": 794,
+    "source_files": 51
+  },
+  "switch_audit": {
+    "comparisons": 4,
+    "hash": "e89e3188719ea734e75518b21d677cffdeb4c532732c3c156d175b32bd03de56",
+    "readings": 1009
+  },
+  "tests": "dcc52b4067cce03200390bd0381effc7e51da6212a544febe0e193d816f50c7d"
+}

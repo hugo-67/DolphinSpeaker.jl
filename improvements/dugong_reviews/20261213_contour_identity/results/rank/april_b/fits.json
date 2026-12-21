@@ -1,0 +1,1617 @@
+{
+  "calibration_sha256": "240848bb42dbb2e6d1325864fa865b7eae7fc70f5dcd050572d80526abdfb528",
+  "cuts": {
+    "A": {
+      "10": {
+        "cuts": {
+          "C": {
+            "calibration": 400,
+            "cut": -1.4737527627155727,
+            "held": 285
+          },
+          "C_noPU": {
+            "calibration": 400,
+            "cut": -2.6368116798568213,
+            "held": 303
+          },
+          "G": {
+            "C": -0.711876470923937,
+            "S": -0.4656903645132442,
+            "calibration": 399,
+            "depth": 320,
+            "held": 312
+          },
+          "S": {
+            "calibration": 400,
+            "cut": -1.115193878533785,
+            "held": 348
+          },
+          "S_noPU": {
+            "calibration": 400,
+            "cut": -2.413750891526039,
+            "held": 342
+          },
+          "both63": {
+            "calibration": 400,
+            "cut": -1.4547754094848608,
+            "held": 347
+          },
+          "displaced": {
+            "calibration": 400,
+            "cut": -3.6943957442282462,
+            "held": 297
+          },
+          "displaced_refit": {
+            "calibration": 400,
+            "cut": -0.867382696000868,
+            "held": 295
+          },
+          "local31": {
+            "calibration": 400,
+            "cut": -1.1068598550408004,
+            "held": 348
+          },
+          "simple": {
+            "calibration": 400,
+            "cut": 0.7204224915078703,
+            "held": 271
+          }
+        },
+        "hours": 40.0,
+        "slots": 400
+      },
+      "24": {
+        "cuts": {
+          "C": {
+            "calibration": 960,
+            "cut": -4.757710359577981,
+            "held": 688
+          },
+          "C_noPU": {
+            "calibration": 960,
+            "cut": -5.286531469001116,
+            "held": 695
+          },
+          "G": {
+            "C": -4.051385300845034,
+            "S": -3.1336976911541363,
+            "calibration": 960,
+            "depth": 785,
+            "held": 703
+          },
+          "S": {
+            "calibration": 960,
+            "cut": -3.5763482024354203,
+            "held": 726
+          },
+          "S_noPU": {
+            "calibration": 960,
+            "cut": -4.429665877143279,
+            "held": 719
+          },
+          "both63": {
+            "calibration": 960,
+            "cut": -3.794019709534677,
+            "held": 733
+          },
+          "displaced": {
+            "calibration": 960,
+            "cut": -5.574358150459139,
+            "held": 665
+          },
+          "displaced_refit": {
+            "calibration": 960,
+            "cut": -3.1829031496798637,
+            "held": 681
+          },
+          "local31": {
+            "calibration": 960,
+            "cut": -3.528427777732958,
+            "held": 744
+          },
+          "simple": {
+            "calibration": 960,
+            "cut": -1.6212213881311008,
+            "held": 686
+          }
+        },
+        "hours": 40.0,
+        "slots": 960
+      },
+      "28": {
+        "cuts": {
+          "C": {
+            "calibration": 1120,
+            "cut": -5.174662595728633,
+            "held": 801
+          },
+          "C_noPU": {
+            "calibration": 1120,
+            "cut": -5.664090297684969,
+            "held": 807
+          },
+          "G": {
+            "C": -4.559860193712029,
+            "S": -3.449057137705442,
+            "calibration": 1120,
+            "depth": 898,
+            "held": 816
+          },
+          "S": {
+            "calibration": 1120,
+            "cut": -3.9217942439965237,
+            "held": 824
+          },
+          "S_noPU": {
+            "calibration": 1120,
+            "cut": -4.713864205665265,
+            "held": 822
+          },
+          "both63": {
+            "calibration": 1120,
+            "cut": -4.1304158032567635,
+            "held": 819
+          },
+          "displaced": {
+            "calibration": 1120,
+            "cut": -5.8132978748188195,
+            "held": 792
+          },
+          "displaced_refit": {
+            "calibration": 1120,
+            "cut": -3.5090368290799847,
+            "held": 772
+          },
+          "local31": {
+            "calibration": 1120,
+            "cut": -3.8818552910623,
+            "held": 830
+          },
+          "simple": {
+            "calibration": 1120,
+            "cut": -2.035900305661027,
+            "held": 798
+          }
+        },
+        "hours": 40.0,
+        "slots": 1120
+      }
+    },
+    "B": {
+      "10": {
+        "cuts": {
+          "C": {
+            "calibration": 400,
+            "cut": 0.24596583856052878,
+            "held": 248
+          },
+          "C_noPU": {
+            "calibration": 400,
+            "cut": -0.5348841420092607,
+            "held": 251
+          },
+          "G": {
+            "C": 0.8390657603693872,
+            "S": 1.1780774196433836,
+            "calibration": 399,
+            "depth": 320,
+            "held": 240
+          },
+          "S": {
+            "calibration": 400,
+            "cut": 0.6238670376672849,
+            "held": 225
+          },
+          "S_noPU": {
+            "calibration": 400,
+            "cut": -0.5554578092425536,
+            "held": 222
+          },
+          "both63": {
+            "calibration": 400,
+            "cut": 0.3706004803967455,
+            "held": 250
+          },
+          "displaced": {
+            "calibration": 400,
+            "cut": -2.8407735447788753,
+            "held": 236
+          },
+          "displaced_refit": {
+            "calibration": 400,
+            "cut": 1.3358158932530997,
+            "held": 249
+          },
+          "local31": {
+            "calibration": 400,
+            "cut": 0.4822062367244396,
+            "held": 240
+          },
+          "simple": {
+            "calibration": 400,
+            "cut": 1.3823060821657338,
+            "held": 289
+          }
+        },
+        "hours": 40.0,
+        "slots": 400
+      },
+      "24": {
+        "cuts": {
+          "C": {
+            "calibration": 960,
+            "cut": -2.9396294459402648,
+            "held": 590
+          },
+          "C_noPU": {
+            "calibration": 960,
+            "cut": -3.1969726709206,
+            "held": 610
+          },
+          "G": {
+            "C": -2.1562743631782855,
+            "S": -1.7656251391144862,
+            "calibration": 960,
+            "depth": 804,
+            "held": 597
+          },
+          "S": {
+            "calibration": 960,
+            "cut": -2.3938595000887792,
+            "held": 603
+          },
+          "S_noPU": {
+            "calibration": 960,
+            "cut": -3.0283541042064295,
+            "held": 612
+          },
+          "both63": {
+            "calibration": 960,
+            "cut": -2.5097381898660553,
+            "held": 593
+          },
+          "displaced": {
+            "calibration": 960,
+            "cut": -5.058984980741228,
+            "held": 626
+          },
+          "displaced_refit": {
+            "calibration": 960,
+            "cut": -1.6580324682251706,
+            "held": 632
+          },
+          "local31": {
+            "calibration": 960,
+            "cut": -2.188119486357636,
+            "held": 605
+          },
+          "simple": {
+            "calibration": 960,
+            "cut": -1.2381822336543948,
+            "held": 714
+          }
+        },
+        "hours": 40.0,
+        "slots": 960
+      },
+      "28": {
+        "cuts": {
+          "C": {
+            "calibration": 1120,
+            "cut": -3.687330473203358,
+            "held": 717
+          },
+          "C_noPU": {
+            "calibration": 1120,
+            "cut": -3.8794273413065703,
+            "held": 727
+          },
+          "G": {
+            "C": -2.807774564553117,
+            "S": -2.2861748332223897,
+            "calibration": 1119,
+            "depth": 936,
+            "held": 695
+          },
+          "S": {
+            "calibration": 1120,
+            "cut": -2.929229320989425,
+            "held": 733
+          },
+          "S_noPU": {
+            "calibration": 1120,
+            "cut": -3.4672515668017034,
+            "held": 710
+          },
+          "both63": {
+            "calibration": 1120,
+            "cut": -3.084203645209585,
+            "held": 724
+          },
+          "displaced": {
+            "calibration": 1120,
+            "cut": -5.425299345938925,
+            "held": 761
+          },
+          "displaced_refit": {
+            "calibration": 1120,
+            "cut": -2.10914516441379,
+            "held": 739
+          },
+          "local31": {
+            "calibration": 1120,
+            "cut": -2.7028929765832572,
+            "held": 723
+          },
+          "simple": {
+            "calibration": 1120,
+            "cut": -1.791931475029337,
+            "held": 855
+          }
+        },
+        "hours": 40.0,
+        "slots": 1120
+      }
+    },
+    "C": {
+      "10": {
+        "cuts": {
+          "C": {
+            "calibration": 216,
+            "cut": 3.0829947041356593,
+            "held": 159
+          },
+          "C_noPU": {
+            "calibration": 216,
+            "cut": 0.8502612751758617,
+            "held": 150
+          },
+          "G": {
+            "C": 3.5413595487544662,
+            "S": 3.283539073610063,
+            "calibration": 216,
+            "depth": 169,
+            "held": 162
+          },
+          "S": {
+            "calibration": 216,
+            "cut": 2.8581612708139374,
+            "held": 157
+          },
+          "S_noPU": {
+            "calibration": 216,
+            "cut": 0.15867447346318342,
+            "held": 156
+          },
+          "both63": {
+            "calibration": 216,
+            "cut": 2.932835145828669,
+            "held": 157
+          },
+          "displaced": {
+            "calibration": 216,
+            "cut": 0.11807389183856686,
+            "held": 207
+          },
+          "displaced_refit": {
+            "calibration": 216,
+            "cut": 2.931336618917065,
+            "held": 170
+          },
+          "local31": {
+            "calibration": 216,
+            "cut": 2.89913972088661,
+            "held": 160
+          },
+          "simple": {
+            "calibration": 216,
+            "cut": 2.757208573150711,
+            "held": 195
+          }
+        },
+        "hours": 21.698611111111113,
+        "slots": 216
+      },
+      "24": {
+        "cuts": {
+          "C": {
+            "calibration": 520,
+            "cut": 0.33265054353284534,
+            "held": 510
+          },
+          "C_noPU": {
+            "calibration": 520,
+            "cut": -1.3820424857677656,
+            "held": 500
+          },
+          "G": {
+            "C": 0.8331498971115645,
+            "S": 0.5762356981159159,
+            "calibration": 520,
+            "depth": 462,
+            "held": 538
+          },
+          "S": {
+            "calibration": 520,
+            "cut": 0.11272812354832232,
+            "held": 523
+          },
+          "S_noPU": {
+            "calibration": 520,
+            "cut": -1.8104563044225934,
+            "held": 537
+          },
+          "both63": {
+            "calibration": 520,
+            "cut": -0.1138232274368743,
+            "held": 501
+          },
+          "displaced": {
+            "calibration": 520,
+            "cut": -2.8677698775959084,
+            "held": 590
+          },
+          "displaced_refit": {
+            "calibration": 520,
+            "cut": 0.1816924854235943,
+            "held": 557
+          },
+          "local31": {
+            "calibration": 520,
+            "cut": -0.08210730504993412,
+            "held": 496
+          },
+          "simple": {
+            "calibration": 520,
+            "cut": 1.4538103842261354,
+            "held": 450
+          }
+        },
+        "hours": 21.698611111111113,
+        "slots": 520
+      },
+      "28": {
+        "cuts": {
+          "C": {
+            "calibration": 607,
+            "cut": -0.3749074546083948,
+            "held": 632
+          },
+          "C_noPU": {
+            "calibration": 607,
+            "cut": -1.8897087710487257,
+            "held": 600
+          },
+          "G": {
+            "C": 0.22842491082345426,
+            "S": 0.009941836454476832,
+            "calibration": 606,
+            "depth": 532,
+            "held": 647
+          },
+          "S": {
+            "calibration": 607,
+            "cut": -0.5038567740488799,
+            "held": 643
+          },
+          "S_noPU": {
+            "calibration": 607,
+            "cut": -2.21870630862142,
+            "held": 651
+          },
+          "both63": {
+            "calibration": 607,
+            "cut": -0.8738794897380965,
+            "held": 634
+          },
+          "displaced": {
+            "calibration": 607,
+            "cut": -3.3466010566494537,
+            "held": 705
+          },
+          "displaced_refit": {
+            "calibration": 607,
+            "cut": -0.407936888606895,
+            "held": 680
+          },
+          "local31": {
+            "calibration": 607,
+            "cut": -0.7888084231746666,
+            "held": 625
+          },
+          "simple": {
+            "calibration": 607,
+            "cut": 0.9090494426613133,
+            "held": 551
+          }
+        },
+        "hours": 21.698611111111113,
+        "slots": 607
+      }
+    },
+    "D": {
+      "10": {
+        "cuts": {
+          "C": {
+            "calibration": 215,
+            "cut": 0.3311231834767019,
+            "held": 506
+          },
+          "C_noPU": {
+            "calibration": 215,
+            "cut": -2.2011900229082944,
+            "held": 545
+          },
+          "G": {
+            "C": 0.6316279674582058,
+            "S": 0.9805363897432966,
+            "calibration": 215,
+            "depth": 192,
+            "held": 496
+          },
+          "S": {
+            "calibration": 215,
+            "cut": 0.7536573265879003,
+            "held": 431
+          },
+          "S_noPU": {
+            "calibration": 215,
+            "cut": -1.7540324570857282,
+            "held": 429
+          },
+          "both63": {
+            "calibration": 215,
+            "cut": 0.6241701614173466,
+            "held": 409
+          },
+          "displaced": {
+            "calibration": 215,
+            "cut": -1.4505892861546257,
+            "held": 460
+          },
+          "displaced_refit": {
+            "calibration": 215,
+            "cut": 0.32144502468881064,
+            "held": 449
+          },
+          "local31": {
+            "calibration": 215,
+            "cut": 0.6979330689622358,
+            "held": 402
+          },
+          "simple": {
+            "calibration": 215,
+            "cut": 2.066931777369253,
+            "held": 291
+          }
+        },
+        "hours": 21.52027777777778,
+        "slots": 215
+      },
+      "24": {
+        "cuts": {
+          "C": {
+            "calibration": 516,
+            "cut": -2.4372569974761378,
+            "held": 934
+          },
+          "C_noPU": {
+            "calibration": 516,
+            "cut": -4.119251187765299,
+            "held": 954
+          },
+          "G": {
+            "C": -1.9917514104768002,
+            "S": -1.316375882416354,
+            "calibration": 516,
+            "depth": 451,
+            "held": 922
+          },
+          "S": {
+            "calibration": 516,
+            "cut": -1.7483380197626681,
+            "held": 883
+          },
+          "S_noPU": {
+            "calibration": 516,
+            "cut": -3.608423861707881,
+            "held": 877
+          },
+          "both63": {
+            "calibration": 516,
+            "cut": -2.312805597601606,
+            "held": 884
+          },
+          "displaced": {
+            "calibration": 516,
+            "cut": -3.749869331588677,
+            "held": 920
+          },
+          "displaced_refit": {
+            "calibration": 516,
+            "cut": -2.243052598087329,
+            "held": 922
+          },
+          "local31": {
+            "calibration": 516,
+            "cut": -2.2657069707117476,
+            "held": 868
+          },
+          "simple": {
+            "calibration": 516,
+            "cut": 0.2430412933660773,
+            "held": 837
+          }
+        },
+        "hours": 21.52027777777778,
+        "slots": 516
+      },
+      "28": {
+        "cuts": {
+          "C": {
+            "calibration": 602,
+            "cut": -2.9902168928047135,
+            "held": 1054
+          },
+          "C_noPU": {
+            "calibration": 602,
+            "cut": -4.530180293596339,
+            "held": 1055
+          },
+          "G": {
+            "C": -2.4743536767847525,
+            "S": -1.8096027274067712,
+            "calibration": 602,
+            "depth": 527,
+            "held": 1032
+          },
+          "S": {
+            "calibration": 602,
+            "cut": -2.241612892430499,
+            "held": 977
+          },
+          "S_noPU": {
+            "calibration": 602,
+            "cut": -4.083939759599493,
+            "held": 1008
+          },
+          "both63": {
+            "calibration": 602,
+            "cut": -2.78886933127258,
+            "held": 975
+          },
+          "displaced": {
+            "calibration": 602,
+            "cut": -4.0768453644834945,
+            "held": 1026
+          },
+          "displaced_refit": {
+            "calibration": 602,
+            "cut": -2.715060577914803,
+            "held": 1029
+          },
+          "local31": {
+            "calibration": 602,
+            "cut": -2.7762630763645237,
+            "held": 960
+          },
+          "simple": {
+            "calibration": 602,
+            "cut": -0.12878792987392607,
+            "held": 945
+          }
+        },
+        "hours": 21.52027777777778,
+        "slots": 602
+      }
+    }
+  },
+  "fits": {
+    "A": {
+      "C": {
+        "bags": 6,
+        "calibration_group": "B",
+        "expanded_fit_rows": 7278,
+        "features": 42,
+        "files": 74,
+        "fit_groups": "CD",
+        "fit_rows": 4478,
+        "held_group": "A",
+        "inner": {
+          "C": {
+            "fit": 1879,
+            "positive": 403,
+            "scored": 2599
+          },
+          "D": {
+            "fit": 2599,
+            "positive": 238,
+            "scored": 1879
+          }
+        },
+        "input": "2977ef711d0279d9ef28a0607764d94a0d5a1fd1786233f0b741b6f3ca91dffb",
+        "marking_rate": 0.5738109760572652,
+        "model": "cd7cd704f37e56b0b304e5cd479a4d3c53c91d530979c09793641ce00a1d8b71",
+        "output": "e5704dd6b92758bada09c6d9545b2f962558ff42d7ed97983ef63822a01fe637",
+        "positive_weight": 641.0,
+        "positives": 641,
+        "pu": true,
+        "share_mean": 0.07544058617374882,
+        "share_sum": 289.46552914867425,
+        "unmarked_at_one": 144
+      },
+      "C_noPU": {
+        "bags": 6,
+        "calibration_group": "B",
+        "features": 42,
+        "files": 74,
+        "fit_groups": "CD",
+        "fit_rows": 4478,
+        "held_group": "A",
+        "inner": {},
+        "input": "2977ef711d0279d9ef28a0607764d94a0d5a1fd1786233f0b741b6f3ca91dffb",
+        "model": "f1e371365fddc319c499ba627ac5c4b9e58b3a8bc8f21bd35d008c6558b4f0a8",
+        "output": "4aab462ea8e5531d9e39b3c7a126a27521674a26279ab3b02f8c6a6c58f26089",
+        "positive_weight": 641.0,
+        "positives": 641,
+        "pu": false
+      },
+      "S": {
+        "bags": 6,
+        "calibration_group": "B",
+        "expanded_fit_rows": 8086,
+        "features": 32,
+        "files": 74,
+        "fit_groups": "CD",
+        "fit_rows": 4478,
+        "held_group": "A",
+        "inner": {
+          "C": {
+            "fit": 1879,
+            "positive": 403,
+            "scored": 2599
+          },
+          "D": {
+            "fit": 2599,
+            "positive": 238,
+            "scored": 1879
+          }
+        },
+        "input": "2977ef711d0279d9ef28a0607764d94a0d5a1fd1786233f0b741b6f3ca91dffb",
+        "marking_rate": 0.4284398353655792,
+        "model": "77bf026f5af21c0cd8de9532dd492520c0688a7d49e6b6daddb1f19f479c416f",
+        "output": "f2f4ea0df025624b373b897d2b58eeb5e5486aff1dc0f46b293ad5bd47cc3b1e",
+        "positive_weight": 641.0,
+        "positives": 641,
+        "pu": true,
+        "share_mean": 0.11015074870166743,
+        "share_sum": 422.6484227682979,
+        "unmarked_at_one": 214
+      },
+      "S_noPU": {
+        "bags": 6,
+        "calibration_group": "B",
+        "features": 32,
+        "files": 74,
+        "fit_groups": "CD",
+        "fit_rows": 4478,
+        "held_group": "A",
+        "inner": {},
+        "input": "2977ef711d0279d9ef28a0607764d94a0d5a1fd1786233f0b741b6f3ca91dffb",
+        "model": "be7934e3413a1fdad9a88935f766e678086fcef0db49b2492843504399d07889",
+        "output": "178ac5d01beb33c1a4f4f4ca579eee0b0413677602a2e03a89cc8952a65d2f5d",
+        "positive_weight": 641.0,
+        "positives": 641,
+        "pu": false
+      },
+      "both63": {
+        "bags": 6,
+        "calibration_group": "B",
+        "expanded_fit_rows": 7982,
+        "features": 63,
+        "files": 74,
+        "fit_groups": "CD",
+        "fit_rows": 4478,
+        "held_group": "A",
+        "inner": {
+          "C": {
+            "fit": 1879,
+            "positive": 403,
+            "scored": 2599
+          },
+          "D": {
+            "fit": 2599,
+            "positive": 238,
+            "scored": 1879
+          }
+        },
+        "input": "2977ef711d0279d9ef28a0607764d94a0d5a1fd1786233f0b741b6f3ca91dffb",
+        "marking_rate": 0.48250695547246375,
+        "model": "8ec35138d20d31d19afeaf1a534b8e7e1407a0028b6567ac134bd8f4da128082",
+        "output": "af10dce626eb277792ea9c2421eaab213d073f1022a624cc9f8d3c6899036cdc",
+        "positive_weight": 641.0,
+        "positives": 641,
+        "pu": true,
+        "share_mean": 0.0944492315338306,
+        "share_sum": 362.401701395308,
+        "unmarked_at_one": 163
+      },
+      "displaced_refit": {
+        "bags": 6,
+        "calibration_group": "B",
+        "expanded_fit_rows": 8107,
+        "features": 42,
+        "files": 74,
+        "fit_groups": "CD",
+        "fit_rows": 4478,
+        "held_group": "A",
+        "inner": {
+          "C": {
+            "fit": 1879,
+            "positive": 403,
+            "scored": 2599
+          },
+          "D": {
+            "fit": 2599,
+            "positive": 238,
+            "scored": 1879
+          }
+        },
+        "input": "2977ef711d0279d9ef28a0607764d94a0d5a1fd1786233f0b741b6f3ca91dffb",
+        "marking_rate": 0.2949622852609598,
+        "model": "38cd47ce4d9435bb7901c094e681bd70822486da71224a54dcc1662bef53d024",
+        "output": "d289eb9befbd2db66cdb546f637ad477bd4c4d859ba31f9538fc963f3e51291e",
+        "positive_weight": 641.0,
+        "positives": 641,
+        "pu": true,
+        "share_mean": 0.11484483398753893,
+        "share_sum": 440.6596280101869,
+        "unmarked_at_one": 208
+      },
+      "local31": {
+        "bags": 6,
+        "calibration_group": "B",
+        "expanded_fit_rows": 8055,
+        "features": 31,
+        "files": 74,
+        "fit_groups": "CD",
+        "fit_rows": 4478,
+        "held_group": "A",
+        "inner": {
+          "C": {
+            "fit": 1879,
+            "positive": 403,
+            "scored": 2599
+          },
+          "D": {
+            "fit": 2599,
+            "positive": 238,
+            "scored": 1879
+          }
+        },
+        "input": "2977ef711d0279d9ef28a0607764d94a0d5a1fd1786233f0b741b6f3ca91dffb",
+        "marking_rate": 0.4232475682979319,
+        "model": "9f9986350e3195f925f14ad8cdf37a1771b054ff9777598a0a5633d875c049e3",
+        "output": "beb00503b650fc22af1b7e4ead8738fb4bcecbbbb6e8f4b1620d4903196dc46a",
+        "positive_weight": 641.0,
+        "positives": 641,
+        "pu": true,
+        "share_mean": 0.11040637196663447,
+        "share_sum": 423.6292492359765,
+        "unmarked_at_one": 208
+      },
+      "simple": {
+        "bags": 6,
+        "calibration_group": "B",
+        "expanded_fit_rows": 7907,
+        "features": 3,
+        "files": 74,
+        "fit_groups": "CD",
+        "fit_rows": 4478,
+        "held_group": "A",
+        "inner": {
+          "C": {
+            "fit": 1879,
+            "positive": 403,
+            "scored": 2599
+          },
+          "D": {
+            "fit": 2599,
+            "positive": 238,
+            "scored": 1879
+          }
+        },
+        "input": "2977ef711d0279d9ef28a0607764d94a0d5a1fd1786233f0b741b6f3ca91dffb",
+        "marking_rate": 0.307399001532753,
+        "model": "467cfd9ee299e2d5e8b2b5bc6ba1a5ae4bd966748a8dee881f7663f0f4178974",
+        "output": "22b35e5bc0fb3a332fbe58ea1f191230b35c421016e7234000efbdf079c81ff4",
+        "positive_weight": 641.0,
+        "positives": 641,
+        "pu": true,
+        "share_mean": 0.20959390981419135,
+        "share_sum": 804.2118319570523,
+        "unmarked_at_one": 408
+      }
+    },
+    "B": {
+      "C": {
+        "bags": 6,
+        "calibration_group": "C",
+        "expanded_fit_rows": 4574,
+        "features": 42,
+        "files": 52,
+        "fit_groups": "AD",
+        "fit_rows": 3403,
+        "held_group": "B",
+        "inner": {
+          "A": {
+            "fit": 1879,
+            "positive": 403,
+            "scored": 1524
+          },
+          "D": {
+            "fit": 1524,
+            "positive": 176,
+            "scored": 1879
+          }
+        },
+        "input": "2977ef711d0279d9ef28a0607764d94a0d5a1fd1786233f0b741b6f3ca91dffb",
+        "marking_rate": 0.8207126974053379,
+        "model": "b2f7245e254e4c4d02fd659eb728ce2b527f02ba8a3f68cfec96c114a0acf602",
+        "output": "5c6c05db0b1053388ef46f1ed5657752861b39c581fc7cf744907c1745e3c302",
+        "positive_weight": 579.0,
+        "positives": 579,
+        "pu": true,
+        "share_mean": 0.025605763390515623,
+        "share_sum": 72.31067581481612,
+        "unmarked_at_one": 20
+      },
+      "C_noPU": {
+        "bags": 6,
+        "calibration_group": "C",
+        "features": 42,
+        "files": 52,
+        "fit_groups": "AD",
+        "fit_rows": 3403,
+        "held_group": "B",
+        "inner": {},
+        "input": "2977ef711d0279d9ef28a0607764d94a0d5a1fd1786233f0b741b6f3ca91dffb",
+        "model": "6f58f638152e5ea2a5f459091802ea64ed866167245699b1bc5a8405b1e37537",
+        "output": "c662936e3f19fcd3ec6e8a80e5abc2851a0e95be0619ba904e9058cfee9ce830",
+        "positive_weight": 579.0,
+        "positives": 579,
+        "pu": false
+      },
+      "S": {
+        "bags": 6,
+        "calibration_group": "C",
+        "expanded_fit_rows": 5973,
+        "features": 32,
+        "files": 52,
+        "fit_groups": "AD",
+        "fit_rows": 3403,
+        "held_group": "B",
+        "inner": {
+          "A": {
+            "fit": 1879,
+            "positive": 403,
+            "scored": 1524
+          },
+          "D": {
+            "fit": 1524,
+            "positive": 176,
+            "scored": 1879
+          }
+        },
+        "input": "2977ef711d0279d9ef28a0607764d94a0d5a1fd1786233f0b741b6f3ca91dffb",
+        "marking_rate": 0.5747265458381159,
+        "model": "64b84874aee89e713d001768f1a71adc2d77113567e1c7da1590fafe54cfa7f2",
+        "output": "16f634777f34a3d8627111dfc0b8655656306647facc9d11002fd75f20584037",
+        "positive_weight": 579.0,
+        "positives": 579,
+        "pu": true,
+        "share_mean": 0.06084517765549628,
+        "share_sum": 171.8267816991215,
+        "unmarked_at_one": 60
+      },
+      "S_noPU": {
+        "bags": 6,
+        "calibration_group": "C",
+        "features": 32,
+        "files": 52,
+        "fit_groups": "AD",
+        "fit_rows": 3403,
+        "held_group": "B",
+        "inner": {},
+        "input": "2977ef711d0279d9ef28a0607764d94a0d5a1fd1786233f0b741b6f3ca91dffb",
+        "model": "5377338e6655ffa82a39e5c8033cdfe44748185059f867a12a187ef161ee78d6",
+        "output": "07d5c67be3e8ebb5195ba8ddd630ce33de251652ece9908c570fa4d3bf3316d9",
+        "positive_weight": 579.0,
+        "positives": 579,
+        "pu": false
+      },
+      "both63": {
+        "bags": 6,
+        "calibration_group": "C",
+        "expanded_fit_rows": 5837,
+        "features": 63,
+        "files": 52,
+        "fit_groups": "AD",
+        "fit_rows": 3403,
+        "held_group": "B",
+        "inner": {
+          "A": {
+            "fit": 1879,
+            "positive": 403,
+            "scored": 1524
+          },
+          "D": {
+            "fit": 1524,
+            "positive": 176,
+            "scored": 1879
+          }
+        },
+        "input": "2977ef711d0279d9ef28a0607764d94a0d5a1fd1786233f0b741b6f3ca91dffb",
+        "marking_rate": 0.6235307185264825,
+        "model": "d01334fd4fb988b3d7d2aee81eb3095d993cb5680f9deb888f7f947465665538",
+        "output": "51db3f41598094afef80035955926a665abbc41bce596b2da08db0c840470b0a",
+        "positive_weight": 579.0,
+        "positives": 579,
+        "pu": true,
+        "share_mean": 0.05205638675246093,
+        "share_sum": 147.00723618894966,
+        "unmarked_at_one": 55
+      },
+      "displaced_refit": {
+        "bags": 6,
+        "calibration_group": "C",
+        "expanded_fit_rows": 6079,
+        "features": 42,
+        "files": 52,
+        "fit_groups": "AD",
+        "fit_rows": 3403,
+        "held_group": "B",
+        "inner": {
+          "A": {
+            "fit": 1879,
+            "positive": 403,
+            "scored": 1524
+          },
+          "D": {
+            "fit": 1524,
+            "positive": 176,
+            "scored": 1879
+          }
+        },
+        "input": "2977ef711d0279d9ef28a0607764d94a0d5a1fd1786233f0b741b6f3ca91dffb",
+        "marking_rate": 0.24099451007181286,
+        "model": "2acc804c2f56333321bcb692f4d87863a28e37bbd13e9f3eb7446e1a433665d9",
+        "output": "ec104b045d70b1df27b1bc83031ef4991013d3b2c4b1ec14fa0e518f387c5909",
+        "positive_weight": 579.0,
+        "positives": 579,
+        "pu": true,
+        "share_mean": 0.11925168945144997,
+        "share_sum": 336.76677101089473,
+        "unmarked_at_one": 148
+      },
+      "local31": {
+        "bags": 6,
+        "calibration_group": "C",
+        "expanded_fit_rows": 5984,
+        "features": 31,
+        "files": 52,
+        "fit_groups": "AD",
+        "fit_rows": 3403,
+        "held_group": "B",
+        "inner": {
+          "A": {
+            "fit": 1879,
+            "positive": 403,
+            "scored": 1524
+          },
+          "D": {
+            "fit": 1524,
+            "positive": 176,
+            "scored": 1879
+          }
+        },
+        "input": "2977ef711d0279d9ef28a0607764d94a0d5a1fd1786233f0b741b6f3ca91dffb",
+        "marking_rate": 0.5511810718407196,
+        "model": "3ad4f768d3d47c6a9117b259cd0d5f3ba32ca9c5cd3a05fa1977665a51c850a9",
+        "output": "32a0cfa02d526c8ea8675590fc146b0aee9e4bfe4717dbebcdc839cba3b4174c",
+        "positive_weight": 579.0,
+        "positives": 579,
+        "pu": true,
+        "share_mean": 0.06509386751227628,
+        "share_sum": 183.8250818546682,
+        "unmarked_at_one": 71
+      },
+      "simple": {
+        "bags": 6,
+        "calibration_group": "C",
+        "expanded_fit_rows": 6033,
+        "features": 3,
+        "files": 52,
+        "fit_groups": "AD",
+        "fit_rows": 3403,
+        "held_group": "B",
+        "inner": {
+          "A": {
+            "fit": 1879,
+            "positive": 403,
+            "scored": 1524
+          },
+          "D": {
+            "fit": 1524,
+            "positive": 176,
+            "scored": 1879
+          }
+        },
+        "input": "2977ef711d0279d9ef28a0607764d94a0d5a1fd1786233f0b741b6f3ca91dffb",
+        "marking_rate": 0.4596288781914793,
+        "model": "565682623e4d06774448b2bdcf6164cc02fcad761f542546c5e67b27c2f93fdb",
+        "output": "661a8cfc6916bdea423c864f83af80d04b82b35d4ea0ce6f7791ef98b1910fcc",
+        "positive_weight": 579.0,
+        "positives": 579,
+        "pu": true,
+        "share_mean": 0.1401137287553096,
+        "share_sum": 395.6811700049943,
+        "unmarked_at_one": 194
+      }
+    },
+    "C": {
+      "C": {
+        "bags": 6,
+        "calibration_group": "D",
+        "expanded_fit_rows": 6693,
+        "features": 42,
+        "files": 74,
+        "fit_groups": "AB",
+        "fit_rows": 3821,
+        "held_group": "C",
+        "inner": {
+          "A": {
+            "fit": 2297,
+            "positive": 176,
+            "scored": 1524
+          },
+          "B": {
+            "fit": 1524,
+            "positive": 176,
+            "scored": 2297
+          }
+        },
+        "input": "2977ef711d0279d9ef28a0607764d94a0d5a1fd1786233f0b741b6f3ca91dffb",
+        "marking_rate": 0.43763220404987324,
+        "model": "3d054afd3f1a3ee062f3d34f33595898147ecb540e1a4948a403a64fca94ad0a",
+        "output": "19e15b326056115ca19995dcb3df55576b874de3b50098b6df34c51395fe9bde",
+        "positive_weight": 351.9999999999999,
+        "positives": 352,
+        "pu": true,
+        "share_mean": 0.07234377078428796,
+        "share_sum": 250.96054085069494,
+        "unmarked_at_one": 125
+      },
+      "C_noPU": {
+        "bags": 6,
+        "calibration_group": "D",
+        "features": 42,
+        "files": 74,
+        "fit_groups": "AB",
+        "fit_rows": 3821,
+        "held_group": "C",
+        "inner": {},
+        "input": "2977ef711d0279d9ef28a0607764d94a0d5a1fd1786233f0b741b6f3ca91dffb",
+        "model": "0b30e1c9217bfeb4294e3caee3c652b73b7412c368d68c90f6aae75735c7d315",
+        "output": "bdcc39d13b76b57b7c9eafadfe7e4ecc8c245180305010f571244f627c3e2f17",
+        "positive_weight": 351.9999999999999,
+        "positives": 352,
+        "pu": false
+      },
+      "S": {
+        "bags": 6,
+        "calibration_group": "D",
+        "expanded_fit_rows": 7128,
+        "features": 32,
+        "files": 74,
+        "fit_groups": "AB",
+        "fit_rows": 3821,
+        "held_group": "C",
+        "inner": {
+          "A": {
+            "fit": 2297,
+            "positive": 176,
+            "scored": 1524
+          },
+          "B": {
+            "fit": 1524,
+            "positive": 176,
+            "scored": 2297
+          }
+        },
+        "input": "2977ef711d0279d9ef28a0607764d94a0d5a1fd1786233f0b741b6f3ca91dffb",
+        "marking_rate": 0.3000355161587025,
+        "model": "06bf4de5834a84dfb4fe3de371d3573d76a5567575d261e051751cf6eee14abc",
+        "output": "394babfef9a3201801c1cca00f99062bab1c99ced56fb3c8799b9cc9914b7b10",
+        "positive_weight": 351.9999999999999,
+        "positives": 352,
+        "pu": true,
+        "share_mean": 0.09732811413527706,
+        "share_sum": 337.6312279352761,
+        "unmarked_at_one": 161
+      },
+      "S_noPU": {
+        "bags": 6,
+        "calibration_group": "D",
+        "features": 32,
+        "files": 74,
+        "fit_groups": "AB",
+        "fit_rows": 3821,
+        "held_group": "C",
+        "inner": {},
+        "input": "2977ef711d0279d9ef28a0607764d94a0d5a1fd1786233f0b741b6f3ca91dffb",
+        "model": "ca04f7b9b5f657ecf1cf9288b0a9f8e3fe4f08d1d7a75fab3e396c9a01175f96",
+        "output": "8befbdf8cbe0f2d7513cc7b92979bdde9faf27bbcacd791c109b7cf0081b4dc3",
+        "positive_weight": 351.9999999999999,
+        "positives": 352,
+        "pu": false
+      },
+      "both63": {
+        "bags": 6,
+        "calibration_group": "D",
+        "expanded_fit_rows": 7145,
+        "features": 63,
+        "files": 74,
+        "fit_groups": "AB",
+        "fit_rows": 3821,
+        "held_group": "C",
+        "inner": {
+          "A": {
+            "fit": 2297,
+            "positive": 176,
+            "scored": 1524
+          },
+          "B": {
+            "fit": 1524,
+            "positive": 176,
+            "scored": 2297
+          }
+        },
+        "input": "2977ef711d0279d9ef28a0607764d94a0d5a1fd1786233f0b741b6f3ca91dffb",
+        "marking_rate": 0.3644812042471338,
+        "model": "a138dc9aaab7dc15a520d372efaab791dfac32848246206f7fa1054a93ed496f",
+        "output": "805cb9a143980696fecc345dd99206f80220dc2ae51ce70339cd73b27af84070",
+        "positive_weight": 351.9999999999999,
+        "positives": 352,
+        "pu": true,
+        "share_mean": 0.08056335170590385,
+        "share_sum": 279.4742670677805,
+        "unmarked_at_one": 132
+      },
+      "displaced_refit": {
+        "bags": 6,
+        "calibration_group": "D",
+        "expanded_fit_rows": 7137,
+        "features": 42,
+        "files": 74,
+        "fit_groups": "AB",
+        "fit_rows": 3821,
+        "held_group": "C",
+        "inner": {
+          "A": {
+            "fit": 2297,
+            "positive": 176,
+            "scored": 1524
+          },
+          "B": {
+            "fit": 1524,
+            "positive": 176,
+            "scored": 2297
+          }
+        },
+        "input": "2977ef711d0279d9ef28a0607764d94a0d5a1fd1786233f0b741b6f3ca91dffb",
+        "marking_rate": 0.2375371739450696,
+        "model": "e9292783548e6c88d10fdd947753615a588fccb4b978d89aaea7d5a72acd098d",
+        "output": "74d91b49307e4692940bffbdc75ef214cced936dd7108ca8517d3d56fa4eb51d",
+        "positive_weight": 351.9999999999999,
+        "positives": 352,
+        "pu": true,
+        "share_mean": 0.10169649354675594,
+        "share_sum": 352.78513611369635,
+        "unmarked_at_one": 153
+      },
+      "local31": {
+        "bags": 6,
+        "calibration_group": "D",
+        "expanded_fit_rows": 7164,
+        "features": 31,
+        "files": 74,
+        "fit_groups": "AB",
+        "fit_rows": 3821,
+        "held_group": "C",
+        "inner": {
+          "A": {
+            "fit": 2297,
+            "positive": 176,
+            "scored": 1524
+          },
+          "B": {
+            "fit": 1524,
+            "positive": 176,
+            "scored": 2297
+          }
+        },
+        "input": "2977ef711d0279d9ef28a0607764d94a0d5a1fd1786233f0b741b6f3ca91dffb",
+        "marking_rate": 0.3702740410182503,
+        "model": "c89067735c4f519a646dc7c81f2e3e7a8c4126c98e67a382c78bb340e685ada7",
+        "output": "1c6153285739fa1316bebe7dec0a0b7af8b8711aced5f963e279b8171d3b12be",
+        "positive_weight": 351.9999999999999,
+        "positives": 352,
+        "pu": true,
+        "share_mean": 0.08187277224013102,
+        "share_sum": 284.0166469010145,
+        "unmarked_at_one": 125
+      },
+      "simple": {
+        "bags": 6,
+        "calibration_group": "D",
+        "expanded_fit_rows": 6865,
+        "features": 3,
+        "files": 74,
+        "fit_groups": "AB",
+        "fit_rows": 3821,
+        "held_group": "C",
+        "inner": {
+          "A": {
+            "fit": 2297,
+            "positive": 176,
+            "scored": 1524
+          },
+          "B": {
+            "fit": 1524,
+            "positive": 176,
+            "scored": 2297
+          }
+        },
+        "input": "2977ef711d0279d9ef28a0607764d94a0d5a1fd1786233f0b741b6f3ca91dffb",
+        "marking_rate": 0.186451352129724,
+        "model": "8829abd7df3dd9c5ac6a0c072d35fd48b69c461d06bb98303573a2a3f4fd1b0a",
+        "output": "77627da93442dcc37cf82f678a2d98a9542a310c4db6fe6b8a83acedc0f4b288",
+        "positive_weight": 351.9999999999999,
+        "positives": 352,
+        "pu": true,
+        "share_mean": 0.22605067602067194,
+        "share_sum": 784.1697951157109,
+        "unmarked_at_one": 424
+      }
+    },
+    "D": {
+      "C": {
+        "bags": 6,
+        "calibration_group": "A",
+        "expanded_fit_rows": 9182,
+        "features": 42,
+        "files": 96,
+        "fit_groups": "BC",
+        "fit_rows": 4896,
+        "held_group": "D",
+        "inner": {
+          "B": {
+            "fit": 2599,
+            "positive": 238,
+            "scored": 2297
+          },
+          "C": {
+            "fit": 2297,
+            "positive": 176,
+            "scored": 2599
+          }
+        },
+        "input": "2977ef711d0279d9ef28a0607764d94a0d5a1fd1786233f0b741b6f3ca91dffb",
+        "marking_rate": 0.24444438948559327,
+        "model": "0f1ad67e51ae5f7ef4d0bff3b20f63d8f5a928f6dc6c157a3954fb437bae4bb7",
+        "output": "6a2c32fd4bad6e78cae064b3f1e504cf1a98e453c0379d7f5b9a543d5ba386c5",
+        "positive_weight": 414.0,
+        "positives": 414,
+        "pu": true,
+        "share_mean": 0.10818209670905604,
+        "share_sum": 484.8721574499892,
+        "unmarked_at_one": 196
+      },
+      "C_noPU": {
+        "bags": 6,
+        "calibration_group": "A",
+        "features": 42,
+        "files": 96,
+        "fit_groups": "BC",
+        "fit_rows": 4896,
+        "held_group": "D",
+        "inner": {},
+        "input": "2977ef711d0279d9ef28a0607764d94a0d5a1fd1786233f0b741b6f3ca91dffb",
+        "model": "c89f68c91eff366dee5fb541ddb5adeb04787c9b953026d4e2c0f55a55d79488",
+        "output": "9c81667269e6f5a99d1645128f01262b1c6580e9c80c69bce128c48cc6a11466",
+        "positive_weight": 414.0,
+        "positives": 414,
+        "pu": false
+      },
+      "S": {
+        "bags": 6,
+        "calibration_group": "A",
+        "expanded_fit_rows": 9116,
+        "features": 32,
+        "files": 96,
+        "fit_groups": "BC",
+        "fit_rows": 4896,
+        "held_group": "D",
+        "inner": {
+          "B": {
+            "fit": 2599,
+            "positive": 238,
+            "scored": 2297
+          },
+          "C": {
+            "fit": 2297,
+            "positive": 176,
+            "scored": 2599
+          }
+        },
+        "input": "2977ef711d0279d9ef28a0607764d94a0d5a1fd1786233f0b741b6f3ca91dffb",
+        "marking_rate": 0.18003832039018133,
+        "model": "3fe5daca12ed73bf56a6d25e23617be2d9d320ec68ce495c8274dacd74b3d656",
+        "output": "6726d144310761f77fe19e1593e3afea21ccf50ccdcbee502e1421bf59370bd2",
+        "positive_weight": 414.0,
+        "positives": 414,
+        "pu": true,
+        "share_mean": 0.14086771170103962,
+        "share_sum": 631.3690838440596,
+        "unmarked_at_one": 261
+      },
+      "S_noPU": {
+        "bags": 6,
+        "calibration_group": "A",
+        "features": 32,
+        "files": 96,
+        "fit_groups": "BC",
+        "fit_rows": 4896,
+        "held_group": "D",
+        "inner": {},
+        "input": "2977ef711d0279d9ef28a0607764d94a0d5a1fd1786233f0b741b6f3ca91dffb",
+        "model": "fb773f54a0fefef1daee52c408f831cfdb5f01d17051ec782f5040970e8e06ea",
+        "output": "850da2fc03fc183985070bb15fe572332a56770abbcc9f34c3187b9f1cd2b4f0",
+        "positive_weight": 414.0,
+        "positives": 414,
+        "pu": false
+      },
+      "both63": {
+        "bags": 6,
+        "calibration_group": "A",
+        "expanded_fit_rows": 9159,
+        "features": 63,
+        "files": 96,
+        "fit_groups": "BC",
+        "fit_rows": 4896,
+        "held_group": "D",
+        "inner": {
+          "B": {
+            "fit": 2599,
+            "positive": 238,
+            "scored": 2297
+          },
+          "C": {
+            "fit": 2297,
+            "positive": 176,
+            "scored": 2599
+          }
+        },
+        "input": "2977ef711d0279d9ef28a0607764d94a0d5a1fd1786233f0b741b6f3ca91dffb",
+        "marking_rate": 0.219429469364548,
+        "model": "2780178584f9288696dc01deeb82b9b3f92c5cead27e0809ac18e8aa426a903f",
+        "output": "7bc3e201a9c583dcdab6ba8a8a731fa133255c8cde954f01fca8072e51ec2ea4",
+        "positive_weight": 414.0,
+        "positives": 414,
+        "pu": true,
+        "share_mean": 0.1148516762095185,
+        "share_sum": 514.7652127710619,
+        "unmarked_at_one": 219
+      },
+      "displaced_refit": {
+        "bags": 6,
+        "calibration_group": "A",
+        "expanded_fit_rows": 9190,
+        "features": 42,
+        "files": 96,
+        "fit_groups": "BC",
+        "fit_rows": 4896,
+        "held_group": "D",
+        "inner": {
+          "B": {
+            "fit": 2599,
+            "positive": 238,
+            "scored": 2297
+          },
+          "C": {
+            "fit": 2297,
+            "positive": 176,
+            "scored": 2599
+          }
+        },
+        "input": "2977ef711d0279d9ef28a0607764d94a0d5a1fd1786233f0b741b6f3ca91dffb",
+        "marking_rate": 0.2408325025678974,
+        "model": "61dfaeb34a118b5faee238245df3c5387de2ee1623ded7479c4ef2e1a6dfe8e5",
+        "output": "472168b5068fce86a2cf34ad02b070dd92e2243354df2d37e5c8c35166b3e5aa",
+        "positive_weight": 414.0,
+        "positives": 414,
+        "pu": true,
+        "share_mean": 0.11034132399217629,
+        "share_sum": 494.54981413293416,
+        "unmarked_at_one": 188
+      },
+      "local31": {
+        "bags": 6,
+        "calibration_group": "A",
+        "expanded_fit_rows": 9173,
+        "features": 31,
+        "files": 96,
+        "fit_groups": "BC",
+        "fit_rows": 4896,
+        "held_group": "D",
+        "inner": {
+          "B": {
+            "fit": 2599,
+            "positive": 238,
+            "scored": 2297
+          },
+          "C": {
+            "fit": 2297,
+            "positive": 176,
+            "scored": 2599
+          }
+        },
+        "input": "2977ef711d0279d9ef28a0607764d94a0d5a1fd1786233f0b741b6f3ca91dffb",
+        "marking_rate": 0.24601028523397997,
+        "model": "824677a3f3b177b194ab88baa5f6530ec138dc06fb238f352180b49d4025cd69",
+        "output": "e49b48a5ccde22bd7854a61e7d33e1b4a65278209f23142849e666491c9ee9d6",
+        "positive_weight": 414.0,
+        "positives": 414,
+        "pu": true,
+        "share_mean": 0.11316679977868661,
+        "share_sum": 507.21359660807343,
+        "unmarked_at_one": 205
+      },
+      "simple": {
+        "bags": 6,
+        "calibration_group": "A",
+        "expanded_fit_rows": 8628,
+        "features": 3,
+        "files": 96,
+        "fit_groups": "BC",
+        "fit_rows": 4896,
+        "held_group": "D",
+        "inner": {
+          "B": {
+            "fit": 2599,
+            "positive": 238,
+            "scored": 2297
+          },
+          "C": {
+            "fit": 2297,
+            "positive": 176,
+            "scored": 2599
+          }
+        },
+        "input": "2977ef711d0279d9ef28a0607764d94a0d5a1fd1786233f0b741b6f3ca91dffb",
+        "marking_rate": 0.09797533020353733,
+        "model": "e09ef3fdb407f25c760e7c04879bdfe075f881954c8b046ec390e2f7937ec355",
+        "output": "9950db49da1140668a8c502ef04f3672c2fbb9d1d801418234313be894596dd8",
+        "positive_weight": 414.0,
+        "positives": 414,
+        "pu": true,
+        "share_mean": 0.3395127348260815,
+        "share_sum": 1521.6960774904974,
+        "unmarked_at_one": 750
+      }
+    }
+  },
+  "manifest": "479f6d337b3404abe7af6abc2a740527e838bf8c806484ccb908d80d807039ac",
+  "prediction_sha256": "25723afb851acee517bc2ab36481252f54f7fd3e373a9aefe5c5ab2013da1aa4"
+}

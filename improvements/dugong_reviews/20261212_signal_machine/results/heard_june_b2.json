@@ -1,0 +1,251 @@
+{
+ "hours": 123.319,
+ "calls": 10661,
+ "references": {
+  "chirp": 834,
+  "trill": 240
+ },
+ "ear alone": {
+  "events": 10661,
+  "2/h": {
+   "chirp": 144,
+   "trill": 0,
+   "total": 144,
+   "reviewed": 247,
+   "found": {
+    "chirp": 145,
+    "trill": 0
+   }
+  },
+  "10/h": {
+   "chirp": 530,
+   "trill": 6,
+   "total": 536,
+   "reviewed": 1233,
+   "found": {
+    "chirp": 536,
+    "trill": 6
+   }
+  },
+  "50/h": {
+   "chirp": 762,
+   "trill": 189,
+   "total": 951,
+   "reviewed": 6166,
+   "found": {
+    "chirp": 779,
+    "trill": 224
+   }
+  },
+  "ceiling": {
+   "chirp": 770,
+   "trill": 193,
+   "total": 963,
+   "reviewed": 10661,
+   "found": {
+    "chirp": 787,
+    "trill": 228
+   }
+  }
+ },
+ "scrambled control": {
+  "0.1/h": {
+   "cut": 1.992013931274414,
+   "heard_per_hour": 13.8,
+   "chirp": 608,
+   "trill": 32
+  },
+  "0.5/h": {
+   "cut": 1.4634766578674316,
+   "heard_per_hour": 22.9,
+   "chirp": 713,
+   "trill": 126
+  },
+  "2/h": {
+   "cut": 1.0051681995391846,
+   "heard_per_hour": 36.8,
+   "chirp": 749,
+   "trill": 180
+  },
+  "10/h": {
+   "cut": 0.15033966302871704,
+   "heard_per_hour": 86.4,
+   "chirp": 770,
+   "trill": 193
+  }
+ },
+ "named by sound": {
+  "events": 10661,
+  "2/h": {
+   "chirp": 157,
+   "trill": 43,
+   "total": 200,
+   "reviewed": 247,
+   "found": {
+    "chirp": 162,
+    "trill": 53
+   }
+  },
+  "10/h": {
+   "chirp": 545,
+   "trill": 133,
+   "total": 678,
+   "reviewed": 1233,
+   "found": {
+    "chirp": 557,
+    "trill": 155
+   }
+  },
+  "50/h": {
+   "chirp": 762,
+   "trill": 190,
+   "total": 952,
+   "reviewed": 6166,
+   "found": {
+    "chirp": 779,
+    "trill": 227
+   }
+  },
+  "ceiling": {
+   "chirp": 770,
+   "trill": 193,
+   "total": 963,
+   "reviewed": 10661,
+   "found": {
+    "chirp": 787,
+    "trill": 228
+   }
+  },
+  "sweep": {
+   "10/h": {
+    "calls": 1233,
+    "score": 0.6230370049064077,
+    "chirp": 0.668,
+    "trill": 0.646
+   },
+   "16/h": {
+    "calls": 1973,
+    "score": -0.7811472959844213,
+    "chirp": 0.811,
+    "trill": 0.808
+   },
+   "20/h": {
+    "calls": 2466,
+    "score": -1.4788511125240107,
+    "chirp": 0.855,
+    "trill": 0.85
+   },
+   "24/h": {
+    "calls": 2959,
+    "score": -2.025081490677103,
+    "chirp": 0.886,
+    "trill": 0.912
+   },
+   "28/h": {
+    "calls": 3452,
+    "score": -2.5161935238746302,
+    "chirp": 0.906,
+    "trill": 0.938
+   },
+   "32/h": {
+    "calls": 3946,
+    "score": -2.945805612543314,
+    "chirp": 0.918,
+    "trill": 0.946
+   },
+   "40/h": {
+    "calls": 4932,
+    "score": -3.5623338664017408,
+    "chirp": 0.928,
+    "trill": 0.946
+   }
+  }
+ },
+ "named by sound and company": {
+  "events": 10661,
+  "2/h": {
+   "chirp": 170,
+   "trill": 31,
+   "total": 201,
+   "reviewed": 247,
+   "found": {
+    "chirp": 171,
+    "trill": 37
+   }
+  },
+  "10/h": {
+   "chirp": 582,
+   "trill": 118,
+   "total": 700,
+   "reviewed": 1233,
+   "found": {
+    "chirp": 593,
+    "trill": 136
+   }
+  },
+  "50/h": {
+   "chirp": 768,
+   "trill": 193,
+   "total": 961,
+   "reviewed": 6166,
+   "found": {
+    "chirp": 785,
+    "trill": 228
+   }
+  },
+  "ceiling": {
+   "chirp": 770,
+   "trill": 193,
+   "total": 963,
+   "reviewed": 10661,
+   "found": {
+    "chirp": 787,
+    "trill": 228
+   }
+  },
+  "sweep": {
+   "10/h": {
+    "calls": 1233,
+    "score": 0.4532169891233301,
+    "chirp": 0.711,
+    "trill": 0.567
+   },
+   "16/h": {
+    "calls": 1973,
+    "score": -1.1115933659473252,
+    "chirp": 0.85,
+    "trill": 0.762
+   },
+   "20/h": {
+    "calls": 2466,
+    "score": -1.9166773945005444,
+    "chirp": 0.898,
+    "trill": 0.842
+   },
+   "24/h": {
+    "calls": 2959,
+    "score": -2.552977227150496,
+    "chirp": 0.922,
+    "trill": 0.896
+   },
+   "28/h": {
+    "calls": 3452,
+    "score": -3.093492097635185,
+    "chirp": 0.929,
+    "trill": 0.938
+   },
+   "32/h": {
+    "calls": 3946,
+    "score": -3.569379384695832,
+    "chirp": 0.935,
+    "trill": 0.946
+   },
+   "40/h": {
+    "calls": 4932,
+    "score": -4.320957341966638,
+    "chirp": 0.94,
+    "trill": 0.95
+   }
+  }
+ }
+}

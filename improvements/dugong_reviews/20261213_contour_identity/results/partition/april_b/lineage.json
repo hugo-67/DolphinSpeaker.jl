@@ -1,0 +1,15 @@
+{
+  "ab": "interpolated grid",
+  "code": "bbbc956aa9246ba373ffb0c3e158742ad46b07f7d480627eaa8ea2a16b3d16e9",
+  "core_offsets": "observed indices",
+  "policy_hashes": {
+    "conservative": "a09f3d8a50a71b7a4211ce12b20ffa39b6bf654bd4363cdd4a9fac8fc507c40d",
+    "core": "e99c10980431e3b9266151b600dbca381d8489ff23892e61ecbd82dedd8f5acc",
+    "equal": "209124924d12ca3328cf912e035fbb143c0e1928fa5f1ffcdf6392cdb351e26f",
+    "equal_conservative": "9376e5eb7c971f95a0510a8d261dde2626d5ac23268465e634503eb1150c6aa5",
+    "grown": "28bb4d160f7188b3a980c7ec3b1a3efe63e17e1f9fb82517afd4e9df965fb3bb",
+    "padded": "3f179181967c419686980506c5e5f1e7df36b1919e22f4fc11e4fcabcb32d9f7",
+    "valley": "d85386777885d10489d523d48265ba2f7a6618a225a34c6f014a27b968c4d596"
+  },
+  "projection": "03810604bf04e5bb567f46a820bb4488c1060233a7c3f73c8ec68822d0396691"
+}

@@ -1,0 +1,75 @@
+{
+  "archive_hashes": {
+    "april_b": "87e72a47ea1406b2bcfdc99f6162b62fccc7c17d438be40beb924f335a3263e5",
+    "june_a": "459e518191564b7d8cc4e7196b4d275276168991cd0819c9a42f2473a7874d01",
+    "june_b": "8397ca6b92598f14dc35f50947a4b6b11d0da99c75f10e4a8ec258793febd5bf",
+    "june_b2": "248a22e284ac0a68cb5717f2a5d96afb422dde49d3fb87712517e3b019fd3c22"
+  },
+  "assignments": {
+    "april_b": "962aeb3e159c52f73729f98d529d3cc45faded402a3605c28e4211228afebe54",
+    "june_a": "445444f3b30d60dc5a0450bd5a84ece16d5e21d67f05aacfd57548d20f5ca008",
+    "june_b": "47d15a588620c4322089a8d6d605709cd6086e693885caafac16133a34a5d532",
+    "june_b2": "874eff6f1c6b635dcb1d3d921860c54bd3e2d1e97cdc657c15511acc2078829f"
+  },
+  "manifest": "479f6d337b3404abe7af6abc2a740527e838bf8c806484ccb908d80d807039ac",
+  "padded": {
+    "alerts": 1233,
+    "duplicates": 24,
+    "event_seconds": 366.52800000013673,
+    "found": [
+      606,
+      155
+    ],
+    "found_observed": [
+      606,
+      155
+    ],
+    "hours": 123.31888888888889,
+    "isolated10": 48,
+    "joint": [
+      586,
+      131
+    ],
+    "listening_seconds": 1758.6800000000485,
+    "matched": [
+      595,
+      132
+    ],
+    "merge_risks": 9,
+    "multi_traversals": 17,
+    "observed": [
+      421,
+      146
+    ],
+    "only_through": [
+      11,
+      23
+    ],
+    "only_time": [
+      175,
+      9
+    ],
+    "parents": 1233,
+    "per_hour": 9.9984682890789,
+    "reference_F2": 0.6574425755109423,
+    "reference_agreement": 0.5896188158961881,
+    "right_on_match": [
+      586,
+      123
+    ],
+    "through": [
+      431,
+      146
+    ],
+    "time50": [
+      558,
+      110
+    ],
+    "typed": [
+      586,
+      123
+    ],
+    "unmatched": 506
+  },
+  "published_counts": true
+}

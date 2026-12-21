@@ -1,0 +1,82 @@
+{
+ "whistles": 2089,
+ "matched_time_and_band": 1823,
+ "displaced": [
+  207,
+  148,
+  95,
+  109,
+  154
+ ],
+ "shape accuracy from 3 each": 0.31,
+ "shape accuracy from 10 each": 0.467,
+ "shape accuracy from 30 each": 0.557,
+ "all Sc1 to Sc6": {
+  "balanced_accuracy": 0.611,
+  "labels": [
+   "concave",
+   "upsweep",
+   "downsweep",
+   "sine",
+   "constant",
+   "convex"
+  ],
+  "confusion": [
+   [
+    153,
+    15,
+    16,
+    3,
+    26,
+    1
+   ],
+   [
+    22,
+    125,
+    5,
+    12,
+    26,
+    5
+   ],
+   [
+    3,
+    1,
+    91,
+    6,
+    3,
+    6
+   ],
+   [
+    6,
+    5,
+    13,
+    48,
+    3,
+    11
+   ],
+   [
+    7,
+    1,
+    7,
+    3,
+    21,
+    1
+   ],
+   [
+    1,
+    1,
+    4,
+    8,
+    1,
+    10
+   ]
+  ]
+ },
+ "label-free kinds": {
+  "kinds": 20,
+  "adjusted_mutual_information": 0.23,
+  "shuffled": 0.001,
+  "purity": 0.647,
+  "largest_class": 0.348
+ }
+}

@@ -1,0 +1,57 @@
+{
+ "judged": {
+  "0-1233": {
+   "call": 25,
+   "other": 1,
+   "possible": 4
+  },
+  "1233-2467": {
+   "call": 26,
+   "possible": 11,
+   "other": 2,
+   "none": 6
+  },
+  "scrambled": {
+   "none": 23,
+   "possible": 10,
+   "call": 2
+  },
+  "2467-3453": {
+   "call": 29,
+   "possible": 18,
+   "other": 3,
+   "none": 15
+  },
+  "annotated": {
+   "call": 23,
+   "possible": 1,
+   "none": 1
+  }
+ },
+ "cumulative": {
+  "top 1233": {
+   "clear": 0.952,
+   "clear_or_possible": 0.99,
+   "clear_90_percent": [
+    0.913,
+    0.981
+   ]
+  },
+  "top 2467": {
+   "clear": 0.836,
+   "clear_or_possible": 0.936,
+   "clear_90_percent": [
+    0.792,
+    0.88
+   ]
+  },
+  "top 3453": {
+   "clear": 0.747,
+   "clear_or_possible": 0.887,
+   "clear_90_percent": [
+    0.707,
+    0.789
+   ]
+  }
+ }
+}

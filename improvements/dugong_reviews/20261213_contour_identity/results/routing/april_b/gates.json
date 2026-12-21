@@ -1,0 +1,36 @@
+{
+  "C28_at_goal": false,
+  "arms": {
+    "R": {
+      "actual_savings": 0.1569912609238452,
+      "broad": {
+        "cost": true,
+        "coverage": false,
+        "isolated": true
+      },
+      "broad_pass": false,
+      "matched_coverage_open": true,
+      "short": {
+        "coverage": true,
+        "isolated": true
+      },
+      "short_pass": true
+    },
+    "reverse": {
+      "actual_savings": 0.14138576779026213,
+      "broad": {
+        "cost": true,
+        "coverage": false,
+        "isolated": true
+      },
+      "broad_pass": false,
+      "matched_coverage_open": true,
+      "short": {
+        "coverage": false,
+        "isolated": false
+      },
+      "short_pass": false
+    }
+  },
+  "short_min_isolated": 42
+}

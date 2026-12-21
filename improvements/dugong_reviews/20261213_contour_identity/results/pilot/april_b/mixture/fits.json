@@ -1,0 +1,455 @@
+{
+  "cuts": {
+    "A": {
+      "10": {
+        "cuts": {
+          "S_atlas": {
+            "calibration": 400,
+            "cut": -1.1494150356282937,
+            "held": 349
+          },
+          "atlas": {
+            "calibration": 400,
+            "cut": 0.6044077785594847,
+            "held": 344
+          }
+        },
+        "hours": 40.0,
+        "slots": 400
+      },
+      "24": {
+        "cuts": {
+          "S_atlas": {
+            "calibration": 960,
+            "cut": -3.606187766148751,
+            "held": 736
+          },
+          "atlas": {
+            "calibration": 960,
+            "cut": -1.0345481912080876,
+            "held": 791
+          }
+        },
+        "hours": 40.0,
+        "slots": 960
+      },
+      "28": {
+        "cuts": {
+          "S_atlas": {
+            "calibration": 1120,
+            "cut": -3.951193422792807,
+            "held": 841
+          },
+          "atlas": {
+            "calibration": 1120,
+            "cut": -1.3650702628163898,
+            "held": 891
+          }
+        },
+        "hours": 40.0,
+        "slots": 1120
+      }
+    },
+    "B": {
+      "10": {
+        "cuts": {
+          "S_atlas": {
+            "calibration": 400,
+            "cut": 0.5031041409388698,
+            "held": 226
+          },
+          "atlas": {
+            "calibration": 400,
+            "cut": 1.0968546265846386,
+            "held": 234
+          }
+        },
+        "hours": 40.0,
+        "slots": 400
+      },
+      "24": {
+        "cuts": {
+          "S_atlas": {
+            "calibration": 960,
+            "cut": -2.478455576344579,
+            "held": 603
+          },
+          "atlas": {
+            "calibration": 960,
+            "cut": -0.4253387372101866,
+            "held": 660
+          }
+        },
+        "hours": 40.0,
+        "slots": 960
+      },
+      "28": {
+        "cuts": {
+          "S_atlas": {
+            "calibration": 1120,
+            "cut": -3.04183780506233,
+            "held": 727
+          },
+          "atlas": {
+            "calibration": 1120,
+            "cut": -0.7185663042397988,
+            "held": 765
+          }
+        },
+        "hours": 40.0,
+        "slots": 1120
+      }
+    },
+    "C": {
+      "10": {
+        "cuts": {
+          "S_atlas": {
+            "calibration": 216,
+            "cut": 3.068426559981318,
+            "held": 145
+          },
+          "atlas": {
+            "calibration": 216,
+            "cut": 2.4301884320431615,
+            "held": 192
+          }
+        },
+        "hours": 21.698611111111113,
+        "slots": 216
+      },
+      "24": {
+        "cuts": {
+          "S_atlas": {
+            "calibration": 520,
+            "cut": 0.039914957161311874,
+            "held": 529
+          },
+          "atlas": {
+            "calibration": 520,
+            "cut": 0.5781143980096198,
+            "held": 555
+          }
+        },
+        "hours": 21.698611111111113,
+        "slots": 520
+      },
+      "28": {
+        "cuts": {
+          "S_atlas": {
+            "calibration": 607,
+            "cut": -0.5041537875197024,
+            "held": 636
+          },
+          "atlas": {
+            "calibration": 607,
+            "cut": 0.2506132537363339,
+            "held": 663
+          }
+        },
+        "hours": 21.698611111111113,
+        "slots": 607
+      }
+    },
+    "D": {
+      "10": {
+        "cuts": {
+          "S_atlas": {
+            "calibration": 215,
+            "cut": 0.6018152129154188,
+            "held": 420
+          },
+          "atlas": {
+            "calibration": 215,
+            "cut": 1.2099494466919845,
+            "held": 382
+          }
+        },
+        "hours": 21.52027777777778,
+        "slots": 215
+      },
+      "24": {
+        "cuts": {
+          "S_atlas": {
+            "calibration": 516,
+            "cut": -1.885091255834374,
+            "held": 897
+          },
+          "atlas": {
+            "calibration": 516,
+            "cut": 0.023752559869555566,
+            "held": 817
+          }
+        },
+        "hours": 21.52027777777778,
+        "slots": 516
+      },
+      "28": {
+        "cuts": {
+          "S_atlas": {
+            "calibration": 602,
+            "cut": -2.3560888008174414,
+            "held": 996
+          },
+          "atlas": {
+            "calibration": 602,
+            "cut": -0.26352987701674846,
+            "held": 906
+          }
+        },
+        "hours": 21.52027777777778,
+        "slots": 602
+      }
+    }
+  },
+  "fits": {
+    "A": {
+      "S_atlas": {
+        "bags": 6,
+        "calibration": "B",
+        "expanded_fit_rows": 8092,
+        "files": 74,
+        "fit": "CD",
+        "fit_rows": 4478,
+        "held": "A",
+        "inner": {
+          "C": {
+            "fit": 1879,
+            "positive": 403,
+            "scored": 2599
+          },
+          "D": {
+            "fit": 2599,
+            "positive": 238,
+            "scored": 1879
+          }
+        },
+        "input": "ded7b67f9ce43fbf95080d9e0287568e687b6a561146886266b8f083b9a5481c",
+        "marking_rate": 0.4181864668240048,
+        "model": "11341174439c04ccf9e1ab098e7db4c1dcbebcef611ed74f40e663b22cb19d75",
+        "output": "8b1d5f394d114c41d9a61f01cd5735d7c02f16dfc8c1f662caafa68c78de7fc3",
+        "positive_weight": 641.0,
+        "positives": 641,
+        "share_mean": 0.1115409472802626,
+        "share_sum": 427.9826147143676,
+        "unmarked_at_one": 217
+      },
+      "atlas": {
+        "bags": 6,
+        "calibration": "B",
+        "expanded_fit_rows": 7802,
+        "files": 74,
+        "fit": "CD",
+        "fit_rows": 4478,
+        "held": "A",
+        "inner": {
+          "C": {
+            "fit": 1879,
+            "positive": 403,
+            "scored": 2599
+          },
+          "D": {
+            "fit": 2599,
+            "positive": 238,
+            "scored": 1879
+          }
+        },
+        "input": "ded7b67f9ce43fbf95080d9e0287568e687b6a561146886266b8f083b9a5481c",
+        "marking_rate": 0.18712727960096684,
+        "model": "b7718a03b1100b268a71f2c8335ea71611591d3c771bccb95629b3c924cd8c68",
+        "output": "6f5de9ba605a4f92253d13a3ce016f8d78f2ddab138eb8cec6d4dd63d68e4aba",
+        "positive_weight": 641.0,
+        "positives": 641,
+        "share_mean": 0.3008585026857615,
+        "share_sum": 1154.3940748052669,
+        "unmarked_at_one": 513
+      }
+    },
+    "B": {
+      "S_atlas": {
+        "bags": 6,
+        "calibration": "C",
+        "expanded_fit_rows": 5864,
+        "files": 52,
+        "fit": "AD",
+        "fit_rows": 3403,
+        "held": "B",
+        "inner": {
+          "A": {
+            "fit": 1879,
+            "positive": 403,
+            "scored": 1524
+          },
+          "D": {
+            "fit": 1524,
+            "positive": 176,
+            "scored": 1879
+          }
+        },
+        "input": "ded7b67f9ce43fbf95080d9e0287568e687b6a561146886266b8f083b9a5481c",
+        "marking_rate": 0.6131546429416883,
+        "model": "c916d70fe39c5d2ae034484334607211a95e568b1fa0fd5862eb7bf127183be5",
+        "output": "ea37ecc231a9d282e2353b005c4d9ef37e5a98ad2f47b5863cf7b402e5cebdef",
+        "positive_weight": 579.0,
+        "positives": 579,
+        "share_mean": 0.055094144260902464,
+        "share_sum": 155.58586339278855,
+        "unmarked_at_one": 52
+      },
+      "atlas": {
+        "bags": 6,
+        "calibration": "C",
+        "expanded_fit_rows": 5963,
+        "files": 52,
+        "fit": "AD",
+        "fit_rows": 3403,
+        "held": "B",
+        "inner": {
+          "A": {
+            "fit": 1879,
+            "positive": 403,
+            "scored": 1524
+          },
+          "D": {
+            "fit": 1524,
+            "positive": 176,
+            "scored": 1879
+          }
+        },
+        "input": "ded7b67f9ce43fbf95080d9e0287568e687b6a561146886266b8f083b9a5481c",
+        "marking_rate": 0.2467413025820253,
+        "model": "3b0b110fa93ab13a0659e4efb7a5c1ab983782d1ad62355aaf37e121909d1fe5",
+        "output": "dd1592200ffe306d57824151065e3006d3c178d562a8e53ee676ab7a4ad24845",
+        "positive_weight": 579.0,
+        "positives": 579,
+        "share_mean": 0.23003532491367543,
+        "share_sum": 649.6197575562194,
+        "unmarked_at_one": 264
+      }
+    },
+    "C": {
+      "S_atlas": {
+        "bags": 6,
+        "calibration": "D",
+        "expanded_fit_rows": 7126,
+        "files": 74,
+        "fit": "AB",
+        "fit_rows": 3821,
+        "held": "C",
+        "inner": {
+          "A": {
+            "fit": 2297,
+            "positive": 176,
+            "scored": 1524
+          },
+          "B": {
+            "fit": 1524,
+            "positive": 176,
+            "scored": 2297
+          }
+        },
+        "input": "ded7b67f9ce43fbf95080d9e0287568e687b6a561146886266b8f083b9a5481c",
+        "marking_rate": 0.3022397047231544,
+        "model": "06b9f7fe0b846b5f1e3972a47830aa4703425f9ef464766d9b125f9868179d2d",
+        "output": "fd4dd6dafe7efd96cf766da2f9975c9b2ed0f8c19b48983e0e27e1fe2444ddab",
+        "positive_weight": 351.9999999999999,
+        "positives": 352,
+        "share_mean": 0.09402838628059017,
+        "share_sum": 326.1844720073673,
+        "unmarked_at_one": 164
+      },
+      "atlas": {
+        "bags": 6,
+        "calibration": "D",
+        "expanded_fit_rows": 6927,
+        "files": 74,
+        "fit": "AB",
+        "fit_rows": 3821,
+        "held": "C",
+        "inner": {
+          "A": {
+            "fit": 2297,
+            "positive": 176,
+            "scored": 1524
+          },
+          "B": {
+            "fit": 1524,
+            "positive": 176,
+            "scored": 2297
+          }
+        },
+        "input": "ded7b67f9ce43fbf95080d9e0287568e687b6a561146886266b8f083b9a5481c",
+        "marking_rate": 0.14209787441764646,
+        "model": "2a9d78154a950271230ae24b280decdb5ca4e9618d9ebf79f6b008a397a2a0f4",
+        "output": "4ef023f3edc2eb8680e627f8de0f2a8846a268c0a7eadbd89449a45d714f60b1",
+        "positive_weight": 351.9999999999999,
+        "positives": 352,
+        "share_mean": 0.23580566826327465,
+        "share_sum": 818.0098632052998,
+        "unmarked_at_one": 363
+      }
+    },
+    "D": {
+      "S_atlas": {
+        "bags": 6,
+        "calibration": "A",
+        "expanded_fit_rows": 9157,
+        "files": 96,
+        "fit": "BC",
+        "fit_rows": 4896,
+        "held": "D",
+        "inner": {
+          "B": {
+            "fit": 2599,
+            "positive": 238,
+            "scored": 2297
+          },
+          "C": {
+            "fit": 2297,
+            "positive": 176,
+            "scored": 2599
+          }
+        },
+        "input": "ded7b67f9ce43fbf95080d9e0287568e687b6a561146886266b8f083b9a5481c",
+        "marking_rate": 0.18978168521003397,
+        "model": "c6a2fa71ad34db111840471b08b202e04f9c103da5dd3e8a75bfbbc6152e09b4",
+        "output": "765dcb8e6c39c70bc1720082f51e5c22008336c7c319dd380a7db3f1c0de8503",
+        "positive_weight": 414.0,
+        "positives": 414,
+        "share_mean": 0.13232166575575555,
+        "share_sum": 593.0657059172963,
+        "unmarked_at_one": 221
+      },
+      "atlas": {
+        "bags": 6,
+        "calibration": "A",
+        "expanded_fit_rows": 8822,
+        "files": 96,
+        "fit": "BC",
+        "fit_rows": 4896,
+        "held": "D",
+        "inner": {
+          "B": {
+            "fit": 2599,
+            "positive": 238,
+            "scored": 2297
+          },
+          "C": {
+            "fit": 2297,
+            "positive": 176,
+            "scored": 2599
+          }
+        },
+        "input": "ded7b67f9ce43fbf95080d9e0287568e687b6a561146886266b8f083b9a5481c",
+        "marking_rate": 0.10239046134913735,
+        "model": "ce2b5ed0e60e885405ec8f43aa72d4f504b37c9730f770c3ef7a79e679241399",
+        "output": "de6621bbcd7b892584727b3f0f52d8810e51344f03e18581143e771275e7b7bf",
+        "positive_weight": 414.0,
+        "positives": 414,
+        "share_mean": 0.3019677282000137,
+        "share_sum": 1353.4193577924616,
+        "unmarked_at_one": 555
+      }
+    }
+  },
+  "prediction_sha256": "cfd16adf9c9f0bde2d47265286d3e66d835dacf3e556dc081f06aa5d2f429403"
+}

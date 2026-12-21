@@ -1,0 +1,56 @@
+{
+  "code_and_report_sha256": {
+    ".gitignore": "7fec622d304c6ec1ffd6659d73cbfedf28a91c3f34e6f117e7ec6d3b419a1f98",
+    "BRIEF.md": "5351959ad940fc4c3a1b5ab17b42ad949615318db215bb87354b41afa3c0be4e",
+    "PROTOCOL.md": "6d16ccbc7024d0c8b45ef8c36291e40ee800d55e7d6133e2984678a3c4d92e18",
+    "REPORT.md": "f233b8aa721d734a024b9daafcc2cf2e8ed3297cae12e412ebac7a49bfeceb63",
+    "REPRODUCE.md": "634664a0576ea5991bc0e75b176fcb79c9a3900d1d3640081fb4eb3bcfa630f0",
+    "diagnose.py": "51a750bf21799b74abc5f9cf8945e7628fb78464fb8f2a7de672ebdbfc4ab3e9",
+    "evaluate_april.py": "9a305f43854d46d2b6bf7ce3b1ff9cd732e2f9351c810a47eeaca8c3f4405e8b",
+    "fit.py": "94db89f358d987ec0acf7077d9b82bb1d8f9f5dab6489a8ccab916779ac6aacd",
+    "learnings.md": "b4668ca095f847a68162cd3d7119c71626c182597ddf6a7cccace8820e37eb73",
+    "measure.py": "3996d964043ab6b9107fb184ce270287f8614719f3778611ace7686897ad8589",
+    "prepare.py": "77031c269313b46c80ecba305dfc50b5300868c59ae97025eed5717005316efa",
+    "project.py": "db301af980f945d80c6e86c969b3d75efd2bbd62c6cbe99aad3abff88c5ba764",
+    "protocol.json": "e1585aa3d707606adcb4a450b96dc360aef649afdb570d268a003e42d9d209d8",
+    "recount_archive.py": "da7bdb986f3f3c78b4520853b17e2f469d92e00481bacdfc2c43e142e515527e",
+    "render.py": "9c78623cf80a1e020b92fd9f7ad4ff4e9518ba6cb88e8db6e0518b21eef74887",
+    "scan.py": "9dd6aa60745ebc5ff5bea33b77fe44e8ccac18b8d6b56e50fdc07dcd44783ce6",
+    "separator.py": "3622d662101c43972b82f3492c91ae6dc32b0bc20e1bfdb4b8c1e3f47a342108",
+    "verify.py": "0c32f677b5f439678e07b355bab295b415a3c3fbb04d55dcf7e78ad88586bbb9"
+  },
+  "exposure_hours": 123.31888888888889,
+  "files_sha256": {
+    "archive/extent_recount.json": "0154ee290b535a5966e7137001b0b164bdd955ea2cb37e250dea958da1305254",
+    "archive/queues.json": "1cca36aee64ce645ccc654996ebe7bf720c5971d007e8e803ff0de475a5fba64",
+    "banks/inputs.json": "774f0624df5d645db82dab32d38e9b07a705bacf5071965c01a194ea65fdd1be",
+    "banks/summary.json": "e47be3b10993daad2864e728cd3ed9e1a3894b25af6eba3de53e94b1e1681741",
+    "diagnostics/held_interventions.json": "b0ae9b59103091278d4683eef4d02a72ec79beb35f046895aa70e21dae59475b",
+    "evaluation/calibration/FREEZE.json": "27b0b2749a144739b87c99a013d5c113d3d7d9c9ed780698b7571767cd63f70f",
+    "evaluation/encounter_errors.json": "3e395a77920dbae0c163ab92ca493f26df2804366408417f6b04e1f12ca30606",
+    "evaluation/oracle.json": "963de43b5ff1e3ca7c60a5e1cba70f09b2e1fa7a81b9ca0d68fb5538ec1a4d51",
+    "evaluation/results.json": "018867b312ef670730b50d01dd61fd03d092f4b5517d88fd1f8ca03fb1f9cb5d",
+    "verification/fit_lineage.json": "5745080a435307324ee03b7c8cce9e949efa71648d592933ecf7c0a69077fb36",
+    "verification/receipt.json": "d2941c5cf6ba2cbbc60c35a1884f83df3199d846f82bc76da03d5ac61f7f1061"
+  },
+  "recordings": 150,
+  "verified_candidate_receipts": 300,
+  "weights_sha256": {
+    "A": {
+      "ordinary": "63911f24aff9b8c9640ee85ca323e9b64a86592c611596ee876dd2168220db25",
+      "paired": "f49e0b6f3289717faefec98bc1c2f7f1fffd77d73d8264d33e304ca631e2a9d8"
+    },
+    "B": {
+      "ordinary": "f8de117ace1301d825e6039bb56c717c04beea528c5059a0e1736afc865d72eb",
+      "paired": "516a81468c61e1492d9ba7e715bebadae45a809138691e12e15814aff7fcc543"
+    },
+    "C": {
+      "ordinary": "efe523d2bf9e404f2d20e9183aed9374dc22c31098c2bfc983e8a9dae71a44aa",
+      "paired": "8e52e561491305cacc211c6a7fbfe5a1e502962db60f705180e175ad69fef3d7"
+    },
+    "D": {
+      "ordinary": "c193b3cbf8dbddacae8a0918bd62bf41c50995778593cce8d358bfcc59d6b908",
+      "paired": "45fb95c67c1970f00007caea3081fc6b8a4130d564a012bc780f44e90fff5b19"
+    }
+  }
+}

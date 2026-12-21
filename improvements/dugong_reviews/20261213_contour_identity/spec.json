@@ -1,0 +1,153 @@
+{
+  "proposal": "ea90fa9bc42e22f9bb5defff3043ed8604bc9b9a",
+  "seed": 20261213,
+  "primary": "june_b2",
+  "repeat": "april_b",
+  "opening_seconds": 180,
+  "held_fit_cal": {
+    "A": [
+      "CD",
+      "B"
+    ],
+    "B": [
+      "AD",
+      "C"
+    ],
+    "C": [
+      "AB",
+      "D"
+    ],
+    "D": [
+      "BC",
+      "A"
+    ]
+  },
+  "pooled": [
+    247,
+    1233,
+    2466,
+    2959,
+    3452,
+    6166
+  ],
+  "legacy_also": [
+    2467,
+    3453
+  ],
+  "transfer_rates": [
+    10,
+    24,
+    28
+  ],
+  "ranking": [
+    "S",
+    "C",
+    "G",
+    "S_noPU",
+    "C_noPU",
+    "displaced",
+    "displaced_refit",
+    "simple",
+    "local31",
+    "both63"
+  ],
+  "shift": 0.37,
+  "bags": 6,
+  "inner_bags": 2,
+  "hours": "eligible samples / 48000 / 3600, all files even if no detections",
+  "short": {
+    "n": 1233,
+    "total_at_least": "C",
+    "isolated_fraction_of_positive_S_minus_C_to_restore": 0.5
+  },
+  "broad": {
+    "candidate": "G24",
+    "comparator": "C28",
+    "found_min": [
+      751,
+      217
+    ],
+    "cost_ratio_max": 0.9,
+    "isolation_floor": "C24"
+  },
+  "events": {
+    "selection": "C",
+    "modes": [
+      "core",
+      "grown",
+      "padded",
+      "valley",
+      "equal",
+      "conservative",
+      "equal_conservative"
+    ],
+    "challenger": "conservative",
+    "primary_n": 3452,
+    "sensitivity": [
+      1233,
+      6166
+    ],
+    "iou": [
+      0.3,
+      0.5
+    ],
+    "joint_band": 0.1,
+    "min_s": 0.064,
+    "pad_s": 0.016,
+    "retain": 0.4,
+    "fallback_n": 6166,
+    "protect_per_hour": 20,
+    "stride": 4
+  },
+  "surrogate": {
+    "period_s": 0.0007,
+    "seed": 1,
+    "floor": 3
+  },
+  "injections": {
+    "pairs_per_group": 100,
+    "seed": 1803,
+    "trill_s": [
+      0.48,
+      1.28
+    ],
+    "pause_s": [
+      0.055,
+      0.19
+    ],
+    "db_per_look": [
+      2,
+      17
+    ],
+    "boundary_tolerance_s": 0.06
+  },
+  "bootstrap": {
+    "replicates": 5000,
+    "quantiles": [
+      0.05,
+      0.95
+    ]
+  },
+  "audit": {
+    "new": 50,
+    "lost": 50,
+    "shared": 100,
+    "marked_controls": 25,
+    "scrambled_controls": 35,
+    "seed": 3185,
+    "lower_paired_clear_margin": -0.05,
+    "optional": 24
+  },
+  "section6": {
+    "first": "8 ordered bins and permutation",
+    "conditional": "Only if recurring source confusion survives controls and audit",
+    "seeds": [
+      11,
+      23,
+      47
+    ],
+    "pairs": 64,
+    "updates": 3000,
+    "budget_ratio": 0.9
+  }
+}

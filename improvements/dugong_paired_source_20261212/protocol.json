@@ -1,0 +1,27 @@
+{
+  "schema": "dugong-paired-source-v1",
+  "seed": 6121201,
+  "sample_rate": 48000,
+  "stft": {"fft": 1024, "hop": 384, "crop_frames": 192, "width": 16},
+  "split": {"A": ["CD", "B"], "B": ["AD", "C"], "C": ["AB", "D"], "D": ["BC", "A"]},
+  "source": {
+    "encounter_gap_s": 30, "max_per_type_encounter": 8,
+    "flank_s": 0.24, "min_contrast_db": 3.0, "min_active_fraction": 0.12,
+    "min_stem_to_flank_db": 2.0, "overlap_guard_s": 0.022, "max_insert_s": 1.20
+  },
+  "bank": {"random_per_file": 12, "confuser_per_file": 12, "admission": 0.075},
+  "render": {"relative_band_rms_db": [-8, 10], "overlap_probability": 0.15, "fade_ms": [4, 14]},
+  "fit": {
+    "steps": 1800, "batch": 12, "learning_rate": 0.0015, "end_lr_fraction": 0.15,
+    "weak_unlabelled": 0.22, "ordinary_sham_order_weight": 0.20,
+    "call_delta": 0.85, "other_delta": 0.35, "nuisance_delta": 0.40, "delta_outside_weight": 0.25
+  },
+  "evaluation": {
+    "ious": [0.3, 0.5], "band_iou": 0.10, "review_rates": [2,10,50],
+    "moderate_hits": [473,140], "moderate_max_unmatched": 1344,
+    "high_hits": [751,217], "high_unmatched_lt": 23338,
+    "diagnostic_trials_per_fold": 96,
+    "advance": {"review_10_min_gain": 20, "review_50_min_gain": 20, "min_positive_dates": 5,
+                "min_joint_review_10_gain": 1, "max_review_10_subtype_loss": 0}
+  }
+}

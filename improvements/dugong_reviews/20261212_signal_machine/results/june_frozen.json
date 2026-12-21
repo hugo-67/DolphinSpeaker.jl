@@ -1,0 +1,15 @@
+{
+ "ear": "april_b.pt",
+ "ear_sha256": "7e7db9bca06698bc71b640ad069735be2fd6b3bd8267d504da5484b106ad0bb1",
+ "names_sha256": "33b0c8a13558f0801658af2472df77dc6a954dda2aaca83b60f2d685dc47639a",
+ "marks": 1041,
+ "april": "heard/april_b",
+ "june": "heard/april_b_on_june",
+ "june_calls_heard": 3540,
+ "june_scores_sha256": "ef3aceb5ee71fa27fb8cdf1e51a4e6c2ff8bf373cae2de11a92207555d4861ff",
+ "cuts": {
+  "10/h": 0.7916780197928548,
+  "24/h": -2.6027089115259328,
+  "40/h": -4.7626252717434365
+ }
+}

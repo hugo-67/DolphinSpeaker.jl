@@ -1,0 +1,22 @@
+{
+  "comparison": "conservative with and without archived backup",
+  "controls": [
+    25,
+    35
+  ],
+  "n": 6166,
+  "real": [
+    50,
+    50,
+    100
+  ],
+  "sources": {
+    "events/june_b2/conservative/equal.npz": "d03256ca81ba5015d047ab9bae436bc994e1bf9ac10db8f24991e77e2258598e",
+    "events/june_b2/conservative/predictions.npz": "b5612cb851a2d7db4f1b5a0bbe7c815107c44630b38cc8da4ce73a1d78170da9",
+    "fallback/june_b2/conservative/assignments.npz": "c4ca5dc203c96cc52e4f383a7d5991cef11456b676080c6931c433aa6f241a8e",
+    "fallback/june_b2/conservative/predictions.npz": "03515e15395ab568647ee69c58ad2503647457aeb78e6a71ad4c67912498ba3b",
+    "partition/june_b2/conservative.npz": "259a44b6268de8b0cda4bfb56bef2bb927c7020a35b5325c168ce8efce560045",
+    "partition/june_b2/equal_conservative.npz": "ca411e990db701a7167c38777da7471f55de3766286a3bad11560e7b0eeba952",
+    "rank/june_b2/predictions.npz": "c8f037744f020809c314142d540843e5713dcfbc5fc40425777ba35454c9abe6"
+  }
+}

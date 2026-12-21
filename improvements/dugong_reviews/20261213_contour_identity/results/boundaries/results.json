@@ -1,0 +1,70 @@
+{
+  "all": {
+    "distinct": {
+      "C": 32,
+      "D": 3,
+      "U": 25
+    },
+    "preferred": {
+      "N": 20,
+      "T": 5,
+      "U": 11,
+      "conservative": 16,
+      "uniform": 8
+    }
+  },
+  "free": {
+    "distinct": {
+      "C": 9,
+      "D": 1,
+      "U": 8
+    },
+    "preferred": {
+      "N": 7,
+      "T": 1,
+      "U": 5,
+      "conservative": 3,
+      "uniform": 2
+    }
+  },
+  "gain": {
+    "distinct": {
+      "C": 10,
+      "D": 2,
+      "U": 12
+    },
+    "preferred": {
+      "N": 4,
+      "T": 1,
+      "U": 4,
+      "conservative": 9,
+      "uniform": 6
+    }
+  },
+  "multiple": {
+    "distinct": {
+      "C": 27,
+      "D": 2,
+      "U": 12
+    },
+    "preferred": {
+      "N": 16,
+      "T": 2,
+      "U": 7,
+      "conservative": 13,
+      "uniform": 3
+    }
+  },
+  "near": {
+    "distinct": {
+      "C": 13,
+      "U": 5
+    },
+    "preferred": {
+      "N": 9,
+      "T": 3,
+      "U": 2,
+      "conservative": 4
+    }
+  }
+}

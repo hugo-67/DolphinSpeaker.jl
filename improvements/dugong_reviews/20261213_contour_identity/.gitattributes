@@ -1,0 +1,8 @@
+*.npz binary
+*.npy binary
+*.wav binary
+*.pt binary
+*.gz binary
+*.png binary
+*.jpg binary
+*.zip binary

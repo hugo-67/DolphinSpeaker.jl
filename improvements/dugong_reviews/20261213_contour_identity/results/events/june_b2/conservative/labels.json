@@ -1,0 +1,15 @@
+{
+  "children": 12150,
+  "labels": {
+    "": 10654,
+    "ambiguous": 97,
+    "chirp": 820,
+    "conflict": 78,
+    "harmonic": 98,
+    "pulse": 18,
+    "trill": 356,
+    "whistle": 29
+  },
+  "parents": 10661,
+  "sources": "259a44b6268de8b0cda4bfb56bef2bb927c7020a35b5325c168ce8efce560045"
+}

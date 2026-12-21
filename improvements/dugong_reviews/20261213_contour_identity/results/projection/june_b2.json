@@ -1,0 +1,13 @@
+{
+  "columns": [
+    "snr_db",
+    "level_db",
+    "fraction",
+    "phase_rad"
+  ],
+  "count": 11066,
+  "input": "a5e0b1ab068dc24ee3e68c87f15f8cd0091a1f3e0d45607eb6e9d15326657b89",
+  "output": "8bafcd40c7303471734f39faed6e4b54928fa8e022afe71e4775198c1c1ff120",
+  "source_files": 149,
+  "tracks": "3923eda16d5d158cffc05b8dc6bc9c48d48ef472f3ef13fa2eda524eef9b35f2"
+}

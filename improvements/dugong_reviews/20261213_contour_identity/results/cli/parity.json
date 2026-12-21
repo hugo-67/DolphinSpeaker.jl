@@ -1,0 +1,60 @@
+{
+  "files": {
+    "masked/20260412_084505.flac": {
+      "alerts": 0,
+      "empty": true
+    },
+    "masked/20260413_200000.flac": {
+      "alerts": 115,
+      "all_type_differences": 0,
+      "exact_mask": true,
+      "max_score_delta": 0.0,
+      "scanned": 164
+    },
+    "masked/20260415_120000.flac": {
+      "alerts": 0,
+      "empty": true
+    },
+    "native4/20260412_084505.flac": {
+      "cached": 115,
+      "cached_alerts": 97,
+      "identical_spans": 96,
+      "native": 115,
+      "native_alerts": 97
+    },
+    "native4/20260413_200000.flac": {
+      "cached": 637,
+      "cached_alerts": 539,
+      "identical_spans": 529,
+      "native": 640,
+      "native_alerts": 541
+    },
+    "native4/20260415_120000.flac": {
+      "alerts": 0,
+      "empty": true
+    },
+    "whole/20260412_084505.flac": {
+      "alerts": 97,
+      "all_type_differences": 0,
+      "exact_mask": true,
+      "max_score_delta": 0.0,
+      "scanned": 115
+    },
+    "whole/20260413_200000.flac": {
+      "alerts": 539,
+      "all_type_differences": 0,
+      "exact_mask": true,
+      "max_score_delta": 0.0,
+      "scanned": 637
+    },
+    "whole/20260415_120000.flac": {
+      "alerts": 0,
+      "empty": true
+    }
+  },
+  "june": {
+    "accepted": 923,
+    "exact": true,
+    "sha256": "ef3aceb5ee71fa27fb8cdf1e51a4e6c2ff8bf373cae2de11a92207555d4861ff"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "changed_files": [],
+  "conflicts": 52,
+  "context_changed": 0,
+  "features": {
+    "C": [
+      8790,
+      42
+    ],
+    "S": [
+      8790,
+      32
+    ]
+  },
+  "label_counts": {
+    "": 7567,
+    "ambiguous": 57,
+    "chirp": 798,
+    "conflict": 52,
+    "harmonic": 90,
+    "pulse": 7,
+    "trill": 195,
+    "whistle": 24
+  },
+  "removed": {
+    "chirp": 26,
+    "harmonic": 2,
+    "trill": 22,
+    "whistle": 2
+  }
+}

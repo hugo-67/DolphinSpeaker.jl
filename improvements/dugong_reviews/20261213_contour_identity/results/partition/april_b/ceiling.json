@@ -1,0 +1,511 @@
+{
+  "conservative": {
+    "alerts": 9740,
+    "duplicates": 196,
+    "event_seconds": 2874.5786666674785,
+    "found": [
+      792,
+      229
+    ],
+    "found_observed": [
+      792,
+      229
+    ],
+    "hours": 123.21888888888888,
+    "isolated10": 83,
+    "joint": [
+      769,
+      209
+    ],
+    "listening_seconds": 14117.781333333784,
+    "matched": [
+      788,
+      218
+    ],
+    "merge_risks": 16,
+    "multi_traversals": 8,
+    "observed": [
+      651,
+      190
+    ],
+    "only_through": [
+      4,
+      11
+    ],
+    "only_time": [
+      127,
+      39
+    ],
+    "parents": 8529,
+    "per_hour": 79.0463222630008,
+    "pieces": [
+      [
+        1,
+        7566
+      ],
+      [
+        2,
+        757
+      ],
+      [
+        3,
+        174
+      ],
+      [
+        4,
+        24
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        6,
+        2
+      ]
+    ],
+    "reference_F2": 0.3583642063265888,
+    "reference_agreement": 0.10328542094455852,
+    "split_parents": 963,
+    "through": [
+      665,
+      190
+    ],
+    "time50": [
+      740,
+      155
+    ],
+    "trill_only_max": 218,
+    "unmatched": 8734
+  },
+  "core": {
+    "alerts": 8529,
+    "duplicates": 28,
+    "event_seconds": 1204.6773333333504,
+    "found": [
+      744,
+      224
+    ],
+    "found_observed": [
+      744,
+      224
+    ],
+    "hours": 123.21888888888888,
+    "isolated10": 81,
+    "joint": [
+      710,
+      185
+    ],
+    "listening_seconds": 13108.714666666661,
+    "matched": [
+      733,
+      194
+    ],
+    "merge_risks": 9,
+    "multi_traversals": 23,
+    "observed": [
+      481,
+      203
+    ],
+    "only_through": [
+      11,
+      30
+    ],
+    "only_time": [
+      256,
+      21
+    ],
+    "parents": 8529,
+    "per_hour": 69.21828363255995,
+    "pieces": [
+      [
+        1,
+        8529
+      ]
+    ],
+    "reference_F2": 0.36140350877192984,
+    "reference_agreement": 0.1086880056278579,
+    "split_parents": 0,
+    "through": [
+      488,
+      203
+    ],
+    "time50": [
+      558,
+      160
+    ],
+    "trill_only_max": 194,
+    "unmatched": 7602
+  },
+  "equal": {
+    "alerts": 9829,
+    "duplicates": 207,
+    "event_seconds": 2874.5786666674785,
+    "found": [
+      792,
+      211
+    ],
+    "found_observed": [
+      792,
+      211
+    ],
+    "hours": 123.21888888888888,
+    "isolated10": 77,
+    "joint": [
+      767,
+      189
+    ],
+    "listening_seconds": 14117.781333333784,
+    "matched": [
+      786,
+      200
+    ],
+    "merge_risks": 16,
+    "multi_traversals": 5,
+    "observed": [
+      650,
+      168
+    ],
+    "only_through": [
+      6,
+      11
+    ],
+    "only_time": [
+      128,
+      42
+    ],
+    "parents": 8529,
+    "per_hour": 79.7686141194081,
+    "pieces": [
+      [
+        1,
+        7566
+      ],
+      [
+        2,
+        736
+      ],
+      [
+        3,
+        162
+      ],
+      [
+        4,
+        39
+      ],
+      [
+        5,
+        14
+      ],
+      [
+        6,
+        6
+      ],
+      [
+        7,
+        5
+      ],
+      [
+        8,
+        1
+      ]
+    ],
+    "reference_F2": 0.3490265486725664,
+    "reference_agreement": 0.10031539322413267,
+    "split_parents": 963,
+    "through": [
+      664,
+      169
+    ],
+    "time50": [
+      734,
+      131
+    ],
+    "trill_only_max": 200,
+    "unmatched": 8843
+  },
+  "equal_conservative": {
+    "alerts": 9740,
+    "duplicates": 214,
+    "event_seconds": 2874.5786666674785,
+    "found": [
+      792,
+      218
+    ],
+    "found_observed": [
+      792,
+      218
+    ],
+    "hours": 123.21888888888888,
+    "isolated10": 80,
+    "joint": [
+      767,
+      194
+    ],
+    "listening_seconds": 14117.781333333784,
+    "matched": [
+      786,
+      203
+    ],
+    "merge_risks": 16,
+    "multi_traversals": 9,
+    "observed": [
+      650,
+      176
+    ],
+    "only_through": [
+      6,
+      15
+    ],
+    "only_time": [
+      128,
+      40
+    ],
+    "parents": 8529,
+    "per_hour": 79.0463222630008,
+    "pieces": [
+      [
+        1,
+        7566
+      ],
+      [
+        2,
+        757
+      ],
+      [
+        3,
+        174
+      ],
+      [
+        4,
+        24
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        6,
+        2
+      ]
+    ],
+    "reference_F2": 0.3523083499572528,
+    "reference_agreement": 0.10154004106776181,
+    "split_parents": 963,
+    "through": [
+      664,
+      178
+    ],
+    "time50": [
+      734,
+      140
+    ],
+    "trill_only_max": 203,
+    "unmatched": 8751
+  },
+  "grown": {
+    "alerts": 8529,
+    "duplicates": 84,
+    "event_seconds": 2599.4426666666586,
+    "found": [
+      785,
+      231
+    ],
+    "found_observed": [
+      785,
+      231
+    ],
+    "hours": 123.21888888888888,
+    "isolated10": 83,
+    "joint": [
+      754,
+      188
+    ],
+    "listening_seconds": 13958.677333333333,
+    "matched": [
+      772,
+      196
+    ],
+    "merge_risks": 12,
+    "multi_traversals": 25,
+    "observed": [
+      653,
+      217
+    ],
+    "only_through": [
+      13,
+      35
+    ],
+    "only_time": [
+      118,
+      14
+    ],
+    "parents": 8529,
+    "per_hour": 69.21828363255995,
+    "pieces": [
+      [
+        1,
+        8529
+      ]
+    ],
+    "reference_F2": 0.3773879142300195,
+    "reference_agreement": 0.11349513424786024,
+    "split_parents": 0,
+    "through": [
+      667,
+      217
+    ],
+    "time50": [
+      690,
+      153
+    ],
+    "trill_only_max": 196,
+    "unmatched": 7561
+  },
+  "padded": {
+    "alerts": 8529,
+    "duplicates": 161,
+    "event_seconds": 2874.578666667479,
+    "found": [
+      792,
+      231
+    ],
+    "found_observed": [
+      792,
+      231
+    ],
+    "hours": 123.21888888888888,
+    "isolated10": 83,
+    "joint": [
+      760,
+      188
+    ],
+    "listening_seconds": 14117.781333333784,
+    "matched": [
+      779,
+      196
+    ],
+    "merge_risks": 15,
+    "multi_traversals": 25,
+    "observed": [
+      653,
+      217
+    ],
+    "only_through": [
+      13,
+      35
+    ],
+    "only_time": [
+      125,
+      14
+    ],
+    "parents": 8529,
+    "per_hour": 69.21828363255995,
+    "pieces": [
+      [
+        1,
+        8529
+      ]
+    ],
+    "reference_F2": 0.38011695906432746,
+    "reference_agreement": 0.114315863524446,
+    "split_parents": 0,
+    "through": [
+      667,
+      217
+    ],
+    "time50": [
+      733,
+      151
+    ],
+    "trill_only_max": 196,
+    "unmatched": 7554
+  },
+  "valley": {
+    "alerts": 9829,
+    "duplicates": 194,
+    "event_seconds": 2874.5786666674785,
+    "found": [
+      792,
+      223
+    ],
+    "found_observed": [
+      792,
+      223
+    ],
+    "hours": 123.21888888888888,
+    "isolated10": 81,
+    "joint": [
+      769,
+      206
+    ],
+    "listening_seconds": 14117.781333333784,
+    "matched": [
+      788,
+      214
+    ],
+    "merge_risks": 15,
+    "multi_traversals": 6,
+    "observed": [
+      651,
+      181
+    ],
+    "only_through": [
+      4,
+      9
+    ],
+    "only_time": [
+      127,
+      42
+    ],
+    "parents": 8529,
+    "per_hour": 79.7686141194081,
+    "pieces": [
+      [
+        1,
+        7566
+      ],
+      [
+        2,
+        736
+      ],
+      [
+        3,
+        162
+      ],
+      [
+        4,
+        39
+      ],
+      [
+        5,
+        14
+      ],
+      [
+        6,
+        6
+      ],
+      [
+        7,
+        5
+      ],
+      [
+        8,
+        1
+      ]
+    ],
+    "reference_F2": 0.35469026548672566,
+    "reference_agreement": 0.10194322921965612,
+    "split_parents": 963,
+    "through": [
+      665,
+      181
+    ],
+    "time50": [
+      740,
+      149
+    ],
+    "trill_only_max": 214,
+    "unmatched": 8827
+  }
+}

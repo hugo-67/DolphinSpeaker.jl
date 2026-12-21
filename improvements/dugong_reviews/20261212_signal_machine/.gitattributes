@@ -1,0 +1,5 @@
+# The repository default `* eol=lf` would rewrite bytes inside these and corrupt them
+*.pt binary
+*.npz binary
+*.flac binary
+*.png binary

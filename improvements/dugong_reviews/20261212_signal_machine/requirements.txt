@@ -1,0 +1,9 @@
+# Tested with Python 3.12 and the versions on the right
+numpy>=2.0          # 2.3.5
+scipy>=1.14         # 1.18.1
+soundfile>=0.12     # 0.13.1
+numba>=0.61         # 0.65.0
+torch>=2.4          # 2.11.0
+# Only for teaching new names (name.py) and for the figures:
+# scikit-learn>=1.6 # 1.9.1
+# matplotlib>=3.8   # 3.10.6

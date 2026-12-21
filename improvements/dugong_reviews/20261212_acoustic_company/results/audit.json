@@ -1,0 +1,217 @@
+{
+  "alerts": "fe077abafd1849420bcb1f74bec9c0a976092aafef761fbe82babf1ab4f05064",
+  "assignments": "57b2d46b4005384188f4ddf7f39801b3c58ad53cf63e55d5228d6151f26506a3",
+  "matching_rules": 3,
+  "metrics": {
+    "pooled": {
+      "categories": {
+        "chirp": 790,
+        "distant": 2299,
+        "near": 748,
+        "trill": 226,
+        "unmarked_file": 1847,
+        "unused_eligible": 256
+      },
+      "confusion": {
+        "chirp->chirp": 773,
+        "chirp->trill": 17,
+        "trill->chirp": 17,
+        "trill->trill": 209
+      },
+      "correctly_named": {
+        "chirp": 773,
+        "trill": 209
+      },
+      "hits_by_source": {
+        "backup_chirp": 1,
+        "backup_trill": 18,
+        "line_chirp": 789,
+        "line_trill": 208
+      },
+      "selections": {
+        "backup": 925,
+        "line": 5241
+      }
+    },
+    "threshold_15": {
+      "categories": {
+        "chirp": 693,
+        "distant": 860,
+        "near": 197,
+        "trill": 183,
+        "unmarked_file": 494,
+        "unused_eligible": 94
+      },
+      "confusion": {
+        "chirp->chirp": 678,
+        "chirp->trill": 15,
+        "trill->chirp": 15,
+        "trill->trill": 168
+      },
+      "correctly_named": {
+        "chirp": 678,
+        "trill": 168
+      },
+      "hits_by_source": {
+        "line_chirp": 693,
+        "line_trill": 183
+      },
+      "selections": {
+        "line": 2521
+      }
+    },
+    "threshold_50": {
+      "categories": {
+        "chirp": 786,
+        "distant": 2451,
+        "near": 764,
+        "trill": 224,
+        "unmarked_file": 2542,
+        "unused_eligible": 264
+      },
+      "confusion": {
+        "chirp->chirp": 768,
+        "chirp->trill": 18,
+        "trill->chirp": 17,
+        "trill->trill": 207
+      },
+      "correctly_named": {
+        "chirp": 768,
+        "trill": 207
+      },
+      "hits_by_source": {
+        "backup_chirp": 2,
+        "backup_trill": 23,
+        "line_chirp": 784,
+        "line_trill": 201
+      },
+      "selections": {
+        "backup": 1429,
+        "line": 5602
+      }
+    }
+  },
+  "omitted": {
+    "20260408": {
+      "hits": {
+        "chirp": 786,
+        "trill": 223
+      },
+      "recall": {
+        "chirp": 0.9424460431654677,
+        "trill": 0.9330543933054394
+      },
+      "targets": {
+        "chirp": 834,
+        "trill": 239
+      },
+      "unmatched": 5537
+    },
+    "20260409": {
+      "hits": {
+        "chirp": 761,
+        "trill": 184
+      },
+      "recall": {
+        "chirp": 0.9465174129353234,
+        "trill": 0.9583333333333334
+      },
+      "targets": {
+        "chirp": 804,
+        "trill": 192
+      },
+      "unmatched": 5276
+    },
+    "20260410": {
+      "hits": {
+        "chirp": 752,
+        "trill": 197
+      },
+      "recall": {
+        "chirp": 0.9411764705882353,
+        "trill": 0.9248826291079812
+      },
+      "targets": {
+        "chirp": 799,
+        "trill": 213
+      },
+      "unmatched": 5617
+    },
+    "20260411": {
+      "hits": {
+        "chirp": 479,
+        "trill": 169
+      },
+      "recall": {
+        "chirp": 0.9429133858267716,
+        "trill": 0.9337016574585635
+      },
+      "targets": {
+        "chirp": 508,
+        "trill": 181
+      },
+      "unmatched": 5529
+    },
+    "20260412": {
+      "hits": {
+        "chirp": 786,
+        "trill": 180
+      },
+      "recall": {
+        "chirp": 0.9424460431654677,
+        "trill": 0.9278350515463918
+      },
+      "targets": {
+        "chirp": 834,
+        "trill": 194
+      },
+      "unmatched": 5347
+    },
+    "20260413": {
+      "hits": {
+        "chirp": 635,
+        "trill": 209
+      },
+      "recall": {
+        "chirp": 0.9379615952732644,
+        "trill": 0.9288888888888889
+      },
+      "targets": {
+        "chirp": 677,
+        "trill": 225
+      },
+      "unmatched": 5155
+    },
+    "20260414": {
+      "hits": {
+        "chirp": 679,
+        "trill": 199
+      },
+      "recall": {
+        "chirp": 0.9496503496503497,
+        "trill": 0.9299065420560748
+      },
+      "targets": {
+        "chirp": 715,
+        "trill": 214
+      },
+      "unmatched": 4464
+    },
+    "20260415": {
+      "hits": {
+        "chirp": 624,
+        "trill": 207
+      },
+      "recall": {
+        "chirp": 0.9355322338830585,
+        "trill": 0.9324324324324325
+      },
+      "targets": {
+        "chirp": 667,
+        "trill": 222
+      },
+      "unmatched": 5222
+    }
+  },
+  "verified_profiles": 12
+}
