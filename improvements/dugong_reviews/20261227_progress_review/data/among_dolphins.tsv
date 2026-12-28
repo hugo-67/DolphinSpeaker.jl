@@ -1,21 +1,21 @@
-call	where	level_db	added	heard	listed_by_version_1	listed_by_version_2
-chirp	alone	10	175	0.663	0.497	0.194
-chirp	alone	12	195	0.785	0.703	0.292
-chirp	alone	15	215	0.921	0.893	0.479
-chirp	alone	18	213	0.944	0.939	0.629
-chirp	alone	21	203	0.97	0.966	0.734
-chirp	in a run	10	780	0.659	0.61	0.256
-chirp	in a run	12	864	0.781	0.769	0.296
-chirp	in a run	15	756	0.919	0.918	0.532
-chirp	in a run	18	864	0.951	0.95	0.609
-chirp	in a run	21	984	0.963	0.963	0.735
-trill	alone	10	166	0.946	0.91	0.542
-trill	alone	12	190	0.958	0.937	0.668
-trill	alone	15	156	0.968	0.962	0.737
-trill	alone	18	168	0.982	0.982	0.78
-trill	alone	21	177	0.989	0.989	0.825
-trill	in a run	10	444	0.919	0.914	0.597
-trill	in a run	12	528	0.964	0.96	0.689
-trill	in a run	15	504	0.986	0.982	0.756
-trill	in a run	18	588	0.99	0.988	0.821
-trill	in a run	21	390	0.997	0.997	0.905
+among	call	where	level_db	added	heard	listed_by_version_1	listed_by_version_2	listed_by_version_3	dolphin_or_dugong	dolphin
+dolphins	chirp	alone	10	175	0.663	0.497	0.32	0.246	0.16	0.109
+dolphins	chirp	alone	12	195	0.785	0.703	0.533	0.395	0.2	0.067
+dolphins	chirp	alone	15	215	0.921	0.893	0.749	0.642	0.163	0.051
+dolphins	chirp	alone	18	213	0.944	0.939	0.845	0.808	0.113	0.005
+dolphins	chirp	alone	21	203	0.97	0.966	0.892	0.823	0.133	0.005
+dolphins	chirp	in a run	10	780	0.659	0.61	0.467	0.379	0.147	0.046
+dolphins	chirp	in a run	12	864	0.781	0.769	0.644	0.566	0.14	0.023
+dolphins	chirp	in a run	15	756	0.919	0.918	0.844	0.82	0.081	0.005
+dolphins	chirp	in a run	18	864	0.951	0.95	0.875	0.844	0.084	0.009
+dolphins	chirp	in a run	21	984	0.963	0.963	0.934	0.896	0.058	0.002
+dolphins	trill	alone	10	166	0.946	0.91	0.765	0.614	0.175	0.096
+dolphins	trill	alone	12	190	0.958	0.937	0.837	0.784	0.1	0.047
+dolphins	trill	alone	15	156	0.968	0.962	0.865	0.801	0.083	0.051
+dolphins	trill	alone	18	168	0.982	0.982	0.887	0.827	0.101	0.048
+dolphins	trill	alone	21	177	0.989	0.989	0.944	0.853	0.102	0.034
+dolphins	trill	in a run	10	444	0.919	0.914	0.824	0.716	0.108	0.047
+dolphins	trill	in a run	12	528	0.964	0.96	0.877	0.782	0.121	0.036
+dolphins	trill	in a run	15	504	0.986	0.982	0.907	0.865	0.079	0.036
+dolphins	trill	in a run	18	588	0.99	0.988	0.932	0.878	0.07	0.036
+dolphins	trill	in a run	21	390	0.997	0.997	0.964	0.903	0.067	0.023

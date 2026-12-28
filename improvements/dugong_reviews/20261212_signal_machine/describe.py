@@ -28,6 +28,11 @@ def contour(e, pad=0):
     return f, y
 
 
+def precise(dev):
+    """Where to compute with 64 bits. Apple's graphics chips cannot."""
+    return torch.device("cpu") if dev.type == "mps" else dev
+
+
 @torch.no_grad()
 def ride(w, events, batch_seconds=200.0):
     """Complex envelopes per event: array [frames, len(RIDES)], in units where noise has unit mean power."""
@@ -62,7 +67,7 @@ def ride(w, events, batch_seconds=200.0):
         freq = F.interpolate(torch.as_tensor(curves, device=dev)[:, None], size=(T + 3) * HOP + 1, mode="linear",
                              align_corners=True)[:, 0]               # node j sits at sample j * HOP
         freq = freq[:, 2 * HOP - 512:2 * HOP - 512 + samples]
-        phase = 2 * np.pi * torch.cumsum(freq.double(), 1) / SR
+        phase = 2 * np.pi * torch.cumsum(freq.to(precise(dev)).double(), 1) / SR
         at = torch.as_tensor(begin, device=dev)[:, None] + torch.arange(samples, device=dev)
         inside = (at >= 0) & (at < len(w))
         at = at.clamp(0, len(w) - 1)
@@ -72,8 +77,8 @@ def ride(w, events, batch_seconds=200.0):
         for m in RIDES:
             ph = (phase * m) % (2 * np.pi)
             alive = freq * m < 0.48 * SR
-            re = ((s * alive) * torch.cos(ph).float()).unfold(1, 1024, HOP) @ hann
-            im = ((s * alive) * -torch.sin(ph).float()).unfold(1, 1024, HOP) @ hann
+            re = ((s * alive) * torch.cos(ph).float().to(dev)).unfold(1, 1024, HOP) @ hann
+            im = ((s * alive) * -torch.sin(ph).float().to(dev)).unfold(1, 1024, HOP) @ hann
             env.append(torch.complex(re, im) / norm.sqrt())
         env = torch.stack(env, -1).cpu().numpy()
         for r, i in enumerate(ids):

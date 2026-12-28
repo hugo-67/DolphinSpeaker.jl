@@ -21,6 +21,7 @@ from scipy.signal import resample_poly
 import soundfile as sf
 import torch
 
+import beside
 import calls
 import describe
 import ear
@@ -67,15 +68,16 @@ def pieces(path, channel, minutes):
 def listen(net, front, path, channel, minutes, batch, lines=False):
     """Every voice in one recording with its description, as plain arrays. Also the length in seconds.
 
-    lines: also the pitch of every voice over time. Voice i owns frame[at[i]:at[i + 1]] and freq[at[i]:at[i + 1]].
+    lines: also the pitch of every voice over time, and what sounds beside it. Voice i owns frame[at[i]:at[i + 1]] and freq[at[i]:at[i + 1]].
     """
     events, feats, seconds = [], [], 0.0
-    frame, freq = [], []
+    frame, freq, side = [], [], []
     for offset, x, lo, hi in pieces(path, channel, minutes):
         seconds = offset + len(x) / ear.SR
         w = ear.whitened(x)
         ev = calls.group(hear.hear(net, front, w, batch=batch))
-        for e, env in zip(ev, describe.ride(w, ev) if ev else []):
+        by = beside.measure(w, ev) if lines else [None] * len(ev)
+        for e, env, b in zip(ev, describe.ride(w, ev) if ev else [], by):
             mid = offset + (e["start"] + e["end"]) / 2
             if lo <= mid < hi:
                 feats.append(describe.features(e, env))
@@ -83,12 +85,13 @@ def listen(net, front, path, channel, minutes, batch, lines=False):
                 if lines:
                     frame.append(e["frame"] + round(offset * ear.SR / ear.HOP))
                     freq.append(e["freq"])
+                    side.append(b)
         del w
         torch.cuda.empty_cache()
     feats = np.array(feats, np.float32).reshape(-1, len(describe.NAMES))
     out = {k: np.array([e[k] for e in events]) for k in ("start", "end", "low", "high")}
     if lines:
-        out |= dict(at=np.cumsum([0, *map(len, frame)]), frame=np.concatenate([np.zeros(0, np.int64), *frame]), freq=np.concatenate([np.zeros(0, np.float32), *freq]))
+        out |= dict(at=np.cumsum([0, *map(len, frame)]), frame=np.concatenate([np.zeros(0, np.int64), *frame]), freq=np.concatenate([np.zeros(0, np.float32), *freq]), beside=np.array(side, np.float32).reshape(-1, len(beside.NAMES)))
     return dict(out, x=feats, near=T.setting(events, feats), seconds=seconds)
 
 

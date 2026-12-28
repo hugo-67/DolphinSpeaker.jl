@@ -1,0 +1,7 @@
+recordings	ear	own_background	other_sounds_per_hour	noise_per_hour	heard_at_0_dB	heard_at_-3_dB	heard_at_-6_dB	heard_at_-9_dB	heard_at_-12_dB	half_heard_until_dB
+June2026	April	False	127.5	7.5	96.9	89.5	76.3	49.7	26.6	9.0
+June2026	June	True	127.5	8.5	97.2	92.2	79.0	51.9	27.5	9.2
+April2026_first	April	True	110.5	10.5	97.5	91.0	76.0	45.3	21.1	8.5
+April2026_first	June	False	110.5	9.0	98.2	91.3	75.7	45.3	21.8	8.5
+April2026_second	April	True	120.5	7.0	97.2	92.2	80.5	50.6	27.2	9.1
+April2026_second	June	False	120.5	4.5	97.5	91.3	80.8	49.4	26.6	8.9

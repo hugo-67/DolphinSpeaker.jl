@@ -1,0 +1,20 @@
+# Nothing here is committed unless listed: results, pictures and tables name recordings or show people, and can be made again with the scripts.
+*
+!.gitignore
+!PLAN.md
+!03_tone_detector/
+!03_tone_detector/tonefind.py
+!05_sound_sync/
+!05_sound_sync/sessions.py
+!05_sound_sync/soundsync.py
+!05_sound_sync/lighter.py
+!05_sound_sync/solve.py
+!05_sound_sync/pool.py
+!05_sound_sync/controls.py
+!05_sound_sync/controls_short.py
+!05_sound_sync/short_start.py
+!05_sound_sync/unseen.py
+!05_sound_sync/unseen_later.py
+!06_led_finder/
+!06_led_finder/led_finder.py
+!06_led_finder/run_all.py

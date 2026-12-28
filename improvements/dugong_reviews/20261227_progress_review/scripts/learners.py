@@ -1,6 +1,7 @@
 """Is the naming step the best it can be? Other kinds of models, a class of its own for dolphins, and dugong calls moved up in pitch.
 
-Same measurements, same marks, same dates and places held out as version 2. Nothing here needs new annotation. CPU only.
+Same measurements, same marks, same dates and places held out as version 2 of 27 December. Nothing here needs new annotation. CPU only.
+This test led to recipe.py, which goes further than "both, first test".
 
     python scripts/learners.py            # about five minutes. Writes data/learners.tsv
     python scripts/learners.py dolphins   # half a minute. Writes data/dolphin_class.tsv: how well dolphins are recognised, and
@@ -26,8 +27,8 @@ XA, XJ, Y, G, W = matrix(A, True), matrix(J, True), N.target(A["t"]), A["group"]
 H = {f: heard(f, True) for f in files()}
 INDEX = {n: i for i, n in enumerate((*N.describe.NAMES, *T.NEAR, *around.NAMES))}
 OTHER, DUGONG, DOLPHIN = 0, 1, 2
-ARMS_ = {"version 2": ("trees", False), "four times larger trees": ("large trees", False), "random forest": ("forest", False), "logistic regression": ("logistic", False), "neural network": ("network", False),
-         "dolphins as a class": ("three", False), "high dugongs taught": ("trees", True), "both": ("three", True)}
+ARMS_ = {"as on 27 December": ("trees", False), "four times larger trees": ("large trees", False), "random forest": ("forest", False), "logistic regression": ("logistic", False), "neural network": ("network", False),
+         "dolphins as a class": ("three", False), "high dugongs taught": ("trees", True), "both, first test": ("three", True)}
 key = lambda f: f.name.removesuffix(".npz").removesuffix(".ch1")
 ranks = lambda: QuantileTransformer(output_distribution="normal", n_quantiles=200, subsample=None)
 
@@ -44,7 +45,7 @@ def higher(x, rng):
 
 
 def material(places, dolphins, held):
-    """Rows, class and weight, as version 2 is taught: marks, unmarked sounds split by their chance, Langkawi, dolphins."""
+    """Rows, class and weight, as version 2 was taught on 27 December: marks, unmarked sounds split by their chance, Langkawi, dolphins."""
     tr = (Y >= 0) & (G != held)
     x, y, w, g, (a, wa), (b, wb) = XA[tr], Y[tr], W[tr], G[tr], negatives(places, 400, True), negatives(dolphins, 400, True)
     xn, wn, first = np.concatenate((a, b)), np.r_[wa, wb], np.full(len(y), np.nan)

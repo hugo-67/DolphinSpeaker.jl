@@ -1,0 +1,33 @@
+call	where	level_db	added	heard	listed	dolphin_or_dugong	dolphin
+chirp	alone	4	335	0.015	0.003	0.0	0.0
+chirp	alone	6	344	0.067	0.015	0.0	0.0
+chirp	alone	8	393	0.191	0.025	0.0	0.0
+chirp	alone	10	369	0.553	0.122	0.0	0.0
+chirp	alone	12	334	0.877	0.347	0.0	0.003
+chirp	alone	14	356	0.955	0.649	0.0	0.003
+chirp	alone	16	332	0.997	0.858	0.003	0.003
+chirp	alone	18	384	0.995	0.94	0.008	0.0
+chirp	in a run	4	1581	0.016	0.009	0.0	0.0
+chirp	in a run	6	1441	0.059	0.015	0.0	0.0
+chirp	in a run	8	1453	0.232	0.063	0.0	0.0
+chirp	in a run	10	1339	0.573	0.343	0.001	0.0
+chirp	in a run	12	1535	0.844	0.736	0.0	0.0
+chirp	in a run	14	1400	0.966	0.936	0.0	0.0
+chirp	in a run	16	1653	0.995	0.988	0.0	0.0
+chirp	in a run	18	1651	0.997	0.996	0.0	0.0
+trill	alone	4	287	0.47	0.056	0.0	0.0
+trill	alone	6	272	0.776	0.401	0.0	0.0
+trill	alone	8	333	0.865	0.718	0.0	0.0
+trill	alone	10	307	0.919	0.808	0.0	0.0
+trill	alone	12	291	0.955	0.828	0.014	0.0
+trill	alone	14	277	0.996	0.913	0.004	0.004
+trill	alone	16	311	1.0	0.955	0.016	0.0
+trill	alone	18	319	1.0	0.975	0.025	0.0
+trill	in a run	4	892	0.493	0.085	0.0	0.0
+trill	in a run	6	909	0.739	0.468	0.0	0.0
+trill	in a run	8	742	0.864	0.784	0.0	0.0
+trill	in a run	10	822	0.917	0.869	0.0	0.0
+trill	in a run	12	888	0.963	0.918	0.0	0.0
+trill	in a run	14	859	0.994	0.98	0.0	0.0
+trill	in a run	16	849	1.0	0.994	0.0	0.0
+trill	in a run	18	913	1.0	0.996	0.003	0.0

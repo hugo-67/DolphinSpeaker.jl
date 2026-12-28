@@ -1,3 +1,3 @@
-month	recordings	hours	heard	listed	heard_scrambled	listed_scrambled	listed_scrambled_v2	times_scrambled
-april	10	8.3	2576	1903	204	0	0	2
-june	10	8.3	1372	729	146	0	0	2
+month	recordings	hours	heard	listed	heard_scrambled	listed_by_version_1	listed_by_version_2	listed_by_version_3	times_scrambled
+april	10	8.3	2576	1903	204	0	0	0	2
+june	10	8.3	1372	729	146	0	0	0	2

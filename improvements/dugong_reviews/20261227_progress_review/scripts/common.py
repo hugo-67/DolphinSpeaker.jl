@@ -26,12 +26,16 @@ warnings.filterwarnings("ignore")
 os.environ.setdefault("NUMBA_CACHE_DIR", str(WORK / "numba"))
 sys.path.insert(0, str(SM))
 import around             # noqa: E402  how high the sounds around a sound are
+import beside             # noqa: E402  what sounds beside a line at the same moment
 import name as N          # noqa: E402  the naming step of the packaged tool
 import table as T         # noqa: E402
 
 HOP = 256 / 48000
 HOURS = dict(april=123.32, june=82.17)
 KINDS = ("chirp", "trill")
+MEASURED = (*N.describe.NAMES, *T.NEAR, *around.NAMES, *beside.NAMES, *beside.COMPANY)                      # version 2 was taught with the first 48
+OWN, BEFORE_3 = len(N.describe.NAMES), 48
+SIDE = slice(BEFORE_3, BEFORE_3 + len(beside.NAMES))                 # what sounds beside the line itself
 CUTS = json.loads((SM / "results" / "june_frozen.json").read_text())["cuts"]          # clean, balanced, complete
 BALANCED, CLEAN = CUTS["24/h"], CUTS["10/h"]
 
@@ -81,13 +85,21 @@ def _pack(t, score, cut, **more):
 
 
 def _heard(folder):
-    """Every sound heard at the dugong site with its measurements. The first minutes of a deployment are dropped after measuring, so that each sound has the same surroundings as in the tool."""
+    """Every sound heard at the dugong site with its measurements. The first minutes of a deployment are dropped after measuring, so that each sound has the same surroundings as in the tool.
+
+    What sounds beside each line comes from beside_site.py, because the lines are older than that measurement.
+    """
     t = T.load(folder)
     a, b = (np.array([e[k] for e in t["ev"]]) for k in ("start", "end"))
     t["around"] = np.zeros((len(a), len(around.NAMES)), np.float32)
     for r in np.unique(t["rec"]):
         q = t["rec"] == r
         t["around"][q] = around.surroundings(t["x"][q], a[q], b[q])
+    side = WORK / "beside" / f"{Path(folder).name}.npy"
+    side, t["beside"] = np.load(side) if side.exists() else np.full((len(a), len(beside.NAMES)), np.nan, np.float32), np.zeros((len(a), len(beside.NAMES) + 1), np.float32)
+    for r in np.unique(t["rec"]):
+        q = t["rec"] == r
+        t["beside"][q] = np.concatenate((side[q], beside.company(side[q, 0], a[q], b[q])), 1)
     return N.settled(t)
 
 
@@ -128,12 +140,16 @@ def april(ear="april_b"):
                  trill=p["type_p"] > 0.5)
 
 
-def judged(names, ev, x):
-    """Scores of sounds heard together, with the measurements that this naming model was taught with."""
-    near = T.setting(ev, x)
-    if len(names["features"]) > x.shape[1] + near.shape[1]:
-        near = np.concatenate((near, around.surroundings(x, *(np.array([e[k] for e in ev]) for k in ("start", "end")))), 1)
-    return N.score(names, dict(x=x, near=near))[0]
+def measurements(ev, x):
+    """All measurements of sounds heard together. x: those of each sound itself, with what sounds beside it at the end."""
+    a, b = (np.array([e[k] for e in ev]) for k in ("start", "end"))
+    return np.concatenate((x[:, :OWN], T.setting(ev, x), around.surroundings(x, a, b), x[:, OWN:], beside.company(x[:, OWN], a, b)), 1)
+
+
+def given(names, m):
+    """Those of the measurements that this naming model was taught with, as the tool wants them."""
+    own = len(N.describe.NAMES)
+    return dict(x=m[:, :own], near=m[:, own:len(names["features"])])
 
 
 def top(d, n):
@@ -209,3 +225,14 @@ def save(name, rows):
         w = csv.DictWriter(f, list(rows[0]), delimiter="\t", lineterminator="\n")
         w.writeheader()
         w.writerows(rows)
+
+
+def for_weights(made, store=False):
+    """Compare a file with the one in the tool's weights/. store: put it there first and note its checksum."""
+    from hashlib import sha256
+    target, sums = SM / "weights" / made.name, SM / "weights" / "SHA256SUMS"
+    if store:
+        target.write_bytes(made.read_bytes())
+        keep = [q for q in sums.read_text().splitlines() if not q.endswith(f"  {made.name}")]
+        sums.write_text("\n".join([*keep, f"{sha256(target.read_bytes()).hexdigest()}  {made.name}"]) + "\n")
+    print(f"the tool's {made.name} is", "the same file" if target.exists() and target.read_bytes() == made.read_bytes() else "DIFFERENT")

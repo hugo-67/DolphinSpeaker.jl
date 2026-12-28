@@ -46,7 +46,7 @@ SET = [
     ("12_nothing", "What still goes wrong", "You heard no call here", "D1_120426/20260415_020000.flac", 2454.4, 2456.0, 300, 9000, 1024,
      "A weak tone among snaps and splashes. It is probably real, only not a dugong or too faint to tell: when every tone in such recordings is destroyed, the tool lists nothing at all."),
     ("13_dolphins", "What still goes wrong", "Dolphin whistles listed as chirps", "LGK", 1188.7, 1193.2, 1500, 16000, 512,
-     "Langkawi, not a dugong site. The U-shapes at 5 to 8 kHz are dolphin whistles. Version 1 gave them its highest scores. Version 2 leaves out groups like this one."),
+     "Langkawi, not a dugong site. The U-shapes at 5 to 8 kHz are dolphin whistles. Version 1 gave them its highest scores. Version 2 lists them as dolphins."),
     ("14_grunts", "What still goes wrong", "Repeated grunts listed as trills", "PERLIS", 238.2, 242.2, 300, 10000, 1024,
      "Perlis-Kedah at midnight. Short buzzing bursts, perhaps fish. Because they repeat, the tool believes each one more."),
     ("15_twice", "What still goes wrong", "Listed twice", "D1_120426/20260414_050000.flac", 682.3, 684.1, 300, 11000, 512,

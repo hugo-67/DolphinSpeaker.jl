@@ -1,0 +1,26 @@
+[project]
+name = "marine-sound"
+version = "0.1.0"
+description = "Finds dugong calls and dolphin whistles in underwater recordings"
+requires-python = "==3.12.*"
+# exactly the versions that version 3 of the dugong tool was made with, so that both give the same tables
+dependencies = [
+    "numpy==2.3.5",
+    "scipy==1.18.1",
+    "soundfile==0.13.1",
+    "numba==0.65.0",
+    "torch==2.11.0",
+    "matplotlib==3.10.6",
+    "psutil==7.1.3",                     # how much memory is free
+    "scikit-learn==1.9.1",               # to teach new names, not to use them
+]
+
+[tool.uv]
+python-preference = "only-managed"       # its own Python, downloaded if missing. Otherwise an active conda environment gets in the way
+
+[project.scripts]
+marine-sound = "marine_sound.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.13.9,<0.14"]
+build-backend = "uv_build"

@@ -1,33 +1,33 @@
-call	where	level_db	added	heard	listed
-chirp	alone	4	233	0.039	0.0
-chirp	alone	6	223	0.148	0.027
-chirp	alone	8	249	0.333	0.08
-chirp	alone	10	229	0.624	0.236
-chirp	alone	12	206	0.864	0.544
-chirp	alone	14	232	0.948	0.724
-chirp	alone	16	222	0.968	0.887
-chirp	alone	18	236	0.992	0.975
-chirp	in a run	4	1035	0.047	0.013
-chirp	in a run	6	884	0.136	0.034
-chirp	in a run	8	939	0.362	0.184
-chirp	in a run	10	814	0.628	0.475
-chirp	in a run	12	1020	0.831	0.767
-chirp	in a run	14	898	0.944	0.923
-chirp	in a run	16	981	0.988	0.983
-chirp	in a run	18	1164	0.988	0.988
-trill	alone	4	169	0.533	0.071
-trill	alone	6	185	0.805	0.405
-trill	alone	8	235	0.894	0.681
-trill	alone	10	204	0.926	0.814
-trill	alone	12	180	0.972	0.894
-trill	alone	14	169	0.976	0.941
-trill	alone	16	187	1.0	0.989
-trill	alone	18	218	1.0	1.0
-trill	in a run	4	601	0.559	0.23
-trill	in a run	6	633	0.784	0.603
-trill	in a run	8	506	0.895	0.787
-trill	in a run	10	491	0.935	0.894
-trill	in a run	12	552	0.958	0.926
-trill	in a run	14	534	0.989	0.978
-trill	in a run	16	510	0.996	0.99
-trill	in a run	18	617	1.0	1.0
+call	where	level_db	added	heard	listed	dolphin_or_dugong	dolphin
+chirp	alone	4	337	0.033	0.0	0.0	0.0
+chirp	alone	6	346	0.113	0.017	0.0	0.0
+chirp	alone	8	390	0.251	0.046	0.0	0.0
+chirp	alone	10	366	0.519	0.156	0.0	0.0
+chirp	alone	12	331	0.804	0.375	0.006	0.0
+chirp	alone	14	359	0.933	0.604	0.003	0.003
+chirp	alone	16	331	0.976	0.819	0.03	0.003
+chirp	alone	18	385	0.995	0.899	0.034	0.003
+chirp	in a run	4	1578	0.037	0.006	0.0	0.0
+chirp	in a run	6	1441	0.099	0.021	0.0	0.0
+chirp	in a run	8	1449	0.282	0.101	0.0	0.0
+chirp	in a run	10	1338	0.534	0.341	0.0	0.0
+chirp	in a run	12	1531	0.811	0.706	0.0	0.0
+chirp	in a run	14	1398	0.95	0.919	0.0	0.0
+chirp	in a run	16	1649	0.986	0.973	0.002	0.0
+chirp	in a run	18	1647	0.991	0.983	0.004	0.0
+trill	alone	4	293	0.444	0.058	0.0	0.0
+trill	alone	6	273	0.733	0.377	0.0	0.0
+trill	alone	8	336	0.869	0.676	0.0	0.0
+trill	alone	10	308	0.919	0.769	0.0	0.006
+trill	alone	12	290	0.976	0.859	0.007	0.0
+trill	alone	14	277	0.982	0.877	0.022	0.014
+trill	alone	16	310	1.0	0.942	0.023	0.01
+trill	alone	18	317	1.0	0.95	0.025	0.016
+trill	in a run	4	886	0.43	0.137	0.0	0.0
+trill	in a run	6	909	0.727	0.506	0.0	0.0
+trill	in a run	8	743	0.869	0.747	0.0	0.0
+trill	in a run	10	821	0.924	0.837	0.0	0.0
+trill	in a run	12	882	0.956	0.872	0.01	0.002
+trill	in a run	14	860	0.988	0.933	0.027	0.0
+trill	in a run	16	849	0.998	0.962	0.026	0.004
+trill	in a run	18	913	1.0	0.965	0.026	0.004

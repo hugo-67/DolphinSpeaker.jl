@@ -98,7 +98,7 @@ def verdicts():
 
 
 def loud():
-    rows, level = read("how_loud.tsv"), json.loads((DATA / "level_of_marked_june_calls.json").read_text())
+    rows, level = read("how_loud_v3.tsv"), json.loads((DATA / "level_of_marked_june_calls.json").read_text())
     fig, axs = plt.subplots(1, 2, figsize=(8.8, 4.5), sharey=True)
     fig.subplots_adjust(left=0.07, right=0.985, top=0.69, bottom=0.13, wspace=0.08)
     for ax, kind in zip(axs, KINDS):
@@ -123,12 +123,12 @@ def loud():
 
 
 def diary():
-    """Real calls per recording by version 2: each listed call counts with its chance of being real, by your ratings of the same month."""
+    """Real calls per recording by version 3: each listed call counts with its chance of being real, by your ratings of the same month."""
     import data
     from vetting import handled
-    curve = N.load(SM / "weights" / "names_v2.npz")["chance"]
+    curve = N.load(SM / "weights" / "names_v3.npz")["chance"]
     total, length, listed_, seconds = defaultdict(float), {}, defaultdict(int), defaultdict(float)
-    for key, a, b, kind, score in json.loads((WORK / "version2" / "calls.json").read_text()):
+    for key, a, b, kind, score in json.loads((WORK / "version3" / "calls.json").read_text()):
         if not handled(key, a):
             c = curve[int("D1_180626" in key)]
             chance = 1 / (1 + np.exp(-(c[0] + c[1] * score)))
@@ -143,7 +143,7 @@ def diary():
         length[k] = q.duration / 3600 if 0 < q.frames < 2 ** 62 else 0.0          # one recording is empty and gives a nonsense length
     save("calls_by_hour.tsv", [dict(recording=k, hours=round(length[k], 3), listed=listed_[k], real_calls_estimated=round(total[k], 1), chirps=round(total[k, "chirp"], 1), trills=round(total[k, "trill"], 1), seconds_of_calling=round(seconds[k], 1)) for k in names])
     hour = lambda k: int(k.split("/")[1][9:11])
-    table, spread = [], {r["month"]: (float(r["low90"]) / float(r["real"]), float(r["high90"]) / float(r["real"])) for r in read("before_after.tsv") if r["list"].endswith("= version 2")}
+    table, spread = [], {r["month"]: (float(r["low90"]) / float(r["real"]), float(r["high90"]) / float(r["real"])) for r in read("before_after.tsv") if r["list"].endswith("= version 3")}
     for folder, label in (("D1_080426", "8 to 11 April"), ("D1_120426", "12 to 15 April"), ("D1_180626", "18 to 22 June")):
         for part, lo, hi in (("whole day", 0, 24), ("00h to 06h", 0, 6), ("06h to 12h", 6, 12), ("12h to 18h", 12, 18), ("18h to 24h", 18, 24)):
             ks = [k for k in names if k.startswith(folder) and lo <= hour(k) < hi]
@@ -184,7 +184,7 @@ def sounds():
     import examples as E
     from pictures import HEARD, MARK, OLD
     pick = ["01_chirp", "03_trill", "05_unmarked_chirp", "08_faint", "09_old_snap", "10_old_pieces", "13_dolphins", "14_grunts", "16_missed"]
-    names = ["Clear chirps", "A long trill", "Real chirps nobody had marked", "You called it clear: audible, hardly visible", "Old mistake: snap taken for a chirp", "Old mistake: one trill, 89 entries", "Today: dolphin whistles listed as chirps", "Today: repeated grunts listed as trills", "Missed: a faint trill among snaps"]
+    names = ["Clear chirps", "A long trill", "Real chirps nobody had marked", "You called it clear: audible, hardly visible", "Old mistake: snap taken for a chirp", "Old mistake: one trill, 89 entries", "Version 1: dolphin whistles listed as chirps", "Version 1: repeated grunts listed as trills", "Missed: a faint trill among snaps"]
     fig, axs = plt.subplots(3, 3, figsize=(12.6, 8.2))
     for ax, name, title in zip(axs.flat, pick, names):
         E.picture(ax, next(s for s in E.SET if s[0] == name), title=False)

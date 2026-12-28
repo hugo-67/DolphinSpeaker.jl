@@ -498,7 +498,7 @@ Plan: `reviews/plans/rgb-bands-analysis-setting-2026-12-10.md` (first draft `_v0
   `_video` label files instead of shifting labels.
 
 ### 12c. Syncing raw files yourself (2026-12-10)
-- `docs/sync_simple.md`: two numbers per session (A/B: join the GoPro chapters picture-only with their time stamps,
+- `docs/sync_delay.md`, "Joining the files with ffmpeg" (was `sync_simple.md`): two numbers per session (A/B: join the GoPro chapters picture-only with their time stamps,
   join the Zoom files, merge with one ffmpeg command) or per recording (the old device, with its picture lag).
 - `docs/sync_browser.md` + `tools/web/sync_player.js`: browser playback of the raw files without joining (video as
   master clock, rate 1/k, gentle correction). Test: `node tools/web/test_sync_player.mjs`; it reproduces every TDA

@@ -1,7 +1,7 @@
 # HydroMoth dugong chirp / trill tonal detector preset
 
 > **To find dugong calls, use the newer detector instead:** [USAGE.md](../improvements/dugong_reviews/20261212_signal_machine/USAGE.md)
-> of `find_calls2.py` (December 2026). In June it found 93% of the marked chirps and 97% of the trills in 748 entries. The
+> of `find_calls2.py` (December 2026). In June it found 93% of the marked chirps and 95% of the trills in 735 entries. The
 > preset below is the first tone detector, from November, and finds far less. All dugong work is listed in the
 > [research map](dugong_research_map.md).
 

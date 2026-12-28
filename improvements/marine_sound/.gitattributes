@@ -1,0 +1,3 @@
+# the repository default "* eol=lf" would rewrite bytes inside these
+*.pt binary
+*.npz binary

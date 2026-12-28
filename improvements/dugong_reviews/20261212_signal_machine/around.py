@@ -14,18 +14,22 @@ MANY, WINDOW = 50, 600                                               # high soun
 PITCH = describe.NAMES.index("log_f")
 
 
-def surroundings(x, start, end):
-    """For every sound: median pitch (octaves) of what is heard within 1 and within 10 minutes, the share of it above 7 kHz, and how far this one lies above that median."""
+def surroundings(x, start, end, only=None):
+    """For every sound: median pitch (octaves) of what is heard within 1 and within 10 minutes, the share of it above 7 kHz, and how far this one lies above that median.
+
+    only: measure just these sounds, among all.
+    """
     t, f = (start + end) / 2, x[:, PITCH]
     order = np.argsort(t, kind="stable")
-    ts, fs, out = t[order], f[order], np.zeros((len(t), len(NAMES)), np.float32)
-    for i in range(len(t)):
+    only = np.arange(len(t)) if only is None else only
+    ts, fs, out = t[order], f[order], np.zeros((len(only), len(NAMES)), np.float32)
+    for n, i in enumerate(only):
         for k, w in enumerate((60, 600)):
             a, b = np.searchsorted(ts, t[i] - w, "right"), np.searchsorted(ts, t[i] + w, "left")
             g = fs[a:b][np.abs(ts[a:b] - t[i]) > 0.06]                # not itself, nor what sounds at the same moment
-            out[i, 3 * k] = np.median(g) if len(g) else f[i]
-            out[i, 3 * k + 1] = (g > HIGH).mean() if len(g) else 0
-            out[i, 3 * k + 2] = f[i] - out[i, 3 * k]
+            out[n, 3 * k] = np.median(g) if len(g) else f[i]
+            out[n, 3 * k + 1] = (g > HIGH).mean() if len(g) else 0
+            out[n, 3 * k + 2] = f[i] - out[n, 3 * k]
     return out
 
 
@@ -37,7 +41,9 @@ def alone(x):
 
 
 def dolphins(x, start, end, level):
-    """Is there a stretch of ten minutes with many high sounds, more than low ones? Level tones (`level`) do not count: they are machines."""
+    """Is there a stretch of ten minutes with many high sounds, more than low ones, as dolphins make them? Level tones (`level`) do not count: they are machines."""
+    if not len(start):
+        return False
     t, high = (start + end)[~level] / 2, x[~level, PITCH] > HIGH
     every, those = np.sort(t), np.sort(t[high])
     for i, a in enumerate(those):

@@ -4,6 +4,6 @@ scipy>=1.14         # 1.18.1
 soundfile>=0.12     # 0.13.1
 numba>=0.61         # 0.65.0
 torch>=2.4          # 2.11.0
-# Only for teaching new names (name.py) and for the figures:
+matplotlib>=3.8     # 3.10.6
+# Only for teaching new names (name.py):
 # scikit-learn>=1.6 # 1.9.1
-# matplotlib>=3.8   # 3.10.6

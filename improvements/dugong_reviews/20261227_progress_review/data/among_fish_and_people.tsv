@@ -1,0 +1,41 @@
+among	call	where	level_db	added	heard	listed_by_version_1	listed_by_version_2	listed_by_version_3	dolphin_or_dugong	dolphin
+fish	chirp	alone	10	58	0.655	0.586	0.379	0.31	0.0	0.0
+fish	chirp	alone	12	60	0.783	0.75	0.65	0.5	0.0	0.0
+fish	chirp	alone	15	40	0.85	0.85	0.825	0.725	0.0	0.0
+fish	chirp	alone	18	51	0.922	0.922	0.902	0.804	0.039	0.0
+fish	chirp	alone	21	65	0.969	0.954	0.938	0.831	0.031	0.0
+fish	chirp	in a run	10	234	0.65	0.615	0.466	0.423	0.004	0.0
+fish	chirp	in a run	12	234	0.778	0.778	0.662	0.62	0.004	0.0
+fish	chirp	in a run	15	204	0.907	0.902	0.892	0.799	0.02	0.0
+fish	chirp	in a run	18	228	0.965	0.965	0.956	0.904	0.022	0.0
+fish	chirp	in a run	21	252	0.988	0.988	0.988	0.901	0.052	0.0
+fish	trill	alone	10	46	0.957	0.935	0.848	0.783	0.0	0.0
+fish	trill	alone	12	44	0.977	0.955	0.886	0.818	0.0	0.0
+fish	trill	alone	15	39	0.974	0.974	0.974	0.821	0.103	0.026
+fish	trill	alone	18	47	1.0	1.0	1.0	0.957	0.043	0.0
+fish	trill	alone	21	57	1.0	1.0	1.0	0.912	0.035	0.035
+fish	trill	in a run	10	132	0.932	0.894	0.848	0.727	0.0	0.0
+fish	trill	in a run	12	162	0.981	0.975	0.951	0.852	0.043	0.0
+fish	trill	in a run	15	108	0.981	0.981	0.981	0.944	0.028	0.0
+fish	trill	in a run	18	144	1.0	1.0	1.0	0.944	0.049	0.0
+fish	trill	in a run	21	114	0.991	0.991	0.991	0.974	0.018	0.0
+people	chirp	alone	10	38	0.421	0.316	0.289	0.053	0.0	0.0
+people	chirp	alone	12	53	0.811	0.604	0.453	0.283	0.0	0.0
+people	chirp	alone	15	43	0.953	0.93	0.86	0.488	0.0	0.0
+people	chirp	alone	18	39	0.949	0.923	0.897	0.513	0.0	0.0
+people	chirp	alone	21	35	1.0	1.0	1.0	0.714	0.0	0.0
+people	chirp	in a run	10	114	0.447	0.404	0.325	0.088	0.0	0.0
+people	chirp	in a run	12	192	0.724	0.661	0.578	0.365	0.0	0.0
+people	chirp	in a run	15	144	0.889	0.882	0.84	0.535	0.0	0.0
+people	chirp	in a run	18	198	0.949	0.949	0.944	0.672	0.015	0.0
+people	chirp	in a run	21	210	0.952	0.952	0.952	0.69	0.0	0.005
+people	trill	alone	10	36	0.917	0.889	0.778	0.361	0.0	0.0
+people	trill	alone	12	32	0.969	0.969	0.906	0.438	0.0	0.0
+people	trill	alone	15	27	0.926	0.889	0.889	0.519	0.0	0.0
+people	trill	alone	18	33	0.97	0.97	0.97	0.576	0.061	0.0
+people	trill	alone	21	46	1.0	1.0	1.0	0.478	0.087	0.022
+people	trill	in a run	10	96	0.812	0.781	0.656	0.469	0.0	0.0
+people	trill	in a run	12	78	0.949	0.949	0.91	0.5	0.0	0.0
+people	trill	in a run	15	120	0.992	0.992	0.975	0.492	0.008	0.008
+people	trill	in a run	18	120	0.983	0.983	0.983	0.683	0.0	0.033
+people	trill	in a run	21	90	1.0	1.0	1.0	0.356	0.033	0.0

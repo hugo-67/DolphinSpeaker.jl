@@ -1,0 +1,26 @@
+check	version2	version3
+April: heard lines listed per hour	25.1	26.9
+April: entries	2655	2681
+April: marked chirps + trills found	758+216	770+216
+April: real, %	88	85
+June: entries	693	696
+June: marked chirps + trills found	114+60	115+61
+June: real, %	66	65
+never heard, trips with people talking: dugong / either / dolphin	3041 / 220 / 785	510 / 208 / 1042
+never heard, Langkawi and Datai: dugong / either / dolphin	907 / 171 / 352	136 / 129 / 786
+never heard, humpback dolphins: dugong / either / dolphin	693 / 1673 / 29860	475 / 2017 / 30097
+never heard, Irrawaddy dolphins: dugong / either / dolphin	324 / 3 / 2	199 / 49 / 39
+never heard, all: dugong	4965	1320
+added chirps among dolphins, 15 and 18 dB, %: heard, dugong+either, dolphin	94, 85+8, 1	94, 81+9, 1
+added trills among dolphins, 15 and 18 dB, %: heard, dugong+either, dolphin	99, 91+5, 2	99, 86+8, 4
+added chirps among fish, 15 and 18 dB, %: heard, dugong+either, dolphin	93, 92+0, 0	93, 84+2, 0
+added trills among fish, 15 and 18 dB, %: heard, dugong+either, dolphin	99, 99+0, 0	99, 93+5, 0
+added chirps among people, 15 and 18 dB, %: heard, dugong+either, dolphin	93, 89+0, 0	93, 59+1, 0
+added trills among people, 15 and 18 dB, %: heard, dugong+either, dolphin	98, 97+0, 0	98, 58+1, 2
+runs of chirps moved to 5-7 kHz, %: dugong+either	96+0	97+0
+runs of chirps moved to 7-10 kHz, %: dugong+either	87+9	94+3
+runs of chirps moved to 8.6-12 kHz, %: dugong+either	44+47	54+37
+faint chirps in runs, 10, 12, 14 dB, %: dugong	19, 56, 85	31, 71, 92
+faint chirps alone, 12, 14, 16 dB, %: dugong	21, 54, 83	29, 62, 85
+faint trills alone, 8, 10, 12 dB, %: dugong	45, 74, 82	69, 80, 83
+scrambled sound: listed	0	0

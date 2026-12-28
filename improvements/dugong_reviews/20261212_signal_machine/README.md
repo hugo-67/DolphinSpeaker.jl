@@ -2,15 +2,15 @@
 
 **Recommendation: replace the box-proposal detectors with this one.** It learns to hear voices from synthetic calls mixed into unlabelled sea noise, so it needs no annotation to detect. A handful of existing marks then tells it which voices are dugongs. On April dates its naming step never saw, it finds 93% of annotated chirps and 94% of annotated trills at 28 detections per hour. The earlier detectors needed about 1,900 per hour for 90%.
 
-> **Update, 27 December 2026.** Use version 2, `find_calls2.py` ([manual](USAGE.md)). Abel has now judged both months by ear, and that replaces the AI reader's precision figures below:
+> **Update, 28 December 2026.** Use version 3, `find_calls2.py` ([manual](USAGE.md)). Abel has now judged both months by ear, and that replaces the AI reader's precision figures below:
 >
-> | A sound he was unsure about counts half | April | June |
+> | Default list. A sound he was unsure about counts half | April | June |
 > |---|---:|---:|
-> | Real calls in the default list, version 1 | 84% (sure ones only: 78%) | 60% (47%) |
-> | Real calls in the default list, version 2 | 86% (82%) | 65% (51%) |
-> | Marked chirps and trills found, version 2 | 91% and 92% | 93% and 97% |
+> | Real calls, version 1 | 84% (sure ones only: 78%) | 60% (47%) |
+> | Real calls, version 3 | 85% (80%) | 64% (49%) |
+> | Marked chirps and trills found, version 3 | 93% and 92% | 93% and 97% |
 >
-> The recall goal is met in both months, the precision goal only in April. Version 2 also leaves out groups of dolphins, which version 1 lists as chirps. It learned that without any annotation of dolphins. Its known fault: it takes runs of dugong chirps above 7 kHz for dolphins, too, when nothing lower is around. [Review](../20261227_progress_review/REVIEW.md)
+> The recall goal is met in both months, the precision goal only in April. Version 3 names dolphins, which version 1 lists as chirps, and recognises people talking and grunting fish. At Langkawi and Datai, where there are no dugongs, it lists 2 sounds per hour where version 1 lists 114, tested with models that never heard the place. It learned all that without any new annotation. Its known faults: about a quarter of the sounds of Irrawaddy dolphins are taken for dugongs, and dugongs are partly missed while people talk next to the recorder. [Review](../20261227_progress_review/REVIEW.md)
 
 **June, the independent exam.** Settings were frozen and committed before its labels were read, and the ear was trained on April noise only. The setting worth 24 detections per hour in April gave 923 detections (11 per hour) over 82 hours:
 
@@ -111,9 +111,10 @@ Written on 13 December. The current plan is [PLAN.md](../20261227_progress_revie
 pip install -r requirements.txt
 python find_calls2.py check
 python find_calls2.py run "MY_RECORDINGS" "MY_RESULTS"
+python find_calls2.py report "MY_RECORDINGS" "MY_RESULTS"
 ```
 
-This writes one Raven table per recording and a list of all calls. [USAGE.md](USAGE.md) explains the settings, the results and what to do when something goes wrong. The weights are in [`weights/`](weights/), so nothing else is needed. Long steps should go through [`job.py`](job.py), which runs them outside the terminal with a memory cap and records failures in `docs/error.log`.
+This writes one Raven table per recording, a list of all calls, and one page that says whether dugongs called there and whether the tool would have heard them. [USAGE.md](USAGE.md) explains the settings, the results and what to do when something goes wrong. The weights are in [`weights/`](weights/), so nothing else is needed. Long steps should go through [`job.py`](job.py), which runs them outside the terminal with a memory cap and records failures in `docs/error.log`.
 
 | To reproduce | Command |
 |---|---|
@@ -122,7 +123,7 @@ This writes one Raven table per recording and a list of all calls. [USAGE.md](US
 | Score April | `python evaluate.py heard/NAME`, `python strata.py heard/NAME 28` |
 | Audit by eye | `python audit.py draw heard/NAME results/blindN`, then `count` |
 | June exam | `python june.py freeze ...`, commit, `python june.py test` |
-| Version 2: naming model and acceptance | `scripts/teach.py` and `scripts/version2.py` in [20261227_progress_review](../20261227_progress_review/HANDOFF.md) |
+| Versions 2 and 3: naming model and acceptance | `scripts/recipe.py`, `scripts/teach.py` and `scripts/versions.py` in [20261227_progress_review](../20261227_progress_review/HANDOFF.md) |
 | The counting rules | `python test_rules.py` |
 
 Scans and tables are in `artifacts/`, which is not tracked. The final weights are in `weights/`, which is. [DEVELOPMENT.md](DEVELOPMENT.md) tells how it was built, everything that was tried and how to train it again. Findings worth keeping are in [learnings.md](learnings.md).

@@ -21,10 +21,21 @@ CHUNK = 1872 * HOP                                                   # 9.984 s, 
 DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
 
 
+def use(name):
+    """Compute on "cuda", "mps" (Apple, not tested yet) or "cpu". "auto" takes an NVIDIA card if there is one, and never mps."""
+    global DEVICE
+    there = dict(auto=True, cpu=True, cuda=torch.cuda.is_available(), mps=torch.backends.mps.is_available())
+    if not there[name]:
+        raise SystemExit(f"--device {name}: PyTorch finds no such device on this computer")
+    DEVICE = ("cuda" if there["cuda"] else "cpu") if name == "auto" else name
+
+
 class Front:
     """Waveform [batch, samples] to features [batch, CHANNELS, BINS, frames]. Frame i is centred on sample i * HOP."""
 
-    def __init__(self, device=DEVICE):
+    def __init__(self, device=None):
+        device = device or DEVICE
+
         def window(n):
             return np.hanning(n + 1)[:-1]
         t = (np.arange(WIN) - WIN / 2) / SR
@@ -123,11 +134,12 @@ def listen(net, front, x, margin=1.0, batch=12):
     return logit, slope, order
 
 
-def whitened(x, device=DEVICE):
-    return whiten(torch.as_tensor(np.ascontiguousarray(x), device=device, dtype=torch.float32), SR, highpass=300.0)
+def whitened(x, device=None):
+    return whiten(torch.as_tensor(np.ascontiguousarray(x), device=device or DEVICE, dtype=torch.float32), SR, highpass=300.0)
 
 
-def load(path, device=DEVICE):
+def load(path, device=None):
+    device = device or DEVICE
     state = torch.load(path, map_location=device, weights_only=True)
     net = Ear(width=tuple(state["args"].get("width", (32, 48, 80, 128, 160)))).to(device)
     net.load_state_dict(state["ema"])

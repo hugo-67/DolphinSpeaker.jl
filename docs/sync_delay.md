@@ -1,17 +1,14 @@
-# Playing raw video and raw recorder sound in sync (`sync_delay.csv`)
+# `sync_delay.csv`: camera and recorder of one rig
 
 `run_contiguous_folders_multitdoa_2` writes `sync_delay.csv` into every results folder. It holds everything a player
 needs to put the camera files and the recorder files back together, with no other file:
 - the clock drift between camera and recorder (A/B about +63 to +66 ppm, about 0.1 s over 26 min);
 - for the old device, a separate offset and drift for each recording;
-- the picture lag (old device 0.207 s; GoPro 0).
+- the picture lag that the run assumed (old device 0.207 s, GoPro 0; [not supported by measurements](#the-old-devices-picture-lag)).
 
-This page gives the formulas and the player algorithm. For the whole picture (rigs, sync methods, all output files, how to
-build a viewer), start with [sync_guide.md](sync_guide.md).
-
-Short version for joining files with ffmpeg (two numbers per session for A/B, per recording for the old
-device): [sync_simple.md](sync_simple.md).
-In a browser, without joining anything: [sync_browser.md](sync_browser.md) (`tools/web/sync_player.js`).
+This page has the table, the formulas and a recipe for joining files with ffmpeg. For the whole picture (rigs, sync methods, all output
+files), start with [sync_guide.md](sync_guide.md). In a browser, without joining anything: [sync_browser.md](sync_browser.md).
+Several rigs together: [session_sync_format.md](session_sync_format.md).
 
 > **No sync needed?** Use the rendered video (`render=true`, `..._DYnormalized-audio.mp4`): its recorder sound is
 > already placed this way.
@@ -30,7 +27,7 @@ between two GoPro chapters.
 | `recorder_file`, `video_file` | the two files this row links |
 | `recorder_from_s`, `recorder_to_s` | the stretch, in **recorder file time** (s from that file's first sample) |
 | `offset_s`, `drift_ppm` | the link: see below |
-| `video_lag_s` | how much later the camera's picture shows a moment than its own sound (s) |
+| `video_lag_s` | how much later the camera's picture shows a moment than its own sound (s), as **assumed** by the run |
 | `recorder_file_start_s`, `video_file_start_s` | where the two files start on the joined timelines (files one after another) |
 
 All times are in seconds. A **video file time** is the player's position in that file (`video.currentTime`), with
@@ -61,38 +58,19 @@ GoPros that is `floor(v * fps)`. **Not for the old device:** its videos have mis
 third of the detections. Use `chapter` and `frame_pts_s` from `<method>_status.csv` instead. The overlay CSVs count frames over all video files in order: add the
 frames of the earlier files (`frame_map.json`, `cum_frames_before`).
 
-## Player algorithm (the video is the master clock)
+**Playing it.** The video is the clock and the sound follows, at `1/k` times the video's speed. This is ready made for a browser:
+[sync_browser.md](sync_browser.md) (`tools/web/sync_player.js`).
 
-1. **Find the sound for the picture.**
-   - When video file `F` is at time `v` (start, after a seek, after switching files), look at the rows with
-     `video_file == F`.
-   - For each row, compute `r` with the inverse formula. Take the row where `recorder_from_s <= r < recorder_to_s`.
-   - Play that row's `recorder_file` from `r`. If no row fits, this moment has no recorder sound: stay silent.
-2. **Play at the right rate.**
-   - The recorder must play `1/k` times as fast as the video: `audio.playbackRate = video.playbackRate / k`, for
-     example 0.9999342 for B.
-   - Browsers may round the rate, so also step 3.
-3. **Keep it locked.**
-   - About every 250 ms (and on `timeupdate`), recompute `r` from `video.currentTime` and compare it with
-     `audio.currentTime`.
-   - **More than 20 ms off but less than 0.25 s:** correct gently. Set the audio rate a little faster or slower,
-     for example ×(1 ± 0.01), until the error is under 5 ms, then go back to `video.playbackRate / k`.
-   - **0.25 s or more off** (or after a seek): set `audio.currentTime = r`.
-4. **Moving to the next row.**
-   - When `r` reaches `recorder_to_s`, find the row again (step 1).
-   - On A and B a recorder file can change in the middle of a video file (row 2 → 3 below). Start the next
-     recorder file at its `recorder_from_s`.
-   - Between GoPro chapters there is a gap of about 10 ms with no row, which the player can ignore.
-5. **Pause and seek.** Pause both together. On seek or file change, go to step 1.
+To show a label or a click given in recorder time on the video, use the forward formula with the row that contains `r`. The
+`combined_*__audacity_video.txt` labels are already converted: they are in joined video time.
 
-To show a label or a click given in recorder time on the video, use the forward formula with the row that contains
-`r`. It gives the video file and the picture time `v`; seek the video there. The `combined_*__audacity_video.txt`
-labels are already converted: they are in joined video time. Subtract the `video_file_start_s` of the video file
-they fall in.
+## The old device's picture lag
 
-**Recorder files a browser cannot play.** Examples: 500 kHz FLAC, or 5-channel 24-bit WAV. Make a playback copy
-with ffmpeg, e.g. `ffmpeg -i rec.flac -ac 2 -ar 48000 rec_play.m4a`. Resampling does not change times, as long as
-the copy starts at the first sample: do not trim it.
+`video_lag_s` is what the run assumed: 0 for the GoPros and 0.207 s for the old device. **Measurements do not support the 0.207 s**: the old
+device's picture is within 0.04 s of its own sound, GoPro pictures come 0.04-0.12 s early ([sync_guide.md](sync_guide.md#picture-lag-known-not-corrected-yet)).
+
+- To see sound and picture together, use 0 instead of `video_lag_s`.
+- To reproduce the run's own dots and video labels, use `video_lag_s`: `t_video_s`, `frame_pts_s` and the `_video` labels contain it.
 
 ## Example: rig B, TDA 2026-02-06
 
@@ -113,6 +91,50 @@ Here `k = 1.0000657564`.
 
 The old device has one row per recording, each with its own `video_file`, offset and drift, and
 `video_lag_s = 0.207`.
+
+## Joining the files with ffmpeg
+
+To make one video file with the recorder's sound. `pan` takes one hydrophone (channel 5 on A and B, 3 on the old device; ffmpeg counts from 0):
+a mix of all channels cancels parts of the clicks and would contain the old device's sync tones. `lag` is the picture lag (see above), `k = 1 + drift_ppm / 1e6`.
+
+### Rigs A and B: one offset and drift for the whole session
+
+1. **Join the GoPro chapters,** picture only, keeping their time stamps:
+   `ffmpeg -f concat -safe 0 -i chapters.txt -map 0:v -c copy gopro_joined.mp4`
+2. **Join the Zoom files** end to end (a WAV concat; no gap, no trim).
+3. **Take `offset_s` and `drift_ppm` from the first row of `sync_delay.csv`.** It links Zoom file 1 with chapter 1, which both start the session.
+4. **Merge:** cut the Zoom sound before the video's start (`a = -offset_s / k`) and correct its speed:
+   ```
+   ffmpeg -i gopro_joined.mp4 -i zoom_joined.wav -filter_complex \
+     "[1:a]pan=mono|c0=c4,atrim=start=<a>,asetpts=PTS-STARTPTS,asetrate=<round(fs / k)>,aresample=48000[a]" \
+     -map 0:v -map "[a]" -c:v copy -c:a aac merged.mp4
+   ```
+   For rig B on TDA 2026-02-06 (offset -38.667402 s, drift +65.756 ppm, fs 192000): `a = 38.664859` and `asetrate=191987`.
+
+- Do not re-encode the joined video at a constant frame rate. GoPro chapters have about 10 ms more sound than picture, and a constant-rate
+  copy loses that: 10 ms off at chapter 2, 20 ms at chapter 3.
+- Do not skip the drift. It is about 0.1 s by the end of a 26-minute session.
+
+### Old device: every recording on its own
+
+Each `.mkv` has its own sound file and its own row. Do not join the recordings and use one row: the offset changes from one to the next.
+Let `s = offset_s + lag`, the picture time at which the sound file starts:
+
+- **`s` < 0:** cut `-s / k` seconds from the start of the sound: `atrim=start=<-s/k>,asetpts=PTS-STARTPTS`.
+- **`s` > 0:** delay the sound by `s` seconds: `adelay=delays=<round(s * 48000)>S:all=1`, placed after `aresample=48000`.
+
+```
+ffmpeg -i rec.mkv -i rec.flac -filter_complex \
+  "[1:a]pan=mono|c0=c2,<atrim or nothing>,asetrate=<round(500000 / k)>,aresample=48000<,adelay if s > 0>[a]" \
+  -map 0:v -map "[a]" -c:v copy -c:a aac rec_merged.mp4
+```
+
+The `.mkv`'s own sound (the sync tones) is left out with `-map 0:v`. TDA 2026-02-06, with `lag` = 0:
+
+| Recording | offset_s | drift_ppm | Do | asetrate |
+|---|---|---|---|---|
+| 20260206_10.49.47 | -0.493169 | -38.93 | cut 0.493188 s | 500019 |
+| 20260206_10.55.48 | -0.095360 | -53.42 | cut 0.095365 s | 500027 |
 
 ## Old scripts that read `delay_s`
 

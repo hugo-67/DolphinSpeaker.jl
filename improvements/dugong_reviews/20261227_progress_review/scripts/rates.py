@@ -25,7 +25,7 @@ for rec, first in (("D1_080426/20260411_020000.flac", 2100), ("D1_180626/2026061
         with tempfile.TemporaryDirectory() as d:
             p = Path(d) / "x.wav"
             sf.write(p, np.clip(y * (0.9 / np.abs(y).max()), -1, 1), sr, subtype="PCM_16")
-            found, _ = F2.whole(names, F.listen(net, front, p, 1, 60, 4, lines=True), float(names["cuts"][1]))
+            found = [c for c in F2.whole(names, F.listen(net, front, p, 1, 60, 4, lines=True), float(names["cuts"][1]))[0] if c["type"] in F2.DUGONG]
         base = base or found
         table[sr][0] += len(base)
         table[sr][1] += len(found)

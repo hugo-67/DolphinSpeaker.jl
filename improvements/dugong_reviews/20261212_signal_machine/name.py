@@ -16,6 +16,8 @@ import describe
 import table as T
 
 GROUPS = "ABCD"
+OTHER, DUGONG, DOLPHIN, EITHER = 0, 1, 2, 3                          # what a voice is taken for. The first three are also the columns of `chances`
+MORE, MUCH = 2.0, 5.0                                                # times as likely
 
 
 def matrix(t, near=True, drop=()):
@@ -142,19 +144,23 @@ def learn(t):
 
 
 def pack(models, kind):
-    """Tree nodes of all bags end to end, and the chirp/trill rule, without any scikit-learn object."""
-    nodes, start, bag = [], [0], []
+    """Tree nodes of all bags end to end, and the chirp/trill rule, without any scikit-learn object.
+
+    Models of three classes (neither, dugong, dolphin) have one tree per class and step. `tree_bag` then counts bag and class.
+    """
+    nodes, start, bag, classes = [], [0], [], len(models[0].classes_)
     for b, m in enumerate(models):
         for stage in m._predictors:
-            nodes.append(stage[0].nodes)
-            start.append(start[-1] + len(nodes[-1]))
-            bag.append(b)
+            for c, tree in enumerate(stage):
+                nodes.append(tree.nodes)
+                start.append(start[-1] + len(nodes[-1]))
+                bag.append(b * len(stage) + c)
     n = np.concatenate(nodes)
     spread, line = kind[0], kind[1]
     return dict(tree_start=np.array(start), tree_bag=np.array(bag, np.int16), feature=n["feature_idx"].astype(np.int16),
                 threshold=n["num_threshold"].astype(np.float64), left=n["left"].astype(np.int32), right=n["right"].astype(np.int32),
                 leaf=n["is_leaf"].astype(bool), value=n["value"].astype(np.float64),
-                base=np.array([float(np.ravel(m._baseline_prediction)[0]) for m in models]),
+                base=np.concatenate([np.ravel(m._baseline_prediction) for m in models]).astype(np.float64), **(dict(classes=classes) if classes > 2 else {}),
                 kind_quantiles=spread.quantiles_, kind_levels=spread.references_, kind_weight=line.coef_[0], kind_offset=line.intercept_[0])
 
 
@@ -168,14 +174,42 @@ def _walk(x, start, bag, feature, threshold, left, right, leaf, value, out):
             out[i, bag[k]] += value[j]
 
 
-def score(model, t):
-    """Log-odds that a heard voice is a call, and whether it looks like a trill."""
+def chances(model, t):
+    """Chance of each class for every heard voice, one column per class: not a call, call. Or, taught with dolphins: neither, dugong, dolphin."""
     x = matrix(t).astype(np.float64)
     if x.shape[1] != len(model["features"]):
         raise ValueError("these calls were described by a different version of describe.py")
     raw = np.tile(model["base"], (len(x), 1))
     _walk(x, *(model[k] for k in ("tree_start", "tree_bag", "feature", "threshold", "left", "right", "leaf", "value")), raw)
-    p = (1 / (1 + np.exp(-raw))).mean(1).clip(1e-7, 1 - 1e-7)
+    if "classes" not in model:
+        p = (1 / (1 + np.exp(-raw))).mean(1)
+        return np.stack((1 - p, p), 1)
+    raw = raw.reshape(len(x), -1, int(model["classes"]))
+    e = np.exp(raw - raw.max(2, keepdims=True))
+    return (e / e.sum(2, keepdims=True)).mean(1)
+
+
+def odds(p):
+    p = p.clip(1e-7, 1 - 1e-7)
+    return np.log(p / (1 - p))
+
+
+def who(p, cut):
+    """What each voice is taken for, from its chances. cut: log-odds of a dugong call from which a voice is listed.
+
+    A dugong is what reaches the cut and is at least MORE times as likely a dugong as a dolphin. The cut can be far below one half, because
+    many real calls were never marked. For dolphins there is no such reason: everything else is listed only if it is more likely than not
+    one of the two animals. It is a dolphin if that is at least MUCH times as likely as a dugong, else either.
+    """
+    dugong, dolphin = p[:, 1], p[:, 2] if p.shape[1] > 2 else np.zeros(len(p))
+    out = np.where(odds(dugong + dolphin) >= max(cut, 0), np.where(dolphin >= MUCH * dugong, DOLPHIN, EITHER), OTHER)
+    out[(odds(dugong) >= cut) & (dugong >= MORE * dolphin)] = DUGONG
+    return out
+
+
+def score(model, t, p=None):
+    """Log-odds that a heard voice is a dugong call, and whether it looks like a trill. p: from `chances`, if already known."""
+    p, x = (chances(model, t) if p is None else p)[:, 1], matrix(t)
     q, r = model["kind_quantiles"], model["kind_levels"]
     z = np.empty(x.shape, np.float32)
     for c, v in enumerate(x.astype(np.float32).T):                    # each measurement to its rank among marked calls
@@ -183,7 +217,7 @@ def score(model, t):
         u[v + np.float32(1e-7) > q[-1, c]] = 1                        # single precision, as when the rule was learned
         u[v - np.float32(1e-7) < q[0, c]] = 0
         z[:, c] = norm.ppf(u).clip(norm.ppf(1e-7), norm.ppf(1 - 1e-7))
-    return np.log(p / (1 - p)), z @ model["kind_weight"] + model["kind_offset"] > 0
+    return odds(p), z @ model["kind_weight"] + model["kind_offset"] > 0
 
 
 def save(path, model):

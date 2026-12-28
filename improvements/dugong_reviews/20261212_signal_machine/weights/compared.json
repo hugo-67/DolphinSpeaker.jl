@@ -1,0 +1,112 @@
+{
+ "places without dugongs": {
+  "hours": 82.19,
+  "recordings": 101,
+  "counted": 83,
+  "strict": 12,
+  "default": 164,
+  "strong": 0,
+  "by_place": {
+   "LGK2021": {
+    "hours": 31.08,
+    "recordings": 38,
+    "counted": 26,
+    "strict": 4,
+    "default": 37,
+    "strong": 0
+   },
+   "LGK2023": {
+    "hours": 10.0,
+    "recordings": 12,
+    "counted": 12,
+    "strict": 0,
+    "default": 15,
+    "strong": 0
+   },
+   "LGK2025": {
+    "hours": 31.36,
+    "recordings": 38,
+    "counted": 32,
+    "strict": 8,
+    "default": 108,
+    "strong": 0
+   },
+   "Datai2024": {
+    "hours": 9.75,
+    "recordings": 13,
+    "counted": 13,
+    "strict": 0,
+    "default": 4,
+    "strong": 0
+   }
+  }
+ },
+ "June 2026": {
+  "hours": 82.17,
+  "recordings": 99,
+  "counted": 98,
+  "strict": 218,
+  "default": 730,
+  "strong": 10,
+  "listed": {
+   "strict": {
+    "chirp": [
+     59.7,
+     23.9,
+     5.7,
+     1.7,
+     0.0
+    ],
+    "trill": [
+     79.8,
+     53.5,
+     35.9,
+     10.8,
+     3.0
+    ],
+    "all": [
+     66.2,
+     32.7,
+     15.0,
+     4.7,
+     0.9
+    ]
+   },
+   "default": {
+    "chirp": [
+     94.6,
+     81.2,
+     57.0,
+     23.8,
+     6.1
+    ],
+    "trill": [
+     98.1,
+     91.9,
+     77.7,
+     57.5,
+     36.6
+    ],
+    "all": [
+     95.7,
+     84.4,
+     63.4,
+     35.0,
+     15.4
+    ]
+   }
+  }
+ },
+ "April 2026": {
+  "hours": 123.32,
+  "recordings": 149,
+  "counted": 148,
+  "strict": 1181,
+  "default": 2762,
+  "strong": 34
+ },
+ "mistakes per hour": [
+  0.4,
+  4.0
+ ]
+}
