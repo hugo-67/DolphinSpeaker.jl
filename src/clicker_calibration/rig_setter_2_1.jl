@@ -88,8 +88,8 @@ the folder. Nothing in the folder is changed. `left_out` maps the names of the o
 - with a per-recording sync (the old device), an empty video, a video without its sound file or a sound file without
   its video. The pairs are found by the date and time in the file names; names without one are paired in order, as
   before.
-A recorder that runs through (rigs A and B) writes files that follow each other without a gap, so a bad file between
-two good ones is an error: leaving it out would move all later sound to the wrong video frames.
+A recorder that runs through (rigs A and B) writes files that follow each other without a gap. So after a bad file
+between two good ones the later ones are left out too: without it, their place in time is not known.
 """
 function _rs21_session_files_2(folder, rig)
     videos, _ = _rs21_files(folder)
@@ -119,9 +119,14 @@ function _rs21_session_files_2(folder, rig)
     else
         all_sound = sort!(vcat(audio, filter(p -> !(p in audio) && haskey(left_out, basename(p)), recording_files(folder))))
         kept = findall(in(audio), all_sound)
-        gap = setdiff(first(kept):last(kept), kept)
-        isempty(gap) || error("The recorder file $(basename(all_sound[first(gap)])) between two good ones cannot be used " *
-            "($(left_out[basename(all_sound[first(gap)])])). The sound after it could not be lined up with the video.")
+        gap = findfirst(!in(kept), first(kept):last(kept))
+        if gap !== nothing
+            bad = first(kept) + gap - 1
+            for p in all_sound[filter(>(bad), kept)]
+                left_out[basename(p)] = "it was recorded after $(basename(all_sound[bad])), which cannot be used, so its place in time is not known"
+            end
+            audio = all_sound[filter(<(bad), kept)]
+        end
     end
     return (; videos, audio, left_out)
 end
@@ -164,14 +169,18 @@ function _rs21_runtime_audio_2(path, dir)
     codec = something(get(info, "bits", nothing), 32) <= 16 || occursin(r"16", string(get(info, "codec", ""))) ? "pcm_s16le" : "pcm_s32le"
     tmp = out * ".tmp.wav"
     run(Cmd([_clicker_call(:pg_ffmpeg), "-v", "error", "-nostdin", "-y", "-i", path, "-map", "0:a:0", "-c:a", codec, tmp]))
+    missing_s = info["samples"] / info["fs"] - filesize(tmp) / (codec == "pcm_s16le" ? 2 : 4) / info["channels"] / info["fs"]
+    if missing_s > 1                       # ffmpeg stops at a damaged place, or when the drive is gone, without an error
+        throw_if_drive_gone()
+        log_error("reading a sound file", "$(round(missing_s; digits=1)) s of $(basename(path)) cannot be read; the file seems damaged";
+            file=basename(path), skipped="the sound that cannot be read. The rest of the file is analysed")
+    end
     mv(tmp, out; force=true)
     return out
 end
 
 function _rs21_identify(videos; rig_path=nothing)
-    tool = _clicker_call(:_pg_media_tool)
-    args = rig_path === nothing ? ["identify", videos...] : ["identify", "--rig", rig_path, videos...]
-    return _clicker_call(:_pg_tool, tool, args...; operation="media identity $(basename(first(videos)))")
+    return _clicker_call(:identify_media, videos; rig=rig_path)
 end
 
 """T29/I06: media identity records with the rig's camera name in their camera_identity, so the canonical camera key
@@ -187,6 +196,9 @@ end
 
 const RS21_NAME_TIME_RE_2 = r"(?<!\d)((?:19|20)\d{2})[-_]?(\d{2})[-_]?(\d{2})[_ T-](\d{2})[.:_-]?(\d{2})[.:_-]?(\d{2})(?!\d)"
 
+# always so for the old device, so the runner does not count it as a warning
+const RS21_DATE_FROM_NAME_2 = "the recording date comes from the file name (no creation_time tag)"
+
 """
 The recording date and, when it is not the creation_time tag, a warning (T29 phase 2): the tag, else the date-time in
 the file name (e.g. 20251006_14.27.56_log.mkv; the driver's discovery reads it the same way), else the file time.
@@ -197,7 +209,7 @@ function _rs21_date_2(ident, video)
     m = match(RS21_NAME_TIME_RE_2, basename(string(video)))
     if m !== nothing
         d = tryparse(Dates.Date, "$(m.captures[1])-$(m.captures[2])-$(m.captures[3])")
-        d === nothing || return d, "the recording date comes from the file name (no creation_time tag)"
+        d === nothing || return d, RS21_DATE_FROM_NAME_2
     end
     return _clicker_call(:_v2_recording_date, video; creation_time=nothing),
         "the recording date comes from the file time (no creation_time tag); it may not be the recording date"
@@ -217,7 +229,7 @@ end
 """
 Reasons why this profile would give WRONG pixels on this recording, which `force` never overrides: video frame
 size, recorder sample rate, recorder channel count, a camera serial different from the profile's or the rig's.
-`idents` = media_identity records of the videos, `audio` = pg_audio_info of the recorder files (may be empty).
+`idents` = `identify_media` records of the videos, `audio` = pg_audio_info of the recorder files (may be empty).
 """
 function _rs21_hard_mismatches(rig, profile, idents, audio)
     out = String[]
@@ -528,7 +540,8 @@ function _rs21_set(rigsrc, calibration_path, recording, c_m_s, setting_id, force
                   (calibration_path === :auto ? "chosen automatically" * (recording === nothing ? "" : " for $(abspath(String(recording)))") :
                    startswith(chosen_how, "set_rig_calibration!(setting=") ? "the newest installed one for this setting" : "the file you gave") *
                   (chosen_how == _RS21_PER_FOLDER ? " (for this folder only)." : ". Active until clear_rig_calibration!() or another set_device__ call."))
-        foreach(w -> @warn("Rig calibration: $w"), choice.warnings)
+        # chosen for one folder: the runner warns about it itself (they are in `info`)
+        chosen_how == _RS21_PER_FOLDER || foreach(w -> @warn("Rig calibration: $w"), choice.warnings)
     end
     return state
 end

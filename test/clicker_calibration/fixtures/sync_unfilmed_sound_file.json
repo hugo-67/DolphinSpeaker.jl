@@ -1,0 +1,285 @@
+{
+ "note": "A GoPro session whose recorder ran longer than the camera (31 Aug 2026): the timeline and the sync points of the run that was refused then. The 4th sound file was not filmed.",
+ "offset_s": -24.516518980979754,
+ "scale": 1.0000616525660133,
+ "recorder_files": [
+  {
+   "path": "260831_001_0001.WAV",
+   "start_sample": 0,
+   "fs": 192000,
+   "duration_s": 745.0109375
+  },
+  {
+   "path": "260831_001_0002.WAV",
+   "start_sample": 143042100,
+   "fs": 192000,
+   "duration_s": 745.0109375
+  },
+  {
+   "path": "260831_001_0003.WAV",
+   "start_sample": 286084200,
+   "fs": 192000,
+   "duration_s": 745.0109375
+  },
+  {
+   "path": "260831_001_0004.WAV",
+   "start_sample": 429126300,
+   "fs": 192000,
+   "duration_s": 744.9441979166667
+  }
+ ],
+ "videos": [
+  {
+   "path": "GH011923.MP4",
+   "global_start_s": 0.0,
+   "audio_duration_s": 531.541333
+  },
+  {
+   "path": "GH021923.MP4",
+   "global_start_s": 531.5415,
+   "audio_duration_s": 531.541333
+  },
+  {
+   "path": "GH031923.MP4",
+   "global_start_s": 1063.083,
+   "audio_duration_s": 531.52
+  },
+  {
+   "path": "GH041923.MP4",
+   "global_start_s": 1594.603,
+   "audio_duration_s": 531.541333
+  }
+ ],
+ "anchors": [
+  {
+   "recording_time_s": 74.50109375,
+   "video_global_time_s": 49.98961647201349,
+   "audio_file": "260831_001_0001.WAV",
+   "video_file": "GH011923.MP4",
+   "accepted": true,
+   "fit_inlier": true,
+   "window_s": 6.0,
+   "template_clock_scale": 1.0000616525660133
+  },
+  {
+   "recording_time_s": 104.24063951425505,
+   "video_global_time_s": 79.73097500000002,
+   "audio_file": "260831_001_0001.WAV",
+   "video_file": "GH011923.MP4",
+   "accepted": true,
+   "fit_inlier": true,
+   "window_s": 6.0,
+   "template_clock_scale": 1.0000616525660133
+  },
+  {
+   "recording_time_s": 260.753828125,
+   "video_global_time_s": 236.25364679298698,
+   "audio_file": "260831_001_0001.WAV",
+   "video_file": "GH011923.MP4",
+   "accepted": true,
+   "fit_inlier": true,
+   "window_s": 6.0,
+   "template_clock_scale": 1.0000616525660133
+  },
+  {
+   "recording_time_s": 290.2686949209039,
+   "video_global_time_s": 265.77029166666665,
+   "audio_file": "260831_001_0001.WAV",
+   "video_file": "GH011923.MP4",
+   "accepted": true,
+   "fit_inlier": true,
+   "window_s": 6.0,
+   "template_clock_scale": 1.0000616525660133
+  },
+  {
+   "recording_time_s": 476.29675032755273,
+   "video_global_time_s": 451.80954583333335,
+   "audio_file": "260831_001_0001.WAV",
+   "video_file": "GH011923.MP4",
+   "accepted": true,
+   "fit_inlier": true,
+   "window_s": 6.0,
+   "template_clock_scale": 1.0000616525660133
+  },
+  {
+   "recording_time_s": 484.25710937499997,
+   "video_global_time_s": 459.7703956781552,
+   "audio_file": "260831_001_0001.WAV",
+   "video_file": "GH011923.MP4",
+   "accepted": true,
+   "fit_inlier": true,
+   "window_s": 6.0,
+   "template_clock_scale": 1.0000616525660133
+  },
+  {
+   "recording_time_s": 635.7493692475374,
+   "video_global_time_s": 611.2719541666668,
+   "audio_file": "260831_001_0001.WAV",
+   "video_file": "GH021923.MP4",
+   "accepted": true,
+   "fit_inlier": true,
+   "window_s": 6.0,
+   "template_clock_scale": 1.0000616525660133
+  },
+  {
+   "recording_time_s": 670.50984375,
+   "video_global_time_s": 646.0345509991288,
+   "audio_file": "260831_001_0001.WAV",
+   "video_file": "GH021923.MP4",
+   "accepted": true,
+   "fit_inlier": true,
+   "window_s": 6.0,
+   "template_clock_scale": 1.0000616525660133
+  },
+  {
+   "recording_time_s": 819.51203125,
+   "video_global_time_s": 795.0457794225742,
+   "audio_file": "260831_001_0002.WAV",
+   "video_file": "GH021923.MP4",
+   "accepted": true,
+   "fit_inlier": true,
+   "window_s": 6.0,
+   "template_clock_scale": 1.0000616525660133
+  },
+  {
+   "recording_time_s": 821.7774246541863,
+   "video_global_time_s": 797.3112916666666,
+   "audio_file": "260831_001_0002.WAV",
+   "video_file": "GH021923.MP4",
+   "accepted": true,
+   "fit_inlier": true,
+   "window_s": 6.0,
+   "template_clock_scale": 1.0000616525660133
+  },
+  {
+   "recording_time_s": 1005.7647656249999,
+   "video_global_time_s": 981.3098722435477,
+   "audio_file": "260831_001_0002.WAV",
+   "video_file": "GH021923.MP4",
+   "accepted": true,
+   "fit_inlier": true,
+   "window_s": 6.0,
+   "template_clock_scale": 1.0000616525660133
+  },
+  {
+   "recording_time_s": 1007.8054800608352,
+   "video_global_time_s": 983.3507125000001,
+   "audio_file": "260831_001_0002.WAV",
+   "video_file": "GH021923.MP4",
+   "accepted": true,
+   "fit_inlier": true,
+   "window_s": 6.0,
+   "template_clock_scale": 1.0000616525660133
+  },
+  {
+   "recording_time_s": 1167.2548741796456,
+   "video_global_time_s": 1142.8100625000002,
+   "audio_file": "260831_001_0002.WAV",
+   "video_file": "GH031923.MP4",
+   "accepted": true,
+   "fit_inlier": true,
+   "window_s": 6.0,
+   "template_clock_scale": 1.0000616525660133
+  },
+  {
+   "recording_time_s": 1229.268046875,
+   "video_global_time_s": 1204.8270586287163,
+   "audio_file": "260831_001_0002.WAV",
+   "video_file": "GH031923.MP4",
+   "accepted": true,
+   "fit_inlier": true,
+   "window_s": 6.0,
+   "template_clock_scale": 1.0000616525660133
+  },
+  {
+   "recording_time_s": 1353.2754050502213,
+   "video_global_time_s": 1328.842104166667,
+   "audio_file": "260831_001_0002.WAV",
+   "video_file": "GH031923.MP4",
+   "accepted": true,
+   "fit_inlier": true,
+   "window_s": 6.0,
+   "template_clock_scale": 1.0000616525660133
+  },
+  {
+   "recording_time_s": 1415.5207812499998,
+   "video_global_time_s": 1391.0913597830227,
+   "audio_file": "260831_001_0002.WAV",
+   "video_file": "GH031923.MP4",
+   "accepted": true,
+   "fit_inlier": true,
+   "window_s": 6.0,
+   "template_clock_scale": 1.0000616525660133
+  },
+  {
+   "recording_time_s": 1539.2959359207964,
+   "video_global_time_s": 1514.8742291666667,
+   "audio_file": "260831_001_0003.WAV",
+   "video_file": "GH031923.MP4",
+   "accepted": true,
+   "fit_inlier": true,
+   "window_s": 6.0,
+   "template_clock_scale": 1.0000616525660133
+  },
+  {
+   "recording_time_s": 1564.52296875,
+   "video_global_time_s": 1540.1028382064685,
+   "audio_file": "260831_001_0003.WAV",
+   "video_file": "GH031923.MP4",
+   "accepted": true,
+   "fit_inlier": true,
+   "window_s": 6.0,
+   "template_clock_scale": 1.0000616525660133
+  },
+  {
+   "recording_time_s": 1698.7453300396069,
+   "video_global_time_s": 1674.3335791666668,
+   "audio_file": "260831_001_0003.WAV",
+   "video_file": "GH041923.MP4",
+   "accepted": true,
+   "fit_inlier": true,
+   "window_s": 6.0,
+   "template_clock_scale": 1.0000616525660133
+  },
+  {
+   "recording_time_s": 1750.7757031249998,
+   "video_global_time_s": 1726.3672226941087,
+   "audio_file": "260831_001_0003.WAV",
+   "video_file": "GH041923.MP4",
+   "accepted": true,
+   "fit_inlier": true,
+   "window_s": 6.0,
+   "template_clock_scale": 1.0000616525660133
+  },
+  {
+   "recording_time_s": 1884.7733854462558,
+   "video_global_time_s": 1860.3733333333337,
+   "audio_file": "260831_001_0003.WAV",
+   "video_file": "GH041923.MP4",
+   "accepted": true,
+   "fit_inlier": true,
+   "window_s": 6.0,
+   "template_clock_scale": 1.0000616525660133
+  },
+  {
+   "recording_time_s": 1974.278984375,
+   "video_global_time_s": 1949.8845549126102,
+   "audio_file": "260831_001_0003.WAV",
+   "video_file": "GH041923.MP4",
+   "accepted": true,
+   "fit_inlier": true,
+   "window_s": 6.0,
+   "template_clock_scale": 1.0000616525660133
+  },
+  {
+   "recording_time_s": 2070.8014408529048,
+   "video_global_time_s": 2046.413129166667,
+   "audio_file": "260831_001_0003.WAV",
+   "video_file": "GH041923.MP4",
+   "accepted": true,
+   "fit_inlier": true,
+   "window_s": 6.0,
+   "template_clock_scale": 1.0000616525660133
+  }
+ ]
+}

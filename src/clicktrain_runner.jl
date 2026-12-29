@@ -13,6 +13,7 @@
 
 @isdefined(extract_click_features) || include(joinpath(@__DIR__, "click_features.jl"))
 @isdefined(raven_label) || include(joinpath(@__DIR__, "raven.jl"))
+@isdefined(click_train_python) || include(joinpath(@__DIR__, "python_environment.jl"))
 using CSV, DataFrames, TOML, WAV, Printf
 
 const CLICKTRAIN_PY_DIR = joinpath(@__DIR__, "python", "clicktrain")
@@ -155,6 +156,22 @@ function clicktrain_features_2(res_dir2, audlist, starts; labels_file=CLICKTRAIN
     return df
 end
 
+"Remove what an earlier run wrote into the folder with the click trains."
+function clicktrains_remove_earlier(out_dir)
+    isdir(out_dir) || return nothing
+    for name in readdir(out_dir)
+        occursin(r"^(notes\.md|review|reading_.*|.*__(audacity|raven)\.txt)$", name) && rm(joinpath(out_dir, name); recursive=true)
+    end
+end
+
+"The label file of a recording without click trains: empty."
+function _ct_no_trains(out_dir)
+    clicktrains_remove_earlier(out_dir); mkpath(out_dir)
+    write(joinpath(out_dir, "clicktrains__audacity.txt"), "")
+end
+
+_ct_any_label(path) = isfile(path) && nrow(read_audacity_labels(path)) > 0
+
 # the sample rate of a recorder file
 _mt2_or_wav_rate(path) = Float64(isdefined(@__MODULE__, :_mt2_audio_rate_2) ? _mt2_audio_rate_2(path) :
     (lowercase(splitext(path)[2]) == ".wav" ? wavread(path; subrange=1:1)[2] : read_audio_for_features(path)[2]))
@@ -199,26 +216,32 @@ function clicktrain_params_2(out_dir; features_csv, labels_txt, fs, settings, ov
 end
 
 """
-    run_clicktrains_2(params; python="python3") -> NamedTuple(trains, clicks_in_trains, detections, log)
+    run_clicktrains_2(params; python=nothing) -> NamedTuple(trains, clicks_in_trains, detections, log)
 
 Runs `src/python/clicktrain/scripts/run_pipeline.sh params` (input check, calibration, tracker, null test, labels,
-validation, review lists, readings, notes). Throws with the end of the log when a step fails.
+validation, review lists, readings, notes). Throws with the end of the log when a step fails. With fewer
+clicks than the scripts need (`inputs.min_detections`) there are 0 trains, and `too_few` is that number. `python`: see
+`click_train_python`.
 """
-function run_clicktrains_2(params; python="python3")
+function run_clicktrains_2(params; python=nothing)
+    python = click_train_python(python)
     script = joinpath(CLICKTRAIN_PY_DIR, "scripts", "run_pipeline.sh")
     out_dir = dirname(params)
     log = joinpath(out_dir, "clicktrains_run.log")
-    cmd = setenv(`bash $script $params`, merge(ENV, Dict("PYTHON" => python)))
-    ok = open(log, "w") do io
-        success(pipeline(ignorestatus(cmd); stdout=io, stderr=io))
+    ok = mktempdir() do tmp
+        Sys.iswindows() && ((script, params) = replace.((script, params), '\\' => '/'); python = python_without_carriage_returns(python, tmp))
+        cmd = setenv(`$(find_bash()) $script $params`, merge(ENV, Dict("PYTHON" => python)))
+        open(io -> success(pipeline(ignorestatus(cmd); stdout=io, stderr=io)), log, "w")
     end
     if !ok
+        few = match(r"INPUT FAIL: only \d+ detections \(inputs\.min_detections = (\d+)\)", read(log, String))
+        few === nothing || return (; trains=0, clicks_in_trains=0, too_few=parse(Int, few[1]), log)
         tail = join(last(readlines(log), 30), "\n")
         error("the click-train pipeline failed (log $log):\n$tail")
     end
     trains = countlines(joinpath(out_dir, "clicktrains__audacity.txt"))
     labs = read_audacity_labels(joinpath(out_dir, "impulses_relabeled__audacity.txt"))
-    return (; trains, clicks_in_trains=count(startswith("train_"), labs.label), detections=nrow(labs), log)
+    return (; trains, clicks_in_trains=count(startswith("train_"), labs.label), detections=nrow(labs), too_few=nothing, log)
 end
 
 """
@@ -252,22 +275,31 @@ end
 
 """
     clicktrains_for_results_2(res_dir2, audlist, starts; click_trains=true, preset=:auto, params=nothing,
-                              features_kw=(;), python="python3", labels_file=$(repr(CLICKTRAIN_LABELS)),
+                              features_kw=(;), python=nothing, labels_file=$(repr(CLICKTRAIN_LABELS)),
                               out_dir=joinpath(res_dir2, "clicktrains")) -> Dict (for calibration_used.json)
 
 The optional steps of the runner on one result folder: the feature table of `labels_file`, then (with
 `click_trains=true`) the click-train association and its Raven tables. `preset`: `:auto` (`d3_dolphin_pool` for the
 D3 array, else `generic`), or a preset name. `params`: overrides merged into params.toml (see `clicktrain_params_2`).
 `features_kw`: keywords for `extract_click_features` (e.g. `channels`, `ref_channel`, `band_pass`, `max_tdoa_s`).
+A recording without any click, or with too few to look for trains, gets 0 trains and an empty label file.
 """
 function clicktrains_for_results_2(res_dir2, audlist, starts; click_trains=true, preset=:auto, params=nothing,
-        features_kw=(;), python="python3", labels_file=CLICKTRAIN_LABELS, out_dir=joinpath(res_dir2, "clicktrains"))
+        features_kw=(;), python=nothing, labels_file=CLICKTRAIN_LABELS, out_dir=joinpath(res_dir2, "clicktrains"))
     t0 = time()
     fs = _mt2_or_wav_rate(first(audlist))
     st = clicktrain_feature_settings_2(fs; preset)
     fk = merge((; channels=st.channels, ref_channel=st.ref_channel, band_pass=st.band_pass, max_tdoa_s=st.max_tdoa_s), features_kw)
     st = merge(st, (; channels=collect(fk.channels), ref_channel=fk.ref_channel, max_tdoa_s=fk.max_tdoa_s))
     feat_csv = joinpath(res_dir2, splitext(labels_file)[1] * "__features.csv")
+    if !_ct_any_label(joinpath(res_dir2, labels_file))
+        write(feat_csv, "idx,t_start,t_end,label\n")
+        rec = Dict{String,Any}("features_csv" => feat_csv, "rows" => 0)
+        click_trains || return rec
+        _ct_no_trains(out_dir)
+        @info "click trains: no click was found, so there is no train"
+        return merge!(rec, Dict{String,Any}("out_dir" => out_dir, "trains" => 0, "clicks_in_trains" => 0, "detections" => 0))
+    end
     df = clicktrain_features_2(res_dir2, audlist, starts; labels_file, out_csv=feat_csv, fk...)
     rec = Dict{String,Any}("features_csv" => feat_csv, "rows" => nrow(df), "preset" => st.preset,
         "channels" => st.channels, "ref_channel" => st.ref_channel, "band_pass" => collect(fk.band_pass),
@@ -277,6 +309,12 @@ function clicktrains_for_results_2(res_dir2, audlist, starts; click_trains=true,
     prm = clicktrain_params_2(out_dir; features_csv=feat_csv, labels_txt=joinpath(res_dir2, labels_file), fs, settings=st,
                               overrides=params)
     r = run_clicktrains_2(prm; python)
+    if r.too_few !== nothing
+        @warn "Click trains were not looked for: the recording has fewer than $(r.too_few) clicks"
+        _ct_no_trains(out_dir)
+        return merge!(rec, Dict{String,Any}("out_dir" => out_dir, "params" => prm, "trains" => 0, "clicks_in_trains" => 0,
+            "detections" => nrow(df), "not_looked_for" => "fewer than $(r.too_few) clicks", "log" => r.log))
+    end
     raven = clicktrain_raven_2(out_dir, audlist, starts)
     merge!(rec, Dict{String,Any}("out_dir" => out_dir, "params" => prm, "trains" => r.trains,
         "clicks_in_trains" => r.clicks_in_trains, "detections" => r.detections, "raven" => basename.(raven),

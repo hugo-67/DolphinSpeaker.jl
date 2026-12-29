@@ -1,15 +1,22 @@
+# test-group: data
+# test-memory: 16
 # Data-dependent end-to-end equivalence (T23): the generic runtime on the D3 path (rig preset A, auto selection)
 # reproduces the D3 runner (run_contiguous_folders_calibrated, A auto) on the Tutti 2026-11-13 A folder:
-# same detections, same frames and pixels (≤ 1e-9 px), same T6 status, and a reason wherever T6 said "nonfinite".
+# same detections, and while the camera filmed the same frames, pixels (≤ 1e-9 px) and T6 status, and a reason wherever
+# T6 said "nonfinite". The reference of 2026-11-28 is kept on purpose: an independent older result. Two things changed
+# since then by intention: sounds outside the filmed time have the status "not_filmed" and no pixel (the reference gave
+# them a frame outside the video or a pixel), and the dot colours (2026-12-10), which are not compared.
 # Skips when the data or the reference outputs are absent. Heavy (~5-7 min, the whole detection pipeline).
 #   julia --project=. --startup-file=no --threads=auto test/calibrate_rig/runtime/test_tutti_equivalence.jl [--overlay]
-# Output: $CALF_ROOT/upload/results/calibrate_rig_dev/t23_tutti/A_2_1 (large: the combined chapter video).
+# Output: a temporary folder, or $DOLPHIN_TEST_OUTPUT/t23_tutti (large: the combined chapter video).
 using Test
 const REPO = normpath(joinpath(@__DIR__, "..", "..", ".."))
-const CALF = get(ENV, "CALF_ROOT", "/media/spin/anas2/data/calf")
+include(joinpath(REPO, "test", "helpers.jl"))
+const CALF = calf_root()
 const FOLDER = joinpath(CALF, "upload", "Single_dolphin_target", "13_11_2026_Tutti", "A")
 const REF = joinpath(CALF, "upload", "results", "calibrated_v2_rollout_20261128", "tutti_20261113", "A_auto", "A")
-const OUT = joinpath(CALF, "upload", "results", "calibrate_rig_dev", "t23_tutti", "A_2_1")
+# large (~3 GB); never beside the recordings
+const OUT = get(ENV, "DOLPHIN_TEST_OUTPUT", "") == "" ? mktempdir() : joinpath(ENV["DOLPHIN_TEST_OUTPUT"], "t23_tutti")
 # the tools the reference run used (the D3 runner defaults); FFmpeg versions can decode camera AAC differently
 isfile("/usr/bin/ffmpeg") && !haskey(ENV, "FFMPEG") && (ENV["FFMPEG"] = "/usr/bin/ffmpeg")
 isfile("/usr/bin/ffprobe") && !haskey(ENV, "FFPROBE") && (ENV["FFPROBE"] = "/usr/bin/ffprobe")
@@ -43,22 +50,28 @@ end
         g = CC.CSV.read(joinpath(mine, "detection_pixels.csv"), CC.DataFrame); r = CC.CSV.read(joinpath(REF, "detection_pixels.csv"), CC.DataFrame)
         @test CC.nrow(g) == CC.nrow(r)
         if CC.nrow(g) == CC.nrow(r)
-            @test g.frame == r.frame
+            st = CC.CSV.read(joinpath(mine, "detection_pixels_status.csv"), CC.DataFrame)
+            out_of_film = st.status .== "not_filmed"; film = findall(!, out_of_film)
+            @test length(film) > 0.9CC.nrow(g)                    # the recorder ran on after the camera: 1590 of 17355
+            @test all(i -> isnan(g.px[i]) && isnan(g.py[i]), findall(out_of_film))
+            # nothing filmed is called not filmed: the reference has these at the last frame or before the first one
+            @test all(i -> r.frame[i] < 0 || r.frame[i] == maximum(r.frame), findall(out_of_film))
+            @test g.frame[film] == r.frame[film]
             same(a, b) = (isnan(a) && isnan(b)) || abs(a - b) <= 1e-9
-            dpx = [same(Float64(g.px[i]), Float64(r.px[i])) && same(Float64(g.py[i]), Float64(r.py[i])) for i in 1:CC.nrow(g)]
+            dpx = [same(Float64(g.px[i]), Float64(r.px[i])) && same(Float64(g.py[i]), Float64(r.py[i])) for i in film]
             @info "pixel agreement" rows=CC.nrow(g) identical=count(i->isequal(g.px[i], r.px[i]) && isequal(g.py[i], r.py[i]), 1:CC.nrow(g)) within_1e9=count(dpx)
             @test all(dpx)
-            for c in ("radius", "r", "g", "b", "a", "shape"); @test isequal(g[!, c], r[!, c]); end
-            st = CC.CSV.read(joinpath(mine, "detection_pixels_status.csv"), CC.DataFrame)
+            for c in ("radius", "a", "shape"); @test isequal(g[!, c], r[!, c]); end
             t6 = CC.CSV.read(joinpath(mine, "detection_pixels_status_t6.csv"), CC.DataFrame)
             rst = CC.CSV.read(joinpath(REF, "detection_pixels_status.csv"), CC.DataFrame)
-            @test isequal(t6.status, rst.status)                  # the T6 status is unchanged
+            @test isequal(t6.status[film], rst.status[film])      # the T6 status is unchanged
             more_specific = [rst.status[i] == "nonfinite" ? !(st.status[i] in ("ok", "outside_image", "nonfinite")) : st.status[i] == rst.status[i]
-                for i in 1:CC.nrow(st)]
+                for i in film]
             @test all(more_specific)
             @info "status counts" mine=used["status_counts"] reference=Dict(k=>count(==(k), rst.status) for k in unique(rst.status)) unmatched=used["rows_without_logged_reason"]
             v = CC.CSV.read(joinpath(mine, "detection_pixels_valid.csv"), CC.DataFrame); rv = CC.CSV.read(joinpath(REF, "detection_pixels_valid.csv"), CC.DataFrame)
-            @test CC.nrow(v) == CC.nrow(rv) && v.frame == rv.frame
+            dropped = count(i -> out_of_film[i] && isfinite(r.px[i]), 1:CC.nrow(r))       # had a pixel in the reference
+            @test CC.nrow(v) == CC.nrow(rv) - dropped && issubset(v.frame, rv.frame)
         end
     end
 end

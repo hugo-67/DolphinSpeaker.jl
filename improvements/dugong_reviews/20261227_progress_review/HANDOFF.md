@@ -1,6 +1,6 @@
 # Handoff: where the dugong work stands
 
-**The next task is in [improvements/marine_sound](../../marine_sound/PLAN.md): one command that trains the naming step without an LLM, first with humpback and Irrawaddy dolphins.** This folder stays as it is. How far the new work is stands in its [PROGRESS.md](../../marine_sound/PROGRESS.md).
+**The next task is in [improvements/marine_sound](../../marine_sound/docs/PLAN.md): one command that trains the naming step without an LLM, first with humpback and Irrawaddy dolphins.** This folder stays as it is. How far the new work is stands in its [PROGRESS.md](../../marine_sound/docs/PROGRESS.md).
 
 State on 28 December 2026, midday. No job is running. Read [PROGRESS.md](PROGRESS.md) and [PLAN.md](PLAN.md) first, [REVIEW.md](REVIEW.md) for the evidence, and the [map](../../../docs/dugong_research_map.md) for files.
 

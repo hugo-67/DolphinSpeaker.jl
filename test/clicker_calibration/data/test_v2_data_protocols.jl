@@ -1,3 +1,4 @@
+# test-group: data
 # DATA CHECK: the frozen preregistrations of the 2026-02-09 work still hold exactly the protocols in the code,
 # so earlier selections remain reproducible. From calibration_runs/smoke/t3_selection_v2.jl.
 # Needs: calibration_runs/clicker_20260209/constrained_v2/preregistration{,_v2..v6}.json

@@ -1,3 +1,5 @@
+# test-group: data
+# test-memory: 5
 # Data-dependent check (T21): the generic preparation on the D3 path (rig preset A, integer WAV
 # fast path, camera-audio sync) reproduces prepare_v2 BIT-IDENTICALLY on a real 2026-11-25
 # session. Skips when the source data or the prepare_v2 reference output is absent.

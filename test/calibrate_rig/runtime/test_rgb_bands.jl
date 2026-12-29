@@ -125,7 +125,7 @@ colours_of(out) = Float64.(vcat(out.pixel_related_impulsive[2][:, 4:6], out.pixe
             process_detections(wav, vid; res_dir=dir, flag_return=true, kw...))
         base = run_pd(joinpath(SCRATCH, "pd_default"))
         @test size(base.pixel_related_impulsive[2], 1) >= 30 && size(base.pixel_related_tonal[2], 1) >= 1
-        @test !any(isnan, colours_of(base)) && !isfile(joinpath(SCRATCH, "pd_default", "error.txt"))
+        @test !any(isnan, colours_of(base)) && !isfile(joinpath(SCRATCH, "pd_default", "warning.md"))
         # the keyword and the global give the same colours; other bands give other colours
         other = [[1000, 20000], [20000, 50000], [50000, 96000]]
         kw = run_pd(joinpath(SCRATCH, "pd_kw"); rgb_bands=other)
@@ -138,19 +138,20 @@ colours_of(out) = Float64.(vcat(out.pixel_related_impulsive[2][:, 4:6], out.pixe
         tw = run_pd(joinpath(SCRATCH, "pd_tonal"); rgb_bands_tonal=[[2000, 8000], [8000, 14000], [14000, 24000]])
         @test tw.pixel_related_impulsive[2][:, 4:6] == base.pixel_related_impulsive[2][:, 4:6]
         @test tw.pixel_related_tonal[2][:, 4:6] != base.pixel_related_tonal[2][:, 4:6]
-        # a band that does not fit: the run goes on, no NaN, one warning line per problem in error.txt, said once
+        # a band that does not fit: the run goes on, no NaN, one entry per problem in warning.md, said once
         bad = [[1000, 30000], [30000, 60000], [100000, 160000]]
         d = joinpath(SCRATCH, "pd_bad")
         b1 = run_pd(d; rgb_bands=bad)
         process_detections(wav, vid; res_dir=d, flag_return=true, rgb_bands=bad)          # same folder again
-        lines = readlines(joinpath(d, "error.txt"))
+        entries(dir) = filter(startswith("### "), readlines(joinpath(dir, "warning.md")))
+        lines = entries(d); text = read(joinpath(d, "warning.md"), String)
         @test !any(isnan, colours_of(b1)) && all(b1.pixel_related_impulsive[2][:, 6] .== 0)
         @test length(lines) == 2 && occursin("clicks blue band", lines[1]) && occursin("whistles blue band", lines[2])
-        @test all(l -> occursin("rec.wav", l) && occursin("dot colours", l), lines)
+        @test all(l -> occursin("Dot colours", l), lines) && count("rec.wav", text) == 2 && !isfile(joinpath(d, "error.md"))
         # whistle bands of their own that fit: only the click line
         d2 = joinpath(SCRATCH, "pd_bad2")
         run_pd(d2; rgb_bands=bad, rgb_bands_tonal=[[2000, 8000], [8000, 14000], [14000, 24000]])
-        @test length(readlines(joinpath(d2, "error.txt"))) == 1
+        @test length(entries(d2)) == 1
     end
 
     @testset "commit 3: per-device bands from the setters and set_rig_calibration! (the last one set wins)" begin

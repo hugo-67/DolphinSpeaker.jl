@@ -84,6 +84,11 @@ end
             @test endswith(w, ".wav") && fsx == 48000 && size(x) == size(wa)
             @test maximum(abs.(Float64.(x) ./ (eltype(x) == Int16 ? 1 : 2^16) .- Float64.(wa))) <= 1   # the same samples
         end
+        whole = joinpath(d, "noise.flac"); cut = joinpath(SCRATCH, "cut.flac")               # a file that ends in the middle
+        ff_run("-f", "lavfi", "-i", "anoisesrc=r=48000:d=6:a=0.1", "-c:a", "flac", whole); bytes = read(whole); rm(whole)
+        write(cut, bytes[1:end÷2]); before = length(PROBLEMS.errors)
+        x, _ = wavread(_rs21_runtime_audio_2(cut, out); format="native")
+        @test 2 < size(x, 1) / 48000 < 4 && length(PROBLEMS.errors) == before + 1
         e = try _rs21_files_2(d) catch err err end
         @test e isa ErrorException && occursin("broken.wav", e.msg)
     end

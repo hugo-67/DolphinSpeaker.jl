@@ -283,8 +283,9 @@ end
 # Synchronization: prep_synchronize, then exact chapter bases and per-chapter coverage
 
 """Re-base prep_synchronize anchors on exact declared camera-audio chapter starts, refit
-with prep_fit_sync, and judge coverage per chapter. A chapter with no recorder overlap is
-`no_recorder_overlap` and does not invalidate the session; its events stay unmapped."""
+with prep_fit_sync, and judge the coverage of every chapter and recorder file (`prep_coverage`). A chapter with no
+recorder overlap is `no_recorder_overlap`, a recorder file that was not filmed `not_filmed`; neither invalidates the
+session, their events stay unmapped."""
 function p2_exact_sync(sync, infos, videos; residual_limit_s=0.015, min_overlap_s=8.0)
     stored = Float64[get(v,"global_start_s",NaN) for v in videos]
     exact = zeros(length(videos)); total = 0.0
@@ -313,22 +314,11 @@ function p2_exact_sync(sync, infos, videos; residual_limit_s=0.015, min_overlap_
     out["clock_scale_uncertainty"] = scale_error; out["template_scale_bias_bound_s"] = window*scale_error/2
     out["segment_diagnostics"] = prep_sync_diagnostics(anchors)
     good = [a for a in anchors if get(a,"fit_inlier",false)]
-    rec_total = sum(q["duration_s"] for q in infos)
-    vlo = fit["offset_s"]; vhi = fit["offset_s"] + fit["scale"]*rec_total
-    chapters = Any[]
-    for (i,v) in enumerate(videos)
-        overlap = min(vhi, exact[i]+v["audio_duration_s"]) - max(vlo, exact[i])
-        n = count(a->a["video_file"]==v["path"], good)
-        # A chapter too short to hold two anchor windows (window + 2x0.3 s margin each, as in
-        # prep_synchronize) is covered by ONE inlier anchor: the global affine fit is one clock,
-        # and that anchor's residual checks the chapter base (Boost chapter 2 is ~11-12 s).
-        short = Float64(v["audio_duration_s"]) < 2*(window + 0.6)
-        push!(chapters, Dict("video_file"=>v["path"],"inlier_anchors"=>n,"recorder_overlap_s"=>overlap,
-            "audio_duration_s"=>v["audio_duration_s"],
-            "coverage"=>n >= 2 ? "covered" : (n == 1 && short) ? "covered_short_single_anchor" :
-                overlap < min_overlap_s ? "no_recorder_overlap" : "uncovered"))
-    end
-    audio_ok = all(q->count(a->get(a,"audio_file","")==q["path"],good) >= 2, infos)
+    coverage = prep_coverage(infos, videos, anchors, fit["offset_s"], fit["scale"]; video_starts=exact, min_overlap_s, window_s=window)
+    chapters = [Dict("video_file"=>c["video_file"],"inlier_anchors"=>c["inlier_anchors"],"recorder_overlap_s"=>c["overlap_s"],
+        "audio_duration_s"=>c["duration_s"],"coverage"=>c["coverage"]) for c in coverage.videos]
+    out["coverage"] = Dict("recorder_files"=>coverage.recorder_files,"videos"=>coverage.videos)
+    audio_ok = all(c->c["coverage"]!="uncovered", coverage.recorder_files)
     out["chapters"] = chapters; out["minimum_inlier_anchors_per_source"] = 2
     status = fit["status"]
     status == "valid" && out["segment_diagnostics"]["coherent_segment_mismatch"] && (status = "coherent_segment_mismatch")

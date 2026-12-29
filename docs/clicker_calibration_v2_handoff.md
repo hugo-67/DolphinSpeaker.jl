@@ -91,10 +91,10 @@ turnkey system). Superseded profiles live in `calibrations/archive/` (their entr
 - **App access from another computer:** `tools/calibrate_rig_app.py --host 0.0.0.0` (one public port; review pages and
   campaign files go through it, with campaign files sandboxed; the page needs the printed `?key=` address).
   `--allow-host NAME` locks the accepted names. Plain HTTP: over the internet, use a VPN or SSH tunnel.
-- **Tests:** `test/clicker_calibration/runtests_v2.jl` (Julia, ~67.4k checks; registry tests read the committed snapshot
+- **Tests:** `julia --project=. test/runtests.jl` ([testing.md](testing.md)); `test/clicker_calibration/` (Julia, ~67.4k checks; registry tests read the committed snapshot
   `test/clicker_calibration/fixtures/registry_snapshot/` plus a generic live-registry check),
   `test/calibrate_rig/runtime/*.jl`,
-  `test/clicker_calibration/run_v2_python_tests.sh`, `tools/test_calibrate_rig*.py`, `test/calibrate_rig/`.
+  the Python tests (`test/runtests.jl python`), `tools/test_calibrate_rig*.py`, `test/calibrate_rig/`.
 
 **Clock drift study** (another session, committed): recorder–GoPro drift is +60…+67 ppm and stable per rig. A
 per-recording affine sync is within ¼ frame; the old constant delay is wrong by 1–8 frames.

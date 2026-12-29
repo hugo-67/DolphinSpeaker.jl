@@ -83,6 +83,7 @@ function _fsync_assemble(infos, videos, boundaries, sync; vidlist=[v["path"] for
         "recorder_timeline"=>_fsync_recorder_timeline(infos, boundaries),
         "inputs"=>Dict{String,Any}("videos"=>[_fsync_file_record(p) for p in vidlist],
             "recorders"=>[_fsync_file_record(p) for p in audlist],"settings"=>settings),
+        "coverage"=>get(sync,"coverage",nothing),
         "segment_diagnostics"=>get(sync,"segment_diagnostics",nothing),
         "refinement_history"=>get(sync,"refinement_history",nothing),
         "anchors"=>anchors, "coarse_anchors"=>get(sync,"coarse_anchors",nothing),

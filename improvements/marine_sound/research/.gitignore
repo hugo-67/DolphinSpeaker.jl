@@ -1,0 +1,4 @@
+# large or private: crops of recordings, features, models. The command of each folder makes them again
+artifacts/
+# notebooks with pictures, sounds and names of real recordings. Made again from the notebook of the same name without _real
+*_real.ipynb

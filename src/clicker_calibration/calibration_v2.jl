@@ -239,35 +239,23 @@ end
 # ---- per-video checks used by run_contiguous_folders_calibrated -----------------------------------------------
 
 """
-    _v2_gpmf_lens_infos(videos; python=ENV CLICKER_PYTHON or "python3") -> Vector{Union{Dict,Nothing}}
+    _v2_gpmf_lens_infos(videos) -> Vector{Union{Dict,Nothing}}
 
-Run `python -I tools/gpmf_lens_info.py VIDEO...` once (it prints one JSON line per file: VFOV, ZFOV, CASN, CAME, and
-`udta_gpmf` with EISA, ...). `python` is `_v2_default_python()`.
-Entry `i` is the parsed record of `videos[i]`, or `nothing` (with an `@warn`) when the tool is missing or fails.
+The GoPro settings of each video (`gopro_info`: VFOV, ZFOV, CASN, CAME, and `udta_gpmf` with EISA, ...), or `nothing`
+(with an `@warn`) for one that could not be read.
 """
-# CLICKER_PYTHON, else the repo uv environment (docs/python_environment.md) when it exists, else python3.
-function _v2_default_python()
-    haskey(ENV, "CLICKER_PYTHON") && return ENV["CLICKER_PYTHON"]
-    venv = abspath(joinpath(@__DIR__, "..", "..", ".venv", "bin", "python"))
-    return isfile(venv) ? venv : "python3"
-end
-
-function _v2_gpmf_lens_infos(videos::AbstractVector{<:AbstractString}; python=_v2_default_python())
-    none = Union{Dict{String,Any},Nothing}[nothing for _ in videos]
-    tool = joinpath(@__DIR__, "..", "..", "tools", "gpmf_lens_info.py")
-    isfile(tool) || (@warn "GPMF lens tool not found; lens identity unchecked" tool; return none)
-    isempty(videos) && return none
-    try
-        out = read(pipeline(`$python -I $tool $(collect(String, videos))`; stderr=devnull), String)
-        records = [JSON.parse(String(l)) for l in split(out, '\n') if startswith(strip(l), "{")]
-        length(records) == length(videos) || (@warn "GPMF lens tool returned $(length(records)) records for $(length(videos)) videos; lens identity unchecked"; return none)
-        return Union{Dict{String,Any},Nothing}[Dict{String,Any}(r) for r in records]
-    catch err
-        @warn "GPMF lens tool failed; lens identity unchecked" exception=(err, catch_backtrace())
-        return none
+function _v2_gpmf_lens_infos(videos::AbstractVector{<:AbstractString})
+    return map!(Vector{Union{Dict{String,Any},Nothing}}(nothing, length(videos)), videos) do video
+        try
+            return gopro_info(video)
+        catch err
+            err isa InterruptException && rethrow()
+            @warn "The GoPro settings in $(basename(video)) could not be read; lens identity unchecked" exception=(err, catch_backtrace())
+            return nothing
+        end
     end
 end
-_v2_gpmf_lens_info(video::AbstractString; kwargs...) = only(_v2_gpmf_lens_infos([String(video)]; kwargs...))
+_v2_gpmf_lens_info(video::AbstractString) = only(_v2_gpmf_lens_infos([String(video)]))
 
 _v2_str(x) = x === nothing ? nothing : string(x)
 
@@ -285,7 +273,7 @@ end
 
 Per-recording checks. Errors (`ErrorException`): resolution differs from the profile; for any chapter, when both
 sides are known, GPMF `VFOV` differs from `lens_mode`, `ZFOV` differs from `zfov_deg` by more than 0.01°, `EISA` differs from `eis_mode`, or `CASN`
-differs from `camera_identity.CASN`. `lens_infos` holds one parsed `gpmf_lens_info.py` record (or `nothing`) per
+differs from `camera_identity.CASN`. `lens_infos` holds one `gopro_info` record (or `nothing`) per
 chapter. Warnings (`@warn`): lens identity unknown, recording date outside `valid_from..valid_until`.
 Returns `(warnings, lens, in_validity_window)`; `lens` has the observed `lens_mode`, `zfov_deg`, `casn`
 (unique values over the chapters) and the profile's expected ones.

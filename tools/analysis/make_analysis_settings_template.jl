@@ -64,7 +64,7 @@ const RUNNER = [
     :sync_spec => (nothing, "sync settings that override the rig's sync section"),
     :allow_constant_fallback => (false, "true: use one constant delay when the sync fails"),
     :overlay_radius => (32, "dot radius in the rendered video (pixels)"),
-    :chunk_s => ("auto", "block length (s) for long WAV files; auto = 3-minute blocks; null = whole files"),
+    :chunk_s => ("auto", "block length (s); auto = a fixed rule: 180 s blocks for files longer than 225 s; null or Inf = whole files; set it in config/runner_settings.json or with --chunk-s"),
     :chunk_overlap_s => (5.0, "overlap between blocks (s)"),
     :video_lag_s => (nothing, "picture lag (s) behind the camera sound; null = from the calibration or rig"),
     :rgb_bands => (nothing, "dot colour bands for this run only; null = the global rgb_bands"),

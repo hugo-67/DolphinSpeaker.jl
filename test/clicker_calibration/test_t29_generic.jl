@@ -1,8 +1,9 @@
+# test-minutes: 3
 # T29 (review group B, reviews/plans/calibrate-rig-generic-rigs-2026-12-01.md) on synthetic data:
 #   M02 degenerate delays; the generic protocol / preregistration; the generic fit (I03 estimators + gate, I05 circle,
 #   I06 camera identity, I08 sound speed, brown_conrady M1) on a tetrahedron and on an XZ-plane triangle with a front
 #   hint; rig.json sync_tone / per_recording checks; the sync tone and per-recording sync on ffmpeg-made media.
-#   julia --project=. --startup-file=no --threads=auto test/clicker_calibration/runtests_v2.jl test_t29
+#   julia --project=. --startup-file=no --threads=auto test/clicker_calibration/test_t29_generic.jl
 using Test, Random, LinearAlgebra, Statistics, CSV, DataFrames, JSON
 include(joinpath(@__DIR__,"v2_common.jl"))
 if !isdefined(@__MODULE__,:ClickerCalibration)

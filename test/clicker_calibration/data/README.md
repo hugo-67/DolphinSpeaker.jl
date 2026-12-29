@@ -1,6 +1,6 @@
 # Data-dependent v2 checks
 
-    julia --project=. --startup-file=no --threads=auto test/clicker_calibration/data/runtests_v2_data.jl
+    julia --project=. test/runtests.jl data clicker_calibration/data
 
 A check whose inputs are absent is skipped (shown as "Broken", with the missing paths logged). Source data is
 read-only; output goes to `calibration_runs/test_v2_scratch/`.

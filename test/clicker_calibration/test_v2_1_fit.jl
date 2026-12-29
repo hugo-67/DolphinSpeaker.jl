@@ -1,3 +1,4 @@
+# test-minutes: 8
 # T20 generic fit entry fit_constrained_v2_1_session (fit_v2_1.jl) on synthetic session directories:
 #   (1) a 4-channel tetrahedral (non-planar) array with a non-GoPro pinhole camera, no IORI: R and f are recovered;
 #   (2) a 5-channel planar array with the same camera;

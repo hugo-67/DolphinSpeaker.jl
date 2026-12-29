@@ -1,3 +1,4 @@
+# test-memory: 4
 # Synthetic end-to-end test of the generic calibrated runtime (T23): run_contiguous_folders_calibrated_2_1 on a
 # NON-GoPro video + a 4-channel FLAC from a NON-PLANAR array, with a synthetic schema-2.1 profile installed in a
 # private registry. The recording holds dolphin-like click TRAINS (the main pipeline's impulse-train detector)

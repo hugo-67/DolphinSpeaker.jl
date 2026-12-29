@@ -2,14 +2,13 @@
 
     uv run marine-sound report RECORDINGS RESULTS            # writes RESULTS/report.html
 
-The page compares what the tool lists here with places of which it is known whether dugongs live there (weights/compared.json), tests how well
+The page compares what the tool lists here with places of which it is known whether dugongs live there (kept in the naming model), tests how well
 dugongs would have been heard here (selftest.py), says when people, fish or dolphins are heard, and shows the most dugong-like sounds.
 """
 import base64
 from collections import Counter
 from datetime import datetime, timedelta
 from functools import lru_cache
-from hashlib import sha256
 from html import escape
 import io
 import json
@@ -54,8 +53,7 @@ def gather(files, base, heard, names):
         crowd, remarks = find.remarks(h, default, lonely)
         dugong = lambda found: [dict(c, crowd=int((c["start"] + c["end"]) / 2 // 60) in crowd) for c in found if c["type"] in find.DUGONG]
         out.append(dict(path=p, file=str(p.relative_to(base)), when=when(p.stem), hours=float(h["seconds"]) / 3600, strict=dugong(strict), default=dugong(default), crowd=crowd, remarks=remarks,
-                        whistles=[c["start"] for c in default if c["type"] in (find.DOLPHIN, find.EITHER)],
-                        **{k: sum(c["type"] == t for c in default) for k, t in (("dolphins", find.DOLPHIN), ("either", find.EITHER))}))
+                        whistles=[c["start"] for c in default if c["type"] not in find.DUGONG], types=Counter(c["type"] for c in default), **{k: int(those([c["type"] for c in default]).sum()) for k, those in (("dolphins", find.other), ("either", find.either))}))
     return out
 
 
@@ -112,6 +110,14 @@ def shares(z, names):
     return dict(listed, unheard=unheard), noise
 
 
+def known(names):
+    """What this naming model lists at places of which it is known whether dugongs live there (gate.compared). Version 3 has it in a file of its own."""
+    if "compared" in names:
+        return json.loads(str(names["compared"]))
+    site = json.loads(COMPARED.read_text())
+    return dict(site, **{"dugong sites": {k: site[k] for k in ("June 2026", "April 2026")}, "taken for dugongs": {"Irrawaddy dolphin": 49}})
+
+
 def picture(fig, what, kind="png", **more):
     import matplotlib.pyplot as plt
     b = io.BytesIO()
@@ -155,17 +161,17 @@ def diary(rows):
     return picture(fig, "Listed sounds by day and hour"), bool(strong)
 
 
-def fainter(here, site):
-    """Share of the added calls that are listed, by loudness, here and at the dugong site."""
+def fainter(here, site, name):
+    """Share of the added calls that are listed, by loudness, here and at the dugong site with this name."""
     import matplotlib.pyplot as plt
     fig, axs = plt.subplots(1, 2, figsize=(8.8, 3.1), sharey=True)
     fig.subplots_adjust(left=0.07, right=0.985, top=0.84, bottom=0.17, wspace=0.07)
     x = np.arange(len(selftest.FAINTER))
     for ax, kind in zip(axs, ("chirp", "trill")):
-        for v, color, label in ((site[kind], GRAY, "dugong site, June 2026"), (here[kind], BLUE, "here")):
+        for v, color, label in ((site[kind], GRAY, f"dugong site, {name}"), (here[kind], BLUE, "here")):
             ax.plot(x, v, color=color, lw=2, marker="o", ms=6, mec="white", mew=1, label=label)
         ax.set_title(f"{kind}s", loc="left", fontsize=11, fontweight="bold")
-        ax.set_xticks(x, ["as loud\nas in June", *(f"{-db} dB\nfainter" for db in selftest.FAINTER[1:])], fontsize=9)
+        ax.set_xticks(x, ["as loud\nas there", *(f"{-db} dB\nfainter" for db in selftest.FAINTER[1:])], fontsize=9)
         ax.set_yticks([0, 25, 50, 75, 100], ["0%", "25%", "50%", "75%", "100%"], fontsize=9)
         ax.set_ylim(-2, 103)
         ax.grid(axis="y", color=GRID, lw=0.8)
@@ -238,7 +244,7 @@ def write(recordings, results, channel=1, ear_file=find.EAR, names_file=find.NAM
     listen = nothing_read(results / "summary.csv")
     if listen:
         find.find(recordings, results, ear_file=ear_file, names_file=names_file, channel=channel, minutes=minutes, label=label)
-    kept, names, site = lambda p: results / "heard" / p.relative_to(base).with_suffix(f".ch{channel}.npz"), N.load(names_file), json.loads(COMPARED.read_text())
+    kept, names, site = lambda p: results / "heard" / p.relative_to(base).with_suffix(f".ch{channel}.npz"), N.load(names_file), known(N.load(names_file))
     lost, files = [p for p in files if not kept(p).exists()], [p for p in files if kept(p).exists()]
     if not files:
         raise SystemExit("none of the recordings could be listened to, see the messages above" if listen else f"nothing that was heard is kept in {results}. Use marine-sound run first.")
@@ -251,14 +257,9 @@ def write(recordings, results, channel=1, ear_file=find.EAR, names_file=find.NAM
             raise SystemExit(f"{results} was made by an early version of the dugong tool. Use marine-sound run once more, then this command.")
         return h
 
-    tag, test = sha256(Path(ear_file).read_bytes() + selftest.KNOWN.read_bytes()).hexdigest()[:12], results / "selftest.npz"
-    z = dict(np.load(test)) if test.exists() else {}
-    if str(z.get("made_with")) != tag or list(z["recordings"]) != [str(p.relative_to(base)) for p in files]:
-        if not selftest.spread([float(heard(p)["seconds"]) for p in files]):
-            raise SystemExit("all recordings are shorter than a minute. That is too short for the report. The tables of marine-sound run are complete.")
-        print("adding known dugong calls to pieces of the recordings, and destroying the tones in them:")
-        z = dict(selftest.run(files, heard, ear_file, channel), made_with=tag, recordings=np.array([str(p.relative_to(base)) for p in files]))
-        np.savez_compressed(test, **z)
+    z = selftest.kept(results, files, base, heard, ear_file, channel)
+    if z is None:
+        raise SystemExit("all recordings are shorter than a minute. That is too short for the report. The tables of marine-sound run are complete.")
     listed, noise = shares(z, names)
     rows = gather(files, base, heard, names)
     page = compose(Path(recordings).resolve().name, rows, listed, noise, float(z["noise_hours"]), site, lost, channel, Path(names_file).name)
@@ -273,7 +274,9 @@ def compose(title, rows, listed, noise, noise_hours, site, lost, channel, model)
     """The page as one string, pictures included."""
     import matplotlib
     matplotlib.use("Agg")
-    none, june, april = site["places without dugongs"], site["June 2026"], site["April 2026"]
+    none, sites = site["places without dugongs"], site["dugong sites"]
+    exam = next(k for k, v in sites.items() if "listed" in v)        # whose calls are added to the recordings
+    june = sites[exam]
     highest = max(p["strict"] / p["hours"] for p in none["by_place"].values())
     hours, every, use, usable, n = sum(r["hours"] for r in rows), stretches(rows), *counted(rows)
     strong, said, left_out = sum(k >= STRONG for k in n), answer(rows, highest), len(every) - len(use)
@@ -281,6 +284,7 @@ def compose(title, rows, listed, noise, noise_hours, site, lost, channel, model)
     strict, default = (sum(len(r[k]) for r in rows) for k in ("strict", "default"))
     crowd, inside = sum(len(r["crowd"]) for r in rows), sum(c["crowd"] for r in rows for c in r["default"])
     dolphins, either = (sum(r[k] for r in rows) for k in ("dolphins", "either"))
+    kinds = sum((Counter({t: n for t, n in r["types"].items() if find.other([t])[0]}) for r in rows), Counter())
     whens = [r["when"] for r in rows]
     span = ""
     if all(whens):
@@ -303,18 +307,18 @@ def compose(title, rows, listed, noise, noise_hours, site, lost, channel, model)
     elif said in ("no", "short"):
         head = "No sign of dugongs, but the tool hears badly here." if hearing < 60 else "No sign of dugongs." if said == "no" else f"No sign of dugongs, but {usable:.0f} hours are too few to be sure."
         text = [(f"In {usable:.0f} hours not one sound is almost certainly a dugong call. " if not sum(n) else f"In {usable:.0f} hours only {plural(sum(n), 'sound looks', 'sounds look')} almost certainly like a dugong call, never three within an hour. That happens at places without dugongs, too. ")
-                + f"With as many calls as at the dugong site in June 2026 there would be about {expected:.0f} such sounds."
+                + f"With as many calls as at the dugong site in {exam} there would be about {expected:.0f} such sounds."
                 + ("" if said == "no" else f" But calls come in bursts: even there, stretches of ten hours were sometimes without a sign, stretches of {ENOUGH} hours never.")]
     else:
         head = "This deployment cannot answer whether dugongs called."
         text = ["Dolphins whistle in most recordings. Their whistles also get into the strict list, so it proves nothing there." if usable < 0.4 * hours else f"{usable:.1f} hours are too few."]
     lost_here, unheard = 100 - hearing, listed["unheard"]["all"][0]
     if said != "yes":
-        text.append(f"If the dugongs of June 2026 had called here, as loud above the background as there, the tool would have listed {hearing:.0f}% of their calls (at the dugong site itself: {there:.0f}%)."
+        text.append(f"If the dugongs of {exam} had called here, as loud above the background as there, the tool would have listed {hearing:.0f}% of their calls (at the dugong site itself: {there:.0f}%)."
                     + (" So it would have found them." if hearing >= 80 and said == "no" else " So an empty list proves little here." if hearing < 60 else "")
                     + ("" if hearing >= 85 else " Most of the others are not heard, because the background hides them." if unheard > lost_here / 2 else " It heard most of the others, but did not take them for dugongs, probably because of the people, fish or dolphins around them."))
     else:
-        text.append(f"The tool hears {'as well as' if hearing >= there - 5 else 'less well than'} at the dugong site: of calls like those of June 2026 it lists {hearing:.0f}% here, {there:.0f}% there.")
+        text.append(f"The tool hears {'as well as' if hearing >= there - 5 else 'less well than'} at the dugong site: of calls like those of {exam} it lists {hearing:.0f}% here, {there:.0f}% there.")
     if left_out and usable >= 0.4 * hours:
         text.append(f"{plural(left_out, unit)} with dolphin-like sounds {'does' if left_out == 1 else 'do'} not count for this answer, because whistles can look like dugong calls.")
 
@@ -322,11 +326,11 @@ def compose(title, rows, listed, noise, noise_hours, site, lost, channel, model)
            f"<div class=answer><p><b>{head}</b></p>" + "".join(f"<p>{t}</p>" for t in text) + "</div>"]
 
     # how many
-    out.append("<h2>How many calls</h2>" + table(["", "Here", "Places without dugongs", "Dugong site, June 2026", "Dugong site, April 2026"], [
-        ["Strict list, per hour", f"<b>{per(strict, hours)}</b>", *(per(q["strict"], q["hours"]) for q in (none, june, april))],
-        ["Default list, per hour", f"<b>{per(default, hours)}</b>", *(per(q["default"], q["hours"]) for q in (none, june, april))],
-        [f"{unit.capitalize()}s with three or more sounds of the strict list", f"<b>{strong} of {len(use):,}</b>" if use else "none counts", *(f"{q['strong']} of {q['counted']}" for q in (none, june, april))],
-        ["Hours", f"{hours:,.0f}" if hours >= 10 else f"{hours:.1f}", *(f"{q['hours']:.0f}" for q in (none, june, april))]], here=1))
+    out.append("<h2>How many calls</h2>" + table(["", "Here", "Places without dugongs", *(f"Dugong site, {k}" for k in sites)], [
+        ["Strict list, per hour", f"<b>{per(strict, hours)}</b>", *(per(q["strict"], q["hours"]) for q in (none, *sites.values()))],
+        ["Default list, per hour", f"<b>{per(default, hours)}</b>", *(per(q["default"], q["hours"]) for q in (none, *sites.values()))],
+        [f"{unit.capitalize()}s with three or more sounds of the strict list", f"<b>{strong} of {len(use):,}</b>" if use else "none counts", *(f"{q['strong']} of {q['counted']}" for q in (none, *sites.values()))],
+        ["Hours", f"{hours:,.0f}" if hours >= 10 else f"{hours:.1f}", *(f"{q['hours']:.0f}" for q in (none, *sites.values()))]], here=1))
     lo, hi = site["mistakes per hour"]
     least, most = max(0.0, default / hours - hi), max(0.0, default / hours - lo)
     out.append(f"<p>The strict list (<code>--setting clean</code>) holds almost only real calls, but misses many. The default list finds most calls, together with {lo} to {hi:.0f} mistakes per hour at the places known so far. "
@@ -340,8 +344,8 @@ def compose(title, rows, listed, noise, noise_hours, site, lost, channel, model)
                    + (" Orange frame: at least three sounds of the strict list, and hardly any dolphin." if framed else "") + "</p>")
 
     # hearing
-    out.append("<h2>Would the tool have heard dugongs here?</h2>" + fainter(listed["default"], june["listed"]["default"])
-               + f"<p>The marked calls of June 2026 were drawn again and added to {noise_hours:.1f} hours of sound spread over this deployment, as loud above the background as in June, and fainter. "
+    out.append("<h2>Would the tool have heard dugongs here?</h2>" + fainter(listed["default"], june["listed"]["default"], exam)
+               + f"<p>The marked calls of {exam} were drawn again and added to {noise_hours:.1f} hours of sound spread over this deployment, as loud above the background as there, and fainter. "
                "The lines show how many the default list holds. A call from twice as far away is about 6 dB fainter.</p>"
                + f"<p><b>Noise alone:</b> with every tone destroyed, the tool lists {'nothing' if not noise else plural(noise, 'sound')} in {noise_hours:.1f} hours of the same recordings.</p>")
 
@@ -350,7 +354,7 @@ def compose(title, rows, listed, noise, noise_hours, site, lost, channel, model)
     out.append("<h2>What else is heard</h2><ul>"
                + "<li><b>People talking or a chorus of fish:</b> " + (f"{plural(crowd, 'minute')} in {plural(sum(bool(r['crowd']) for r in rows), 'recording')}." + (f" {inside} of the {default:,} listed sounds {'is' if inside == 1 else 'are'} in these minutes, trust {'it' if inside == 1 else 'them'} less." if inside else "")
                                                                          + (" Some are at the start of the first recording: probably people putting the recorder into the water." if first else "") if crowd else "none.") + "</li>"
-               + "<li><b>Dolphins:</b> " + (f"{plural(dolphins, 'sound')} in {plural(sum(r['dolphins'] > 0 for r in rows), 'recording')}." + (" A steady machine tone can look like one." if dolphins < 50 else "") if dolphins else "none.") + "</li>"
+               + "<li><b>Dolphins:</b> " + (f"{plural(dolphins, 'sound')} in {plural(sum(r['dolphins'] > 0 for r in rows), 'recording')}." + (" " + ", ".join(f"{n:,} {'of a species that the tool cannot tell' if t == N.DOLPHIN else t + 's'}" for t, n in kinds.most_common()) + "." if set(kinds) - {N.DOLPHIN} else "") + (" A steady machine tone can look like one." if dolphins < 50 else "") if dolphins else "none.") + "</li>"
                + "<li><b>Could be a dolphin or a dugong:</b> " + (f"{plural(either, 'sound')} in {plural(sum(r['either'] > 0 for r in rows), 'recording')}. Please look at them yourself." if either else "none.") + "</li>"
                + (f"<li><b>Could not be read:</b> {', '.join(escape(p.name) for p in lost)}</li>" if lost else "") + "</ul>")
 
@@ -369,9 +373,10 @@ def compose(title, rows, listed, noise, noise_hours, site, lost, channel, model)
         out.append("<h2>The most dugong-like sounds</h2>" + sounds(chosen, channel) + "<p>Three seconds each, best first, at least a minute apart. The percentage assumes that there are dugongs.</p>"
                    + table(["", "Recording", "Time there", "Type", "Chance"], [[f"{k}.", escape(r["file"]), clock(c["start"]), c["type"], f"{c['chance']:.0f}%"] for k, (r, c) in enumerate(chosen, 1)], left=(1, 3)))
 
+    alike = [f"{v:.0f}% of the marked whistles of {k}s" for k, v in site["taken for dugongs"].items() if v >= 5]
     out.append("""<h2>What this page cannot tell</h2><ul>
 <li>Whether a sound is from a dugong. It compares with the places known so far. A sound that none of them had can look like a dugong. The pictures help.</li>
-<li>Whether it was an Irrawaddy dolphin. They whistle as low as dugongs call, and in a test half of their marked whistles were listed as dugongs. Where they live, look at the pictures before you believe a yes.</li>
+""" + (f"<li>Whether it was a dolphin that whistles as low as dugongs call. On trips that the tool had never heard, it listed {' and '.join(alike)} as dugongs. Where they live, look at the pictures before you believe a yes.</li>" if alike else "") + """
 <li>How far away dugongs can be heard. That depends on how loud the background is, and on the recorder.</li>
 <li>Whether there were dugongs that did not call.</li></ul>""")
     return f"<!DOCTYPE html><html lang=en><meta charset=utf-8><meta name=viewport content='width=device-width'><title>Dugong report: {escape(title)}</title><style>{STYLE}</style><body>{''.join(out)}</body></html>\n"

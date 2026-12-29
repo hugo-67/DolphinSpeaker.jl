@@ -1,0 +1,161 @@
+# What version 3 of the dugong tool was taught with, in the form of sources.toml. There the entries are explained.
+#
+#     uv run marine-sound train --sources trials/version3.toml
+#
+# This gives version 3 again, and it is what a new model is compared with. One kind of dolphin, and no mark of any dolphin is used.
+# In version 3 the trip of 7 July 2023 was in group 1. It moved to 4, so that every test leaves two trips with Irrawaddy dolphins to learn from.
+# June is the exam and teaches nothing. Perlis-Kedah is missing on purpose: nobody knows whether dugongs live there.
+
+drive = "/media/spin/anas2/data/marecet/Acoustics-Abel"
+without = ["sel.*"]
+
+[words]
+"leave out" = ["?", "possible", "check with"]
+ignore = ["boat", "checkpoint", "complete", "lunch"]
+chirp = ["chirp", "chrip", "chgirp"]
+trill = ["trill"]
+
+[[source]]
+name = "April 2026"
+recordings = "Hydromoth - PAM/DRC - dugong"
+files = ["D1_080426/*", "D1_120426/*"]
+species = "dugong"
+unmarked = "unknown"
+marks = "local/marks/April 2026/*.txt"
+ratings = { file = "local/ratings/april_2026.tsv" }
+lines_per_hour = [10, 28, 40]
+groups = { A = ["20260408_*", "20260415_*"], B = ["20260409_*", "20260414_*"], C = ["20260410_*", "20260413_*"], D = ["20260411_*", "20260412_*"] }
+handled = { "20260408_090547" = [0, 180], "20260412_084505" = [0, 180] }
+
+[[source]]
+name = "June 2026"
+recordings = "Hydromoth - PAM/DRC - dugong"
+files = "D1_180626/*"
+species = "dugong"
+unmarked = "unknown"
+exam = true
+marks = "local/marks/June 2026/*.txt"
+ratings = { file = "local/ratings/june_2026.tsv", marked = 0.95 }
+handled = { "20260618_080058" = [0, 600], "20260622_100000" = [1500, 3600] }
+
+[[source]]
+name = "Langkawi 2021"
+recordings = "Hydromoth - PAM/Oct 2021 - LGK"
+unmarked = "not dugong"
+group = "1"
+
+[[source]]
+name = "Langkawi 2023"
+recordings = "Hydromoth - PAM/Feb 2023 - LGK"
+unmarked = "not dugong"
+group = "3"
+
+[[source]]
+name = "Langkawi 2025"
+recordings = "Hydromoth - PAM/Hydromoth 2025-LGK"
+unmarked = "not dugong"
+group = "2"
+
+[[source]]
+name = "Datai 2024"
+recordings = "SoundTrap - PAM & towed/PAM"
+unmarked = "not dugong"
+group = "3"
+
+[[source]]
+name = "No animals 2025"
+recordings = "No animals files"
+unmarked = "not dugong"
+group = "4"
+
+[[source]]
+name = "Porpoises 2025"
+recordings = "SoundTrap - PAM & towed/Porpoise clicks"
+unmarked = "not dugong"
+group = "2"
+
+[[source]]
+name = "Humpback 2020-02-09"
+recordings = "Aquafeeler - towed/Indo-Pacific humpback dolphin/09022020"
+without = "Sc2/burst pulse selections only/*"      # cut out of another one. Version 3 was taught with it twice
+species = "dolphin"
+unmarked = "not dugong"
+group = "4"
+
+[[source]]
+name = "Humpback 2022-03-16"
+recordings = "Aquafeeler - towed/Indo-Pacific humpback dolphin/16032022"
+species = "dolphin"
+unmarked = "not dugong"
+group = "2"
+
+[[source]]
+name = "Humpback 2022-06-18"
+recordings = "Aquafeeler - towed/Indo-Pacific humpback dolphin/18062022"
+species = "dolphin"
+unmarked = "not dugong"
+group = "4"
+
+[[source]]
+name = "Humpback 2023-02-07"
+recordings = "Aquafeeler - towed/Indo-Pacific humpback dolphin/07022023"
+species = "dolphin"
+unmarked = "not dugong"
+group = "3"
+
+[[source]]
+name = "Humpback 2023-02-10"
+recordings = "Aquafeeler - towed/Indo-Pacific humpback dolphin/10022023"
+species = "dolphin"
+unmarked = "not dugong"
+group = "3"
+
+[[source]]
+name = "Humpback 2023-06-03"
+recordings = "Aquafeeler - towed/Indo-Pacific humpback dolphin/03062023"
+species = "dolphin"
+unmarked = "not dugong"
+group = "4"
+
+[[source]]
+name = "Humpback 2024-05-14"
+recordings = "SoundTrap - PAM & towed/Indo-Pacific humpback dolphins/14052024 - Sc6"
+species = "dolphin"
+unmarked = "not dugong"
+group = "3"
+
+[[source]]
+name = "Humpback 2024-05-22"
+recordings = "SoundTrap - PAM & towed/Indo-Pacific humpback dolphins/22052024 - Sc1"
+species = "dolphin"
+unmarked = "not dugong"
+group = "1"
+
+[[source]]
+name = "Humpback 2025-03-20 pinger"
+recordings = "Hydromoth - PAM/Pinger data/20032025"
+species = "dolphin"
+unmarked = "not dugong"
+group = "2"
+
+[[source]]
+name = "Irrawaddy 2023-07-07"
+recordings = "Aquafeeler - towed/Irrawaddy dolphin/07072023 - Ob1"
+species = "dolphin"
+unmarked = "not dugong"
+group = "4"
+
+[[source]]
+name = "Irrawaddy 2023-08-19"
+recordings = "Aquafeeler - towed/Irrawaddy dolphin/19082023 - Ob3"
+species = "dolphin"
+unmarked = "not dugong"
+group = "2"
+
+[[source]]
+name = "Irrawaddy 2024-05-24 pinger"
+recordings = "Hydromoth - PAM/Pinger data/24052024"
+without = "Ob3/H9/20240524_140143.WAV"      # a copy of the one in H8
+species = "dolphin"
+unmarked = "not dugong"
+group = "1"

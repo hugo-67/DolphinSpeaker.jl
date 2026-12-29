@@ -71,7 +71,7 @@ How a version of the naming step is taught and checked, all in [`20261227_progre
 | `answers.py` | the report about all 22 deployments and trips on the drive. Those without dugongs are judged by models that never heard them |
 | `copies.py` | whether a recording is a copy or a cut-out of another |
 | `own_ear.py` | whether training the hearing part on a place's own background helps. It does not |
-| `irrawaddy.py` | how marked Irrawaddy whistles are heard and named. The start of the [training command](../improvements/marine_sound/PLAN.md) |
+| `irrawaddy.py` | how marked Irrawaddy whistles are heard and named. The start of the [training command](../improvements/marine_sound/docs/PLAN.md) |
 | `rebuild.py` | makes every file that is not in git again |
 
 ## Research folders, oldest first
@@ -123,7 +123,7 @@ They still run, but find far less than the current detector.
 | `src/detector.jl:72` | `detect_impulseNtonal`. `tonal_method=:ridge` selects the November tracker |
 | `src/detector_tonal_ridge*.jl`, `src/tonal_ridge_profile.json` | the November tracker and its weights |
 | `src/run_hydromoth.jl` | script that runs the first detector over the dugong folders |
-| `test/test_hydromoth_dugong_preset.jl` | test of the settings. Not part of `runtests.jl`. The tracker has no test |
+| `test/test_hydromoth_dugong_preset.jl` | test of the settings. Run by `test/runtests.jl` ([testing.md](testing.md)). The tracker has no test |
 | [`docs/hydromoth_dugong_tonal.md`](hydromoth_dugong_tonal.md) | manual for both |
 
 ## Everything else

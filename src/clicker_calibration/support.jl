@@ -32,7 +32,12 @@ function write_json(path::AbstractString, value)
     return path
 end
 
+"""A function `(operation, message) -> Bool` that gets each failure first; `true`: it took it, nothing is written here.
+Set by src/runners.jl, which writes error.md. `nothing` (the calibration app): the error log below."""
+const FAILURE_HOOK = Ref{Any}(nothing)
+
 function log_failure(operation, exception, bt=catch_backtrace())
+    FAILURE_HOOK[] !== nothing && FAILURE_HOOK[](string(operation), sprint(showerror, exception)) && return nothing
     path = CALIBRATION_ERROR_LOG[]
     isempty(path) && (path = get(ENV, "CLICKER_ERROR_LOG", joinpath(pwd(), "docs", "error.log")))
     message = sprint(showerror, exception, bt)

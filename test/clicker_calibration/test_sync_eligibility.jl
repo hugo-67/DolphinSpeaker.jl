@@ -1,4 +1,5 @@
 using Test
+get!(ENV, "CLICKER_ERROR_LOG", joinpath(mktempdir(), "test_error.log"))
 module SyncEligibilityTest
 using CSV,DataFrames,JSON,SHA,Dates,Statistics,LinearAlgebra,Random,DSP,FFTW,WAV,Peaks
 include(joinpath(@__DIR__,"../../src/clicker_calibration/support.jl"))

@@ -353,6 +353,75 @@ function prep_sync_diagnostics(anchors)
         "interpretation"=>"diagnostic only; no medium classification or piecewise clock correction")
 end
 
+const PREP_ANCHOR_MARGIN_S=0.3    # searched before and after each anchor window
+
+"""
+How well each recorder file and each video is lined up with the other side by the anchors that fit the clock
+`video time = offset_s + scale * recorder time`. Returns `(; recorder_files, videos)`, a Dict per file with the time it
+shares with the other side (`overlap_s`; `overlap_from_s`, `overlap_to_s` on the recorder timeline), its anchors, and
+`coverage`:
+- `covered`: at least 2 anchors;
+- `covered_short_single_anchor`: 1 anchor, and the shared time has no room for two windows. One is enough: all files
+  share one clock, and the anchor confirms the place of this file on it;
+- `not_filmed` (a recorder file) or `no_recorder_overlap` (a video): less than `min_overlap_s` is shared, so nothing is asked;
+- `uncovered`: a longer time is shared, but its sound does not match.
+"""
+function prep_coverage(infos,videos,anchors,offset_s,scale; video_starts=[v["global_start_s"] for v in videos],
+    video_durations=[v["audio_duration_s"] for v in videos],min_overlap_s=8.0,window_s=6.0)
+    good=[a for a in anchors if get(a,"fit_inlier",false)]
+    recorder_time(t)=(t-offset_s)/scale
+    room_for_two=2*(window_s+2PREP_ANCHOR_MARGIN_S)
+    recorder_end=sum(q["duration_s"] for q in infos)
+    film=recorder_time(first(video_starts)),recorder_time(last(video_starts)+last(video_durations))
+    function judge(field,path,from,to,duration,nothing_shared)
+        lo,hi=max(from[1],to[1]),min(from[2],to[2]); shared=hi-lo
+        n=count(a->get(a,field,"")==path,good); tried=count(a->get(a,field,"")==path,anchors)
+        Dict{String,Any}(field=>path,"duration_s"=>duration,"overlap_s"=>max(shared,0.0),"overlap_from_s"=>lo,"overlap_to_s"=>hi,
+            "inlier_anchors"=>n,"tried_anchors"=>tried,
+            "coverage"=>n>=2 ? "covered" : n==1 && min(shared,duration)<room_for_two ? "covered_short_single_anchor" :
+                shared<min_overlap_s ? nothing_shared : "uncovered")
+    end
+    recorder_files=[judge("audio_file",q["path"],(q["start_sample"]/q["fs"],q["start_sample"]/q["fs"]+q["duration_s"]),film,
+        q["duration_s"],"not_filmed") for q in infos]
+    chapters=[judge("video_file",v["path"],recorder_time.((start,start+dur)),(0.0,recorder_end),dur,"no_recorder_overlap")
+        for (v,start,dur) in zip(videos,video_starts,video_durations)]
+    (;recorder_files,videos=chapters)
+end
+
+"""Recorder times of 3 more anchor windows for every file that is `uncovered` because fewer than 2 windows fell into the
+time it shares with the other side. Nothing for all others, so a session that works keeps its windows and its result."""
+function prep_more_starts(coverage;window_s=6.0)
+    more=Float64[]
+    for c in vcat(coverage.recorder_files,coverage.videos)
+        c["coverage"]=="uncovered" && c["tried_anchors"]<2 || continue
+        first_start=c["overlap_from_s"]+PREP_ANCHOR_MARGIN_S
+        room=max(c["overlap_to_s"]-window_s-PREP_ANCHOR_MARGIN_S-first_start,0.0)
+        append!(more,first_start .+ room .* (0.15,0.5,0.85))
+    end
+    more
+end
+
+"""Why recorder and camera could not be lined up, in words for the user (from any sync result of this package)."""
+function prep_sync_problem(sync)
+    status=string(get(sync,"prep_status",get(sync,"status","missing")))
+    status=="failed" && return string(get(sync,"error","unknown error"))
+    status=="approximate_sync_failed" && haskey(sync,"approximate") && return prep_sync_problem(sync["approximate"])     # of p2_exact_sync
+    if status in ("coarse_sync_failed","insufficient_waveform_anchors","insufficient_anchor_span")
+        tried=something(get(sync,"anchors",nothing),Any[]); isempty(tried) && (tried=something(get(sync,"coarse_anchors",nothing),Any[]))
+        return "the sound of the camera and of the recorder match in only $(count(a->get(a,"accepted",false),tried)) of $(length(tried)) places"
+    end
+    coverage=get(sync,"coverage",nothing)
+    if startswith(status,"incomplete") && coverage!==nothing
+        name(c,field)=basename(c[field]); bad(list)=[c for c in list if c["coverage"]=="uncovered"]
+        parts=vcat(["$(name(c,"audio_file")), of which $(round(Int,c["overlap_s"])) s were filmed" for c in bad(coverage["recorder_files"])],
+            ["the video $(name(c,"video_file")), although the recorder ran for $(round(Int,c["overlap_s"])) s of it" for c in bad(coverage["videos"])])
+        isempty(parts) || return "no matching sound was found for "*join(parts,"; and for ")
+    end
+    status in ("inconsistent_waveform_anchors","drift_or_residual_failed","coherent_segment_mismatch","coarse_clock_scale_failed") &&
+        return "the places where the sounds match do not fit one steady clock. A sound file or a video may be missing, damaged or in the wrong order"
+    "sync status $status"
+end
+
 function prep_synchronize(infos,videos; ffmpeg="/usr/bin/ffmpeg",sync_fs=2000,anchor_window_s=6.0,
     sync_min_score=0.08,sync_min_ambiguity=1.15,sync_residual_limit_s=0.015,kwargs...)
     # Coarse signals are decoded one source at a time. Camera PCM is never written
@@ -408,6 +477,8 @@ function prep_synchronize(infos,videos; ffmpeg="/usr/bin/ffmpeg",sync_fs=2000,an
     abs(b-1)<=0.01 || return Dict{String,Any}("status"=>"coarse_clock_scale_failed","coarse_anchors"=>coarse,"anchors"=>anchors)
     waveform_cache=Dict{Any,Any}();history=Any[];result=Dict{String,Any}();applied_scale=b
     finebp=digitalfilter(Bandpass(200,10000;fs=48000),Butterworth(3))
+    coverage=nothing
+    for pass in 1:2          # the second only when a file needs more windows
     for iteration in 1:2
         applied_scale=b;anchors=Dict{String,Any}[]
         for t in sort(unique(starts))
@@ -415,7 +486,7 @@ function prep_synchronize(infos,videos; ffmpeg="/usr/bin/ffmpeg",sync_fs=2000,an
             vid=findlast(v->v["global_start_s"]<=expected,videos)
             isnothing(vid) && continue
             v=videos[vid]; localtime=expected-v["global_start_s"]
-            margin=0.3; begin_s=localtime-margin
+            margin=PREP_ANCHOR_MARGIN_S; begin_s=localtime-margin
             begin_s>=0 && begin_s+anchor_window_s+2margin<=v["decoded_audio_duration_s"] || continue
             cached=get!(waveform_cache,(t,vid)) do
                 cam=_prep_decode_audio(v["path"],48000;ffmpeg=ffmpeg,start=begin_s,duration=anchor_window_s+2margin)
@@ -441,6 +512,12 @@ function prep_synchronize(infos,videos; ffmpeg="/usr/bin/ffmpeg",sync_fs=2000,an
         a=result["offset_s"];b=result["scale"]
         abs(b-1)<=0.01 || break
     end
+        haskey(result,"scale") || break
+        coverage=prep_coverage(infos,videos,anchors,a,b;video_durations=[v["decoded_audio_duration_s"] for v in videos],window_s=anchor_window_s)
+        more=pass==1 && abs(b-1)<=0.01 ? prep_more_starts(coverage;window_s=anchor_window_s) : Float64[]
+        isempty(more) && break
+        append!(starts,more)
+    end
     result["refinement_history"]=history
     if haskey(result,"scale")
         span=max(result["anchor_max_time_s"]-result["anchor_min_time_s"],1.0)
@@ -461,9 +538,11 @@ function prep_synchronize(infos,videos; ffmpeg="/usr/bin/ffmpeg",sync_fs=2000,an
     covered_audio=unique([q["audio_file"] for q in good]); covered_video=unique([q["video_file"] for q in good])
     result["covered_audio_files"]=covered_audio;result["covered_video_files"]=covered_video
     result["minimum_inlier_anchors_per_source"]=2
-    coverage_ok=all(q->count(a->a["audio_file"]==q["path"],good)>=2,infos) && all(v->count(a->a["video_file"]==v["path"],good)>=2,videos)
-    if result["status"]=="valid" && !coverage_ok
-        result["status"]="incomplete_source_coverage"
+    if !isnothing(coverage)
+        result["coverage"]=Dict("recorder_files"=>coverage.recorder_files,"videos"=>coverage.videos)
+        if result["status"]=="valid" && any(c->c["coverage"]=="uncovered",vcat(coverage.recorder_files,coverage.videos))
+            result["status"]="incomplete_source_coverage"
+        end
     end
     result
 end

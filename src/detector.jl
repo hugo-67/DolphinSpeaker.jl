@@ -250,17 +250,8 @@ function detect_impulseNtonal(aufname_data_fs_timestamp::Tuple, res_dir=nothing;
             res_impulsetrain, res_tonal, res_tonalsegment, res_boat,
             threshold_impulsive, dist_impulsive, click_train_check_interval, fs
             ) #,ang_impulsetrain)
-            if isfile(joinpath(res_dir, fname)) 
-                println("File already exist, replace? [y/n]")
-                s = readline()
-                if lowercase(s[1])=='y'
-                mv( joinpath("", fname), joinpath(res_dir, fname), force=true)
-                else
-                    @warn "skip saving"
-                end
-            else
-                mv( joinpath("", fname), joinpath(res_dir, fname))
-            end
+            isfile(joinpath(res_dir, fname)) && log_warning("A file of an earlier run was replaced"; file=joinpath(res_dir, fname))
+            mv( joinpath("", fname), joinpath(res_dir, fname), force=true)
         end
     end
     

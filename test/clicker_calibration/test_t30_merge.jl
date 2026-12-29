@@ -1,3 +1,4 @@
+# test-minutes: 8
 # T30c: merged multi-session fit fit_constrained_v2_1_sessions_2 (fit_multi_2.jl) on synthetic sealed sessions:
 #   (1) two sessions of one rig (tetrahedral array, generic protocol), recorded at different sound speeds, with the SAME
 #       mounting: the rotation and focal scale are recovered, held-out is reported overall and per session, blocks are

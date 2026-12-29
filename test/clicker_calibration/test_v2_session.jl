@@ -1,3 +1,4 @@
+# test-minutes: 5
 # v2 binding-free session fit (fit_constrained_v2_session) on a synthetic prepare_v2 directory.
 #   julia --project=. --startup-file=no --threads=auto test/clicker_calibration/test_v2_session.jl
 using Test, Random, LinearAlgebra, Statistics, CSV, DataFrames, JSON

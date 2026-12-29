@@ -160,7 +160,7 @@ did not film keeps its status row (`in_video=false`) but has no pixel in the dra
 folder equal to or inside the recordings folder is refused before anything is written. On D3-format media a failed
 camera-audio fit falls back to the marks or offset the person gave. Long recorder files (plain WAV) are cut
 into blocks (`chunk_s`): one click threshold for the whole file, so impulse detections match a whole-file run;
-the tonal noise level adapts per block.
+the tonal noise level adapts per block, so the tonal detections differ from a whole-file run.
 
 Pictures (`tools/calibrate_rig_spotcheck.py`): `spotcheck(res_dir, method, n=30, bins=15, out)`. Picks use only
 acoustic quality (filmed, in a click train, direction possible, GCC closure ≤ `closure_max`; then loudness, low

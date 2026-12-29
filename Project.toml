@@ -38,7 +38,6 @@ JSON = "682c06a0-de6a-54ab-a142-c8b1cf79cde6"
 LinearAlgebra = "37e2e46d-f89d-539d-b4ee-838fcccc9c8e"
 LsqFit = "2fda8390-95c7-5789-9bda-21331edee243"
 Lux = "b2108857-7c20-44ae-9111-449ecde12c47"
-LuxCUDA = "d0bbae9a-e099-4d5b-a835-1c6931763bda"
 MAT = "23992714-dd62-5051-b70f-ba57cb901cac"
 MLJ = "add582a8-e3ab-11e8-2d5e-e98b27df1bc7"
 MLJClusteringInterface = "d354fa79-ed1c-40d4-88ef-b8c7bd1568af"
@@ -89,7 +88,6 @@ GLM = "1.9.0"
 ImageFiltering = "0.7.6"
 LsqFit = "0.15.1"
 Lux = "1.25.0"
-LuxCUDA = "0.3.4"
 MLJ = "0.21.0"
 MLJClusteringInterface = "0.1.13"
 MLJMultivariateStatsInterface = "0.5.3"
@@ -108,3 +106,9 @@ StaticArrays = "1.9.15"
 Statistics = "1.11.1"
 StatsPlots = "0.15.8"
 Zygote = "0.7.10"
+
+[extras]
+Test = "8dfed614-e22c-5e08-85e1-65c5234f0b40"
+
+[targets]
+test = ["Test"]

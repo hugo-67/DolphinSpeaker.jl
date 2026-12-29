@@ -3,7 +3,7 @@
     .venv/bin/python -I tools/plot_validity_summary_2.py validity_summary.csv validity_summary.png [--title T]
 
 One panel per `kind` ("all" first). Bars: fraction of detection rows per status in each time bin; the row count
-per bin is drawn as a line on the right axis. Reads only the CSV; writes only the PNG.
+per bin is drawn as a line on the right axis. The program itself draws this plot with src/validity_plot.jl (same look). Reads only the CSV; writes only the PNG.
 """
 import argparse
 import csv

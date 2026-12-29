@@ -1,14 +1,16 @@
-"""The counting rules, as decided by Abel on 27 December 2026, what is called a dugong, a dolphin or either, when the tool writes "dolphins?", what sounds beside a line,
-and what the report about a deployment answers.    uv run tests/rules.py"""
+"""The counting rules, as decided by the owner on 27 December 2026, what is called a dugong, a dolphin or either, when the tool writes "dolphins?", what sounds beside a line,
+what the report about a deployment answers, how the training command understands sources and marks, and when a new model passes.    uv run tests/rules.py"""
 from datetime import datetime
-import json
 from pathlib import Path
+import csv
+from contextlib import redirect_stdout
+import io
 import tempfile
 
 import numpy as np
 import torch
 
-from marine_sound import around, beside, describe, find, name as N, one_call as O, report, selftest
+from marine_sound import HOME, around, beside, describe, example, export, find, gate, name as N, one_call as O, report, selftest, sources, teach
 from marine_sound.sound import FRAME, SR, instantaneous_level
 
 
@@ -39,28 +41,58 @@ RULES = [
     ("a line cut by a click is one call", [line(1, 0.5, 3000), line(1.51, 0.5, 3020)], [1, 1], 1),
     ("three pieces make one call", [line(1, 1, 3000), line(2.3, 1, 3050), line(3.5, 0.5, 3000)], [1, 1, 1], 1),
 ]
+
+
+def two_steps():
+    """The second step, taught with made-up sounds: a humpback dolphin has 0 in the first measurement, an Irrawaddy dolphin 4."""
+    rng, some = np.random.default_rng(0), lambda n, at: np.concatenate((np.full((n, 1), at), np.zeros((n, len(N.FEATURES) - 1))), 1) + rng.normal(size=(n, len(N.FEATURES)))
+    sure = [(some(150, 0), np.full(150, "humpback dolphin")), (some(150, 4), np.full(150, "Irrawaddy dolphin")), (some(60, 9), np.full(60, "minke whale")), (some(60, 2), np.full(60, "dolphin"))]
+    names, x = ["Irrawaddy dolphin", "humpback dolphin", "minke whale"], np.concatenate((some(40, 0), some(40, 4)))
+    step = teach.apart(sure, names)
+    yield "the second step tells apart only species of the same family", list(step["which"]) == names[:2]
+    yield "one species of a kind needs no second step", teach.apart(sure, names[1:]) == {}
+    # a first step of one leaf for each family, always as sure
+    leaf = dict(tree_start=np.arange(5), tree_bag=np.arange(4, dtype=np.int16), feature=np.zeros(4, np.int16), threshold=np.zeros(4), left=np.zeros(4, np.int32), right=np.zeros(4, np.int32), leaf=np.ones(4, bool), value=np.log([0.2, 0.3, 0.4, 0.1]), base=np.zeros(4), classes=4)
+    first = dict(leaf, families=np.array(["neither", "dugong", "dolphin", "whale"]), species=np.array(["neither", "dugong", *names]))
+    p = N.chances(dict(first, **step), x)
+    yield "it changes nothing about dugongs or other families", np.allclose(p[:, [0, 1, 4]], [0.2, 0.3, 0.1]) and np.allclose(p[:, 2] + p[:, 3], 0.4)
+    yield "it names the species", (p[:40, 3] > p[:40, 2]).mean() > 0.9 and (p[40:, 2] > p[40:, 3]).mean() > 0.9
+
+
 TONES = [("a level hum at 3 kHz", 3000, 3060, 0.5, True), ("a slowly drifting hum at 7.7 kHz", 7600, 7850, 3.0, True), ("a trill", 2600, 3300, 1.5, False),
          ("a short level chirp", 3000, 3090, 0.1, False), ("a gently rising call at 7.7 kHz", 7600, 7850, 0.4, False)]
 
 CUT = -2.1                                                            # listed from a chance of 11%
-# chances of: neither, dugong, dolphin
-WHO = [("clearly a dugong", (0.10, 0.85, 0.05), "DUGONG"), ("a faint sound that is a dugong if anything", (0.85, 0.13, 0.02), "DUGONG"), ("clearly a dolphin", (0.02, 0.03, 0.95), "DOLPHIN"),
-       ("a dolphin only three times as likely as a dugong", (0.10, 0.22, 0.68), "EITHER"), ("a dugong only a little more likely than a dolphin", (0.10, 0.50, 0.40), "EITHER"),
-       ("most likely neither, a dolphin if anything", (0.86, 0.02, 0.12), "OTHER"), ("either of the two, but most likely neither", (0.70, 0.13, 0.17), "OTHER"), ("surely one of the two, but which", (0.05, 0.45, 0.50), "EITHER"), ("a snap", (0.97, 0.02, 0.01), "OTHER")]
+ONE, TWO = ("neither", "dugong", "dolphin"), ("neither", "dugong", "Irrawaddy dolphin", "humpback dolphin")
+MORE = (*TWO, "minke whale")
+# what each model knows, its chances for them, what the sound is taken for
+WHO = [("clearly a dugong", ONE, (0.10, 0.85, 0.05), "dugong"), ("a faint sound that is a dugong if anything", ONE, (0.85, 0.13, 0.02), "dugong"), ("clearly a dolphin", ONE, (0.02, 0.03, 0.95), "dolphin"),
+       ("a dolphin only three times as likely as a dugong", ONE, (0.10, 0.22, 0.68), "dolphin or dugong?"), ("a dugong only a little more likely than a dolphin", ONE, (0.10, 0.50, 0.40), "dolphin or dugong?"),
+       ("most likely neither, a dolphin if anything", ONE, (0.86, 0.02, 0.12), "neither"), ("either of the two, but most likely neither", ONE, (0.70, 0.13, 0.17), "neither"),
+       ("surely one of the two, but which", ONE, (0.05, 0.45, 0.50), "dolphin or dugong?"), ("a snap", ONE, (0.97, 0.02, 0.01), "neither"),
+       ("clearly a humpback dolphin", TWO, (0.02, 0.03, 0.05, 0.90), "humpback dolphin"), ("a dolphin, but which", TWO, (0.02, 0.03, 0.35, 0.60), "dolphin"),
+       ("one of two dolphins or a dugong", TWO, (0.10, 0.30, 0.30, 0.30), "dolphin or dugong?"), ("a dugong, although two dolphins are possible", TWO, (0.20, 0.60, 0.10, 0.10), "dugong"),
+       ("a whale among two dolphins", MORE, (0.02, 0.02, 0.03, 0.03, 0.90), "minke whale"), ("a dolphin, but which, or a whale", MORE, (0.05, 0.02, 0.35, 0.40, 0.18), "dolphin")]
 TWICE = lambda pitch, pause=0.4: [line(1, 0.6, pitch), line(1.6 + pause, 0.6, pitch)]
-# lines, what each is taken for, whether they look like trills, the types listed
+# lines, what each is taken for, whether they look like trills, the types listed. DOUBT: "dolphin or dugong?"
 NAMED = [("a chirp whose harmonic looks like a dolphin is one chirp", [line(1, 0.12, arch()), line(1, 0.12, arch(2))], "DUGONG DOLPHIN", 0, ["chirp"]),
          ("a chirp next to a whistle at another pitch: both are listed", [line(1, 0.12, arch()), line(1, 0.4, wander(3))], "DUGONG DOLPHIN", 0, ["chirp", "dolphin"]),
-         ("a whistle with a doubtful harmonic is doubtful", [line(1, 0.4, wander(2)), line(1, 0.4, wander(4))], "DOLPHIN EITHER", 0, ["dolphin or dugong?"]),
+         ("a whistle with a doubtful harmonic is doubtful", [line(1, 0.4, wander(2)), line(1, 0.4, wander(4))], "DOLPHIN DOUBT", 0, ["dolphin or dugong?"]),
          ("a trill goes on after a pause", TWICE(lambda u: 3000 * 2 ** (0.2 * np.sin(np.pi * u))), "DUGONG DUGONG", 1, ["trill"]), ("two whistles with the same pause stay two", TWICE(9000), "DOLPHIN DOLPHIN", 1, ["dolphin", "dolphin"]),
-         ("a level hum is no dugong", [line(1, 1.5, 3000)], "DUGONG", 1, []), ("nor a doubtful sound", [line(1, 1.5, 3000)], "EITHER", 1, []), ("but dolphins whistle at one pitch", [line(1, 1.5, 9000)], "DOLPHIN", 1, ["dolphin"]),
-         ("what is neither is not listed", [line(1, 0.12, arch())], "OTHER", 0, [])]
+         ("a level hum is no dugong", [line(1, 1.5, 3000)], "DUGONG", 1, []), ("nor a doubtful sound", [line(1, 1.5, 3000)], "DOUBT", 1, []), ("but dolphins whistle at one pitch", [line(1, 1.5, 9000)], "DOLPHIN", 1, ["dolphin"]),
+         ("what is neither is not listed", [line(1, 0.12, arch())], "NEITHER", 0, []),
+         ("a whistle whose harmonic looks like another species is one of the two", [line(1, 0.4, wander(2)), line(1, 0.4, wander(4))], "HUMPBACK IRRAWADDY", 0, ["dolphin"]),
+         ("two lines that look like a humpback dolphin are one", [line(1, 0.4, wander(2)), line(1, 0.4, wander(4))], "HUMPBACK HUMPBACK", 0, ["humpback dolphin"]),
+         ("a chirp next to a whistle of a humpback dolphin", [line(1, 0.12, arch()), line(1, 0.4, wander(3))], "DUGONG HUMPBACK", 0, ["chirp", "humpback dolphin"])]
+KIND = dict(DUGONG="dugong", DOLPHIN="dolphin", DOUBT="dolphin or dugong?", NEITHER="neither", HUMPBACK="humpback dolphin", IRRAWADDY="Irrawaddy dolphin")
 
 
 def named(lines, kind, trill, sure=0.95):
-    n = len(lines)
+    n, kind = len(lines), [KIND[k] for k in kind.split()]
+    species = TWO if any(k in TWO[2:] for k in kind) else ONE
+    p = np.array([[sure if s == k else (1 - sure) / (len(species) - 1) for s in species] for k in kind])
     h = dict(start=np.array([(f[0] - 0.5) * FRAME for f, _ in lines]), end=np.array([(f[-1] + 0.5) * FRAME for f, _ in lines]), low=np.array([y.min() for _, y in lines]), high=np.array([y.max() for _, y in lines]))
-    return sorted(c["type"] for c in find.calls(h, lines, np.array([getattr(N, k) for k in kind.split()]), np.zeros(n), np.full(n, bool(trill)), np.full(n, sure)))
+    return sorted(c["type"] for c in find.calls(h, lines, np.array(kind), np.zeros(n), np.full(n, bool(trill)), p, species))
 
 
 def heard(*groups):
@@ -117,6 +149,78 @@ ANSWERS = [("ten busy recordings among 99", recordings((10, 20, 0, 0), (89, 0, 0
            ("recordings of five minutes, three busy hours", recordings((3, 1, 0, 0), (9, 0, 0, 0), (3, 1, 0, 0), (9, 0, 0, 0), (3, 1, 0, 0), (250, 0, 0, 0), hours=1 / 12), "yes"), ("recordings of five minutes, a sound now and then", recordings(*[(1, 1, 0, 0), (59, 0, 0, 0)] * 5, hours=1 / 12), "no"),
            # among many hours a few are busy by chance
            ("two months with 20 busy hours", recordings((20, 5, 0, 0), (1380, 0, 0, 0)), "perhaps"), ("two months with 100 busy hours", recordings((100, 5, 0, 0), (1300, 0, 0, 0)), "yes")]
+# text in a mark, the animal of the source, what it means
+TEXTS = [("Faint Chirp", "dugong", "chirp"), ("Trill with two harmonics", "dugong", "trill"), ("Trill shaped like a chirp", "dugong", "chirp"), ("Faint Chirp?", "dugong", "leave out"), ("Possible Whistle", "dugong", "leave out"),
+         ("Harmonics", "dugong", "leave out"), ("Boat", "dugong", "ignore"), ("", "dugong", "ignore"), ("Whistle with three harmonics", "dugong", "dolphin"), ("Upsweep. Harmonics 2", "humpback dolphin", "humpback dolphin"),
+         ("W constant  Har 1", "Irrawaddy dolphin", "Irrawaddy dolphin"), ("BP. Bark", "Irrawaddy dolphin", "leave out"), ("whistle - downsweep", "", "dolphin"), ("irrawaddy dolphin", "Irrawaddy dolphin", "Irrawaddy dolphin"),
+         ("dolphin", "Irrawaddy dolphin", "Irrawaddy dolphin"), ("dolphin or dugong?", "Irrawaddy dolphin", "leave out"), ("Chirp", "humpback dolphin", "leave out")]
+SITE = """[[source]]
+name = "site"
+recordings = "a"
+species = "dugong"
+unmarked = "unknown"
+group = "1"
+lines_per_hour = [1, 2, 3]
+"""
+PLACE = """[[source]]
+name = "place"
+recordings = "b"
+unmarked = "not dugong"
+group = "1"
+"""
+TRIP = PLACE.replace("place", "trip").replace("unmarked", 'species = "minke whale"\nunmarked')
+# what is wrong with a sources file, and a part of what the command says about it
+SOURCES = [("a site, a place and a trip", SITE + PLACE + TRIP, None), ("no dugong site", PLACE + TRIP, "there has to be a source"), ("no quiet place", SITE + TRIP, "there has to be a place without dugongs"),
+           ("no numbers for the settings", SITE.replace("lines_per_hour = [1, 2, 3]", "") + PLACE, "lines_per_hour"), ("numbers for the settings twice", SITE + SITE.replace("site", "site 2") + PLACE, "lines_per_hour"), ("a place where nobody knows whether dugongs live", SITE + TRIP.replace("not dugong", "unknown"), "must not be in this file"),
+           ("nothing said about sounds without a mark", SITE + TRIP.replace('unmarked = "not dugong"', ""), "say in `unmarked`"), ("two sources with one name", SITE + SITE, "a name of its own"), ("a spelling mistake", SITE + TRIP.replace("group", "groop"), "unknown entry groop"),
+           ("a trip without a group", SITE + TRIP.replace('group = "1"', ""), "group is missing"), ("no recordings", SITE + TRIP.replace('recordings = "b"', ""), "recordings is missing"), ("a number for a name", SITE + TRIP.replace('"trip"', "7"), "a name of its own"),
+           ("marks that only say dugong", "[words]\ndugong = [\"dugong\"]\n" + SITE + PLACE + TRIP, "either chirp or trill"), ("text that is no TOML", "[[source]", "cannot be read")]
+# in use, new, which is better, how much one sound changes the check, by how much it changes by chance, does the new model pass?
+CHANGES = [("the same", 90, 90, "more", 1, 0.5, True), ("a little fewer calls found", 90, 88, "more", 1, 0.5, True), ("many fewer", 90, 85, "more", 1, 0.5, False), ("many more", 90, 99, "more", 1, 0.5, True),
+           ("many more mistakes", 50, 70, "less", 0.1, 2, False), ("many fewer mistakes", 50, 20, "less", 0.1, 2, True), ("one sound where there was none by chance", 0, 1, "less", 1, 0, True), ("five sounds there", 0, 5, "less", 1, 0, False)]
+
+
+def refused(text):
+    """What the training command says about this sources file, or None if it takes it."""
+    with tempfile.TemporaryDirectory() as d:
+        (Path(d) / "s.toml").write_text(text)
+        try:
+            sources.read(Path(d) / "s.toml")
+        except SystemExit as e:
+            return str(e)
+
+
+# what is measured, (pitch over time in kHz, pieces of it that were heard), and what has to come out. A step of the trace is 5.33 ms
+SHAPES = [("an arch", lambda t: 3 + 1.2 * np.sin(np.pi * t / t[-1]), 0.15, dict(bends=1, highest_at=(0.4, 0.6), start_hz=(2950, 3200), highest_hz=(4100, 4210))),
+          ("a sweep of 20 kHz per second up", lambda t: 3 + 20 * t, 0.1, dict(bends=0, steepest_rise_khz_s=(18, 22), steepest_fall_khz_s=(0, 1), highest_at=(0.95, 1))),
+          ("a level tone that jumps by one row", lambda t: 3 + 0.047 * (np.arange(len(t)) // 7 % 2), 0.5, dict(bends=0)),
+          ("a trill of four waves", lambda t: 3 + 0.3 * np.sin(8 * np.pi * t / t[-1]), 1.0, dict(bends=8, middle_hz=(2950, 3050))),
+          ("a call of two steps", lambda t: 3 + 0 * t, 0.011, dict(bends=0, length_s=(0.009, 0.012)))]
+
+
+def exported():
+    """Drawn calls, the whole way: (what is right, is it?)"""
+    out = []
+    with tempfile.TemporaryDirectory() as d, redirect_stdout(io.StringIO()):
+        d = Path(d)
+        truth = example.write(d / "drawn.wav")
+        read = lambda name: list(csv.DictReader((d / "out" / name).open()))
+        for setting in ("clean", "balanced"):
+            find.find(d / "drawn.wav", d / "out", setting)
+            export.write(d / "out")
+            listed, shapes, traces = read("calls.csv"), read("shapes.csv"), read("traces.csv")
+            out.append((f"export finds the setting {setting} by itself, one shape for each of {len(listed)} calls", [(r["start_s"], r["type"]) for r in listed] == [(r["start_s"], r["type"]) for r in shapes]))
+        inside = all(float(c["start_s"]) - 0.006 <= float(r["time_s"]) <= float(c["end_s"]) + 0.006 for r in traces for c in [listed[int(r["call"]) - 1]])
+        out.append(("every point of a trace is in its call", inside and {int(r["call"]) for r in traces} == set(range(1, len(listed) + 1))))
+        out.append(("the measured lengths are those that were drawn, up to 70 ms more", sum(any(abs(float(r["start_s"]) - a) < 0.06 and -0.01 < float(r["length_s"]) - (b - a) < 0.07 for r in shapes) for a, b, _ in truth) >= 0.9 * len(truth)))
+        try:
+            export.write(d / "out", names_file=HOME / "weights" / "names_v3.npz")
+            stopped = False
+        except SystemExit:
+            stopped = True
+        out.append(("another model than that of the run is refused", stopped))
+    return out
+
 
 if __name__ == "__main__":
     bad = 0
@@ -128,10 +232,17 @@ if __name__ == "__main__":
         got = bool(O.flat(np.array([low]), np.array([high]), np.array([0.0]), np.array([seconds]))[0])
         bad += got != want
         print("ok  " if got == want else "BAD ", what, "is left out" if got else "is kept")
-    for what, p, want in WHO:
-        got = N.who(np.array([p]), CUT)[0]
-        bad += got != getattr(N, want)
-        print("ok  " if got == getattr(N, want) else "BAD ", f"{what}: {want.lower()}")
+    for what, species, p, want in WHO:
+        got = N.who(np.array([p]), CUT, species)[0]
+        bad += got != want
+        print("ok  " if got == want else "BAD ", f"{what}: {got}")
+    for species, want in ((ONE, ["dolphins", "dolphin_or_dugong"]), (TWO, ["dolphins", "Irrawaddy_dolphins", "humpback_dolphins", "dolphin_or_dugong"])):
+        got = list(find.others(species))
+        bad += got != want
+        print("ok  " if got == want else "BAD ", "columns of summary.csv:", ", ".join(got))
+    for text, got in two_steps():
+        bad += not got
+        print("ok  " if got else "BAD ", text)
     for what, lines, kind, trill, want in NAMED:
         got = named(lines, kind, trill)
         bad += got != want
@@ -167,7 +278,7 @@ if __name__ == "__main__":
         got = report.answer(rows, 0.26)
         bad += got != want
         print("ok  " if got == want else "BAD ", f"dugongs? {what}: {got}")
-    rows, site = [dict(r, path=None, file="a.wav", when=None, default=[], remarks=[], dolphins=0, either=0) for r in recordings((39, 0, 0, 0))], json.loads(report.COMPARED.read_text())
+    rows, site = [dict(r, path=None, file="a.wav", when=None, default=[], remarks=[], types={}, dolphins=0, either=0) for r in recordings((39, 0, 0, 0))], report.known({})
     for listed, want in ((95.0, "No sign of dugongs."), (40.0, "No sign of dugongs, but the tool hears badly here.")):
         page = report.compose("test", rows, {k: dict.fromkeys(("chirp", "trill", "all"), [listed] * 5) for k in ("strict", "default", "unheard")}, 0, 2.0, site, [], 1, "names.npz")
         bad += f"<b>{want}</b>" not in page
@@ -196,4 +307,32 @@ if __name__ == "__main__":
     fine = len(minute) == 120 and all(a == 0 and n == 60 for _, a, n in minute)
     bad += not fine
     print("ok  " if fine else "BAD ", f"files of a minute give {len(minute)} pieces, as much sound as 24 of five minutes")
+    words = sources.read(HOME / "sources.toml")[1]
+    for text, species, want in TEXTS:
+        got = sources.understood(text, words, species, [*N.KINDS, *{species} - {""}, N.DOLPHIN])
+        bad += got != want
+        print("ok  " if got == want else "BAD ", f"a mark with {text!r}" + (f", {species}: " if species else ": ") + got)
+    for what, text, want in SOURCES:
+        got = refused(text)
+        fine = got is None if want is None else got is not None and want in got
+        bad += not fine
+        print("ok  " if fine else "BAD ", f"sources with {what}: {'taken' if got is None else 'refused'}")
+    for what, old, new, better, unit, spread, want in CHANGES:
+        got = gate.compare({"x": (new, better, unit, "")}, {"x": (old, better, unit, "")}, {"x": spread}, ())[0]["passed"]
+        bad += got != want
+        print("ok  " if got == want else "BAD ", f"{what}, {old} and {new}: {'passes' if got else 'does not pass'}")
+    mixed = "marked minke whale whistles listed as another dolphin, %"
+    for known, share, want in (((), 3.0, True), ((), 8.0, False), (("minke whale",), 3.0, False)):
+        got = gate.compare({mixed: (share, "less", 0.1, "")}, {mixed: (0.0, "less", 0.1, "")}, {}, known)[0]["passed"]
+        bad += got != want
+        print("ok  " if got == want else "BAD ", f"{share:.0f}% of a species {'that is known already' if known else 'that is new'} get another name: {'passes' if got else 'does not pass'}")
+    for what, pitch, seconds, want in SHAPES:
+        t = np.arange(round(seconds / FRAME)) * FRAME
+        got = export.shape([(np.arange(len(t)), 1000 * pitch(t))], np.zeros(len(N.FEATURES)))
+        fine = all(w[0] <= float(got[k]) <= w[1] if isinstance(w, tuple) else got[k] == w for k, w in want.items())
+        bad += not fine
+        print("ok  " if fine else "BAD ", f"the shape of {what}: {got['bends']} bends, {got['start_hz']} to {got['end_hz']} Hz, up to {got['highest_hz']}")
+    for what, fine in exported():
+        bad += not fine
+        print("ok  " if fine else "BAD ", what)
     raise SystemExit(f"{bad} rules broken" if bad else 0)

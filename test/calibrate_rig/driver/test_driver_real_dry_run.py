@@ -1,3 +1,4 @@
+# test-group: data
 """Data-dependent dry run of the calibrate_rig driver (T15): discovery + S0 only, read-only.
 
 Uses the real A/B folders $CALF_ROOT/upload/clicker_20261125 and $CALF_ROOT/upload/checkerboard_20261127

@@ -1,6 +1,9 @@
-# Everything private or large lives in local/: marks, what was heard, sources files that name recordings, models on trial, results.
+# Everything private or large lives in local/: marks, ratings, what was heard, models on trial, results.
 /local/
 .venv/
 __pycache__/
 *.wav
 *.flac
+# the model card is private: it names places and recordings, and holds sounds. trials/model_card*.py make its figures again
+/docs/MODEL_CARD*.md
+/docs/model_card/

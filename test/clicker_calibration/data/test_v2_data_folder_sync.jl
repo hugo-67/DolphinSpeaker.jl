@@ -1,3 +1,4 @@
+# test-group: data
 # DATA CHECK, HEAVY (about 13 min; decodes the audio of three chapters): fit_folder_sync_affine on the
 # 2026-02-09 clicker recording of rig A against the stored v1 synchronization, then the runner's chapter mapping.
 # Runs only with CLICKER_DATA_HEAVY=1. From smoke t5_real_A.jl and the real-data part of t4_smoke_include.jl.

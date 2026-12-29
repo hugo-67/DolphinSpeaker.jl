@@ -1,0 +1,25 @@
+[project]
+name = "vit-trial"
+version = "0.1.0"
+description = "Would a vision transformer do much better than our own model?"
+requires-python = "==3.12.*"
+dependencies = [
+    "marine-sound",                      # the tool itself, with its own exact versions of torch, numpy and so on
+    "transformers==5.23.0",              # DINOv3
+]
+
+[tool.uv]
+python-preference = "only-managed"
+package = false
+default-groups = ["notebook"]
+
+[tool.uv.sources]
+marine-sound = { path = "../..", editable = true }
+
+[dependency-groups]
+notebook = [
+    "ipykernel>=7.4.0",
+    "nbconvert>=7.18.0",
+    "nbformat>=5.11.1",
+    "pandas>=3.1.2",
+]

@@ -1,3 +1,4 @@
+# test-group: data
 # T25: the runtime's video timestamps from container packets (no decode) equal the decoded frames' timestamps.
 # Data-dependent (real GoPro clips under $CALF_ROOT/upload/checkerboard_20261127); skips when they are absent.
 #   julia --project=. --startup-file=no --threads=auto test/calibrate_rig/runtime/test_packet_pts.jl
@@ -6,7 +7,8 @@ include(joinpath(@__DIR__, "..", "..", "..", "src", "clicker_calibration", "Clic
 using .ClickerCalibration
 const CC = ClickerCalibration
 
-const CALF = get(ENV, "CALF_ROOT", "/media/spin/anas2/data/calf")
+include(joinpath(@__DIR__, "..", "..", "helpers.jl"))
+const CALF = calf_root()
 const CLIPS = [joinpath(CALF, "upload", "checkerboard_20261127", "A", m, f) for (m, f) in (("Off", "GH012101.MP4"), ("Boost", "GH012087.MP4"))]
 
 @testset "packet PTS == decoded frame PTS (real GoPro clips)" begin

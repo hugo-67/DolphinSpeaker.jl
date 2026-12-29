@@ -371,7 +371,7 @@ end
 Run `run_contiguous_folders_2` (the dolphin detectors, exact-time frames, drift-aware sync, NaN-safe overlay CSV
 and video) on `folder` for ANY rig, with a schema-2.1 (or lifted 2.0) profile active through the new
 `ClickerCalibration21` methods. `rig` is a rig.json path or Dict. With `calibration_path=:auto` the profile is
-chosen by `select_profile_v2_1` from the rig id, the first chapter's camera identity (tools/media_identity.py:
+chosen by `select_profile_v2_1` from the rig id, the first chapter's camera identity (`identify_media`:
 GPMF when present, else container metadata), `setting_id` (else the registry entry's setting match) and the
 recording date; a refusal is written to calibration_used.json (status "refused", plain message) and rethrown.
 Every chapter must have the profile's resolution; the recorder must have the profile's sample rate and channel map.
@@ -422,7 +422,7 @@ function _run_contiguous_folders_calibrated_2_1(folder, rigsrc, res_dir, c_m_s, 
     record["n_videos"] = length(vidlist); record["n_audio"] = length(audlist)
 
     # camera identity of every chapter (GPMF when present, else container metadata)
-    idents = _clicker_call(:_pg_tool, _clicker_call(:_pg_media_tool), "identify", "--rig", rig_path, vidlist...; operation="media identity $(basename(folder))")
+    idents = _clicker_call(:identify_media, vidlist; rig=rig_path)
     _rs21_named!(idents, rig)                       # T29/I06: canonical camera key with the rig's camera name
     ident = idents[1]; record["camera_identity"] = ident["camera_identity"]
     keys_ = unique([r["camera_key"] for r in idents])

@@ -1,6 +1,7 @@
 # Configuration
 
 - `skip_recordings.txt`: folder and file names the recording runner leaves out (tap tests, earlier results). Used by default; edit it freely. See `docs/session_runner.md`.
+- `runner_settings.json`: settings the recording runner reads: `chunk_s`, the block length for long sound files. See `docs/session_runner.md`.
 - `analysis_settings.template.json`: the analysis settings, described below.
 
 # Analysis settings (template)

@@ -179,7 +179,7 @@ approximate value kept for old scripts. For a `.mat` recording `recorder_file` i
 | `status` | `ok`, `outside_image`, or why there is no pixel: `outside_image_circle`, `invalid_distortion`, `impossible_tdoa`, `behind_camera`, ... |
 | `train_id`, `train_size` | detector's click group (simple rule; for real trains use `clicktrains/`) |
 | `closure_ok`, `closure_samples` | do the three hydrophone delays agree? `false` = less reliable direction |
-| `snr_db`, `level_db` | loudness over the background, and absolute |
+| `snr_db`, `level_db` | loudness over the background, and absolute. The background is that of the 3-minute block, so `snr_db` can jump by several dB at a block border; `level_db` cannot |
 | `uncertainty_px` | estimated direction uncertainty in pixels |
 
 Clicks come first, then whistles; the rows are **not** sorted by time. Quality columns are empty for whistles.
@@ -199,8 +199,9 @@ Tab-separated `start, end, label`, without a header. Clicks have start = end.
 | File | Time axis |
 |---|---|
 | `combined_impulse__audacity.txt`, `combined_tonal__audacity.txt`, `combined_impulsetrain__audacity.txt` | joined recorder time |
-| the same with `__audacity_video.txt` | joined video time, filmed parts only |
-| the same with `__audacity_rendered.txt` (`--render`) | time in the rendered video |
+| `<recorder file>__blocks_impulse.txt`, `__blocks_tonal.txt`, `__blocks_impulse_train-only.txt` | time in **that recorder file**. `blocks`: worked through in 3-minute blocks to save memory, and merged again |
+| the `combined_` files with `__audacity_video.txt` | joined video time, filmed parts only |
+| the `combined_` files with `__audacity_rendered.txt` (`--render`) | time in the rendered video |
 | `clicktrains/clicktrains__audacity.txt`, `clicktrains/impulses_relabeled__audacity.txt` (`--click-trains`) | joined recorder time |
 | `clicktrains/<file>__clicktrains__raven.txt`, ... | time in that recorder file, for Raven |
 
@@ -212,7 +213,7 @@ Tab-separated `start, end, label`, without a header. Clicks have start = end.
 - `detection_pixels.csv`, `detection_pixels_valid.csv`, `detection_pixels_status.csv`: method 1 only, older format.
 - `validity_summary.csv`: share of usable directions per 10 s.
 - `combined__..._overlaid.mkv_DYnormalized-audio.mp4` (`--render`): one finished video with dots and recorder sound, already in sync.
-- `error.log` (next to the device folders): technical errors.
+- `error.md`, `warning.md` (next to the device folders, only when there is something to say): what is missing and why, and what is worth a look ([session_runner.md](session_runner.md)).
 
 ## 7. Building the viewer
 
@@ -260,10 +261,16 @@ also with the clicker (thumb against click). Negative = the picture shows a mome
 
 | Message or sign | Meaning | What to do |
 |---|---|---|
-| `insufficient_anchors` (A, B) | the camera sound could not be matched to the recorder | check that the camera has sound, and that the recorder files are from this session and this rig, not copied from the other one |
+| `Sound and video could not be lined up: ...` in `error.md` (A, B; status `insufficient_anchors` in `sync_affine.json`) | the reason follows: too few matching places, a filmed file without a match, or no steady clock | check that the camera has sound, and that the recorder files are from this session and this rig, not copied from the other one |
+| `... was not filmed` in `warning.md` | the recorder ran longer than the camera (or the other way round) | nothing: the rest is lined up as usual |
 | `start sync burst was not found` (old device) | the tone is missing on one side | nothing if the camera did not record it; otherwise mark a clap ([calibrate_rig_sync.md](calibrate_rig_sync.md)) |
-| `not lined up with ...` in `file_errors` | one old-device recording was left out | the others are fine |
+| `not lined up with ...` in `file_errors` | one old-device recording has no sync | the others are fine; its clicks and tones are in `no_sync/` |
 | old-device video and sound do not belong together | file names without a date and time are paired in order | give correct names to **copies**, never rename the originals |
+
+When nothing can be lined up, the clicks and tones are still saved, without the video, in `<device>/no_sync/`
+([session_runner.md](session_runner.md)). Rule for A and B (`prep_coverage` in `src/clicker_calibration/prepare.jl`): every
+sound file and every video needs 2 matching places. One is enough when the filmed part is too short for two (under 13.2 s), and none is needed
+when less than 8 s was filmed.
 
 ## 10. Code map
 

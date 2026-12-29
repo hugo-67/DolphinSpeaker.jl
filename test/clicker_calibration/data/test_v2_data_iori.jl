@@ -1,3 +1,4 @@
+# test-group: data
 # DATA CHECK (no fitting): event-time IORI coverage for the 2026-02-09 clicker events of A and B, with an
 # independent check of the interpolation against the raw orientation CSV. From smoke t3_iori_coverage.jl.
 # Needs under calibration_runs/: clicker_20260209/{20261030_v2_fit/A, 20261030_v2/B},

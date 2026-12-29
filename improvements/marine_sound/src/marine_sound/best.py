@@ -7,7 +7,8 @@ import numpy as np
 from scipy.signal import butter, resample_poly, sosfiltfilt
 import soundfile as sf
 
-from .find import COLUMNS, DUGONG, EITHER
+from .find import COLUMNS, DUGONG
+from .name import OR_DUGONG
 from .sound import SR
 
 MOST, PER_RECORDING = 59, 6
@@ -33,7 +34,7 @@ def listed(results):
     if not (results / "calls.csv").exists():
         sys.exit(f"there is no calls.csv in {results}. Use marine-sound run first.")
     with (results / "calls.csv").open() as f:
-        return sorted((r for r in csv.DictReader(f) if r["type"] in (*DUGONG, EITHER)), key=lambda r: -float(r["score"]))
+        return sorted((r for r in csv.DictReader(f) if r["type"] in DUGONG or r["type"].endswith(OR_DUGONG)), key=lambda r: -float(r["score"]))
 
 
 def write(recordings, results, channel=1, without=(), label="Label"):

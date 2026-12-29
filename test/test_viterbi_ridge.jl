@@ -5,12 +5,13 @@ using Plots
 using Statistics
 using Test
 include("../src/audio.jl")
+include("helpers.jl")
 
 const FS = 8000
 const DURATION = 1.5
 const NFFT = 512
 const HOP = 128
-const SAMPLE_AUDIO_FILE = "/media/spin/anas2/data/marecet/sample/7003.240514151859_465s.flac"
+const SAMPLE_AUDIO_FILE = joinpath(data_root(), "marecet", "sample", "7003.240514151859_465s.flac")
 
 """Return the most likely ridge (one bin per frame) via a thread-safe Viterbi sweep."""
 function viterbi_ridge(S::AbstractMatrix{<:Real}; lambda_smooth::Real = 10.0)
@@ -408,12 +409,26 @@ function main_audio_file_ridge(aufilename::AbstractString = SAMPLE_AUDIO_FILE;
     return p
 end
 
-if abspath(PROGRAM_FILE) == @__FILE__
-    # create both full spectrogram+overlay and track-only variations for quick inspection
-    main(false)
-    main(true)
-    main_viterbi_ridge_signal(false)
-    main_viterbi_ridge_signal(true)
-    main_audio_file_ridge(SAMPLE_AUDIO_FILE, num_tracks=4, track_only=false)
-    main_audio_file_ridge(SAMPLE_AUDIO_FILE, num_tracks=4, track_only=true)
+# The figures (full spectrogram with overlay, and tracks only) go to a temporary folder,
+# or to $DOLPHIN_TEST_OUTPUT to look at them.
+@testset "viterbi ridge" begin
+    out = get(ENV, "DOLPHIN_TEST_OUTPUT", "") == "" ? mktempdir() : ENV["DOLPHIN_TEST_OUTPUT"]
+    mkpath(joinpath(out, "results"))
+    cd(out) do
+        @testset "simulated signals" begin
+            main(false)
+            main(true)
+            main_viterbi_ridge_signal(false)
+            main_viterbi_ridge_signal(true)
+        end
+        @testset "recording" begin
+            if have_data(SAMPLE_AUDIO_FILE)
+                main_audio_file_ridge(SAMPLE_AUDIO_FILE, num_tracks=4, track_only=false)
+                main_audio_file_ridge(SAMPLE_AUDIO_FILE, num_tracks=4, track_only=true)
+                @test isfile(joinpath("results", "viterbi_ridge_audio.png"))
+            else
+                @test_skip "sample recording absent"
+            end
+        end
+    end
 end

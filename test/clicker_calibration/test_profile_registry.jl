@@ -187,8 +187,8 @@ L=RegistryRunnerTest
 L._ensure_clicker_module()
 LC=L.ClickerCalibration
 const_info=Ref{Any}(nothing)
-# stub of the GPMF tool call, in the bridge's own copy of the module
-Core.eval(LC,:(_v2_gpmf_lens_infos(videos::AbstractVector{<:AbstractString}; python="")=
+# stands in for reading the GoPro settings, in the bridge's own copy of the module
+Core.eval(LC,:(_v2_gpmf_lens_infos(videos::AbstractVector{<:AbstractString})=
     Union{Dict{String,Any},Nothing}[$const_info[] for _ in videos]))
 info(;eis="HS Boost",z=zfov["HS Boost"],serial=casn["A"],eise=eis=="N/A" ? "N" : "Y")=
     Dict{String,Any}("VFOV"=>"S","ZFOV"=>z,"CASN"=>serial,"udta_gpmf"=>Dict("EISA"=>[eis],"EISE"=>[eise]))

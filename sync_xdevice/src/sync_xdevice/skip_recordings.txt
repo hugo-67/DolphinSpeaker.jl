@@ -1,0 +1,25 @@
+# Folders and files that the recording runner leaves out (src/runners.jl, src/recording_folders.jl).
+#
+# One name pattern per line; edit freely, or give another file with --skip-list=<file>.
+#   *           matches anything
+#   upper/lower case, spaces, "_" and "-" are ignored: "*taptest*" matches "UW Tap_test" and "UWtaptest"
+#   a pattern is compared with one folder or file name, never with a whole path
+#   the names above the input folder are not checked, so a skipped folder can still be run by naming it directly
+#   lines that start with # are comments
+
+# tap tests (UW_taptest, UW taptest, UWtaptest, UW_tapest, Tap_test, UW_test, ...)
+*taptest*
+*tapest*
+uwtest*
+
+# other tests of the equipment
+*clicktest*
+*tapwiretest*
+*overlaytest*
+*calibration*
+
+# earlier results and annotations, not recordings
+annotation*
+analysis*
+result*
+*overlaid*

@@ -1,5 +1,9 @@
 # T30e: M1 focal bounds of an Off-mode prior whose edge pixel lies just outside the image circle (B, 2026-12-01 boards).
 using Test
+include(joinpath(@__DIR__, "..", "helpers.jl"))
+if !isdefined(@__MODULE__, :ClickerCalibration)
+    include(joinpath(@__DIR__, "..", "..", "src", "clicker_calibration", "ClickerCalibration.jl"))
+end
 const CF = ClickerCalibration
 
 @testset "focal bounds with an image circle that clips the frame edge" begin
@@ -25,8 +29,9 @@ const CF = ClickerCalibration
     @test CF._cf_focal_bounds_2(wide, W, H, S.hfov_bounds) == CF._cf_focal_bounds(wide, W, H, S.hfov_bounds)
     @test CF._cf_fov_deg_2(wide, W, H) == CF._cf_fov_deg(wide, W, H)
     # the real B Off prior (when the data disk is mounted): finite bounds around the board focal
-    path = "/media/spin/anas2/data/calf/upload/results/calibrate_rig_dev/t30_clicker/campaign/intrinsics/gopro_d3_B__off__15324bfaea/gopro_d3_B/off/intrinsics.json"
-    if isfile(path)
+    path = joinpath(calf_root(), "upload", "results", "calibrate_rig_dev", "t30_clicker", "campaign", "intrinsics",
+        "gopro_d3_B__off__15324bfaea", "gopro_d3_B", "off", "intrinsics.json")
+    if have_data(path)
         prior = CF._cf_lens_prior_from_intrinsics(path; width=W, height=H)
         @test all(isapprox.(CF._cf_focal_bounds(prior, W, H, S.hfov_bounds), 4.0; atol=1e-9))
         lo, hi = CF._cf_focal_bounds_2(prior, W, H, S.hfov_bounds)

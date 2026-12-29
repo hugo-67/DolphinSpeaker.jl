@@ -160,6 +160,9 @@ and the existing projection code, keep working for D3-shaped 2.1 profiles). The 
  "container": {"make": "...", "model": "...", "serial": "...", "width": 2704, "height": 1520,
                "fps": 59.94, "codec": "hevc"} | null}
 ```
+- Two programs write this record, with the same values: `identify_media` (`src/clicker_calibration/camera_identity.jl`, used
+  when a recording is processed) and `tools/media_identity.py` (used by the calibration app).
+  `test/calibrate_rig/prepare/test_camera_identity.jl` compares them; change both together.
 - `source = "gpmf"` when GPMF was read; `gpmf` filled, `container` also filled (always available from ffprobe).
 - `source = "container"` when only container tags exist.
 - `source = "user"` when neither gives a serial; then `name` is the only identity.
@@ -569,7 +572,7 @@ leave-block-out fallback), and a lens coverage from `report.json` must list all 
   `no_direction`.
 - `write_valid_detection_pixels_2(csv, reasons; out_path, status_path, imsize, kinds)` writes the same valid CSV as
   T6, and a status CSV `row,frame,status,projection_status[,kind]`.
-- `validity_summary_2(status_csv; fps, bin_s=10)` writes `validity_summary.csv` + `.png` (time bins × status, per kind).
+- `validity_summary_2(status_csv; fps, bin_s=10)` writes `validity_summary.csv` + `.png` (time bins × status, per kind; drawn by `src/validity_plot.jl`).
 - Runner wiring (for T23, or a `run_contiguous_folders_2` copy):
   1. Keep the delays next to the angles.
   2. Call `pixel_status_reasons_2(active_calibration, tdoas; fs)` right after `tdoa2dir` for every detection type.

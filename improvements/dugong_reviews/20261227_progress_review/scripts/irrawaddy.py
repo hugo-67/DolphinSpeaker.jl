@@ -1,4 +1,4 @@
-"""How well are marked Irrawaddy whistles heard, and what are they taken for? The start of the training command, see improvements/marine_sound/PLAN.md.
+"""How well are marked Irrawaddy whistles heard, and what are they taken for? The start of the training command, see improvements/marine_sound/docs/PLAN.md.
 
     python scripts/irrawaddy.py          # seconds, reads what more_places.py heard and the Raven tables beside the two recordings
 

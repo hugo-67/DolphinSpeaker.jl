@@ -13,7 +13,7 @@ import soundfile as sf
 import torch
 
 from . import beside, calls, computer, decode, describe, ear, near
-from .sound import HOP, SR, instantaneous_level
+from .sound import BINS, HOP, SR, instantaneous_level
 
 STEP = ear.CHUNK / SR                                                # pieces of long files start on the network's own grid
 MARGIN = 2 * STEP                                                    # shared by neighbouring pieces, about 20 s
@@ -99,7 +99,7 @@ def voices(net, front, w, batch=4):
 
 def card_need(samples, batch):
     """GB of graphics memory for a sound of this length: whitening it, or hearing `batch` pieces of 10 s of it at a time."""
-    return 0.3 + max(16 * samples / 2 ** 30, 10 * samples / 2 ** 30 + 0.75 * batch)
+    return 0.3 + max(16 * samples / 2 ** 30, (4.4 + 5 * BINS / HOP) * samples / 2 ** 30 + 0.75 * batch * BINS / 288)
 
 
 def card_room():

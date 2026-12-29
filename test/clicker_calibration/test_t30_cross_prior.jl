@@ -1,5 +1,8 @@
 # T30b: the cross-check between two rigs finds a camera clock offset larger than 2 s (2026-12-03: 2.19 s).
 using Test, CSV, DataFrames, JSON, Random
+if !isdefined(@__MODULE__, :ClickerCalibration)
+    include(joinpath(@__DIR__, "..", "..", "src", "clicker_calibration", "ClickerCalibration.jl"))
+end
 const CC = ClickerCalibration
 
 function t30_cross_dir(dir, creation, times)

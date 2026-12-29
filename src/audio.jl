@@ -7,6 +7,7 @@ using SignalAnalysis, SignalAnalysis.Units
 using FFMPEG
 # require package MAT for reading .mat file
 using MAT
+isdefined(@__MODULE__, :attempt) || include("problem_log.jl")
 include("utils.jl")
 include("media_info.jl")
 include("config.jl")
@@ -71,9 +72,7 @@ function readAudio(aufname; fname2timestamp_func=DEFAULT_fname2timestamp_func,
             try
                 timestamp = fname2timestamp_func(aufname)
             catch err
-                @warn "No timestamp in metadata"
-                @warn "Cant convert filename to timestamp"
-                @warn err
+                @info "No timestamp in the metadata or the file name of $(basename(aufname))"
             end
         end
     elseif ".mat" == filetype
@@ -116,8 +115,7 @@ function readAudio(aufname; fname2timestamp_func=DEFAULT_fname2timestamp_func,
         try
             timestamp = fname2timestamp_func(aufname)
         catch err
-            @warn "Cant convert filename to timestamp"
-            @warn err
+            @info "No timestamp in the file name of $(basename(aufname))"
         end
     end
     # retry with ffmpeg if it's empty
@@ -476,15 +474,7 @@ function mat2flac(filepath; Fs=500_000, outfilepath=filepath, normalization_fact
     
     comments = JSON.json(Dict("correction"=>correction)) |> string
     if size(data_new,2) < 9
-        if isfile(outfilepath)
-            println("File($outfilepath) already exists. Overwrite? (y/n): ")
-            s = readline()
-            if lowercase(s) != "y"
-                @warn "not overwriting. Skipping file......"
-                return
-            end
-            @warn "Overwriting file: $outfilepath"
-        end
+        isfile(outfilepath) && log_warning("A file of an earlier run was replaced"; file=outfilepath)
 
         outfilepath_temp = joinpath(tempdir(), basename(outfilepath * "_temp.flac"))
         @debug size(data_new), fs

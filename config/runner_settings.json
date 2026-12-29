@@ -1,0 +1,5 @@
+{
+  "_about": "Settings of the recording runner (src/runners.jl). A command-line option wins over this file. Names with _ in front are comments.",
+  "_chunk_s": "Long sound files are worked through in blocks to save memory. \"auto\" is a fixed rule, it looks at neither memory nor content: files longer than 225 s (3 min 45 s) in blocks of 180 s (3 min). A number: blocks of that many seconds (more than 10), for files longer than 1.25 x that. \"Inf\": no blocks, whole files (about 1.35 GB per minute of GoPro sound, 3 GB per minute of the old device's).",
+  "chunk_s": "auto"
+}

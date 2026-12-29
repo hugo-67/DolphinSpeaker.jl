@@ -42,17 +42,21 @@ end
     # original script coordinator, dsp.jl, or any import-time legacy workflow.
     root=normpath(joinpath(@__DIR__,"..",".."))
     original_path=joinpath(root,"calibration_runs","clicker_20260209","20261030_v1","source_snapshot","src","localization.jl")
-    @test sha256_file(original_path)==_srv_spec()["original_source_sha256"]
-    original=read(original_path,String)
-    start=Base.first(findfirst("using FFTW, LinearAlgebra, Statistics",original))
-    stop=Base.first(findfirst("# unclamped direction cosines",original))-1
-    Base.include_string(FrozenOriginalSRP,original[start:stop],original_path*"#gcc_srp_only")
-    reference,quality=Base.invokelatest(FrozenOriginalSRP.get_tdoa_srp,ray.snippet,[301];window=-300:700,
-        ref_channel=3,fs=ray.fs,rx_vect=permutedims(clicker_geometry()),c=1540.0,
-        band=[1000.0,0.98ray.fs/2],interp=8,grid_deg=1.0,refine=10,taper=0.0,return_quality=true)
-    @test estimate.tdoas_samples≈vec(reference) atol=1e-10
-    @test estimate.uv≈vec(quality.uv) atol=1e-12
-    @test estimate.score≈only(quality.srp) atol=1e-12
+    if isfile(original_path)      # calibration_runs/ is not in git
+        @test sha256_file(original_path)==_srv_spec()["original_source_sha256"]
+        original=read(original_path,String)
+        start=Base.first(findfirst("using FFTW, LinearAlgebra, Statistics",original))
+        stop=Base.first(findfirst("# unclamped direction cosines",original))-1
+        Base.include_string(FrozenOriginalSRP,original[start:stop],original_path*"#gcc_srp_only")
+        reference,quality=Base.invokelatest(FrozenOriginalSRP.get_tdoa_srp,ray.snippet,[301];window=-300:700,
+            ref_channel=3,fs=ray.fs,rx_vect=permutedims(clicker_geometry()),c=1540.0,
+            band=[1000.0,0.98ray.fs/2],interp=8,grid_deg=1.0,refine=10,taper=0.0,return_quality=true)
+        @test estimate.tdoas_samples≈vec(reference) atol=1e-10
+        @test estimate.uv≈vec(quality.uv) atol=1e-12
+        @test estimate.score≈only(quality.srp) atol=1e-12
+    else
+        @test_skip isfile(original_path)
+    end
     @info "Native fractional physical SRP" true_delays=ray.delays estimated_delays=estimate.tdoas_samples max_delay_error_samples=maximum(abs.(estimate.tdoas_samples-ray.delays)) score=estimate.score
     @test !review_srp_phat(zeros(1001,3);fs=ray.fs,plan=plan).valid
     @test review_srp_phat(zeros(1001,3);fs=ray.fs,plan=plan).status=="silent_channel"

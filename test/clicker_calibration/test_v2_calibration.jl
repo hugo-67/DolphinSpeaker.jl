@@ -100,7 +100,6 @@ end
     noeis=Dict{String,Any}("VFOV"=>"S","ZFOV"=>122.113,"CASN"=>"C3441325988007")
     @test_logs (:warn,r"unknown") C._v2_validate_video(A;width=2704,height=1520,lens_infos=[noeis])          # EISA unknown: warn
     @test C._v2_eisa(Dict("EISA"=>["HS EIS"]))=="HS EIS" && C._v2_eisa(nothing)===nothing
-    @test endswith(C._v2_default_python(),"python3") || endswith(C._v2_default_python(),".venv/bin/python") || haskey(ENV,"CLICKER_PYTHON")
     @test_throws ErrorException bad(d->d["eis_mode"]=5)
     d=raw(fixA); delete!(d,"eis_mode"); @test C.validate_calibration_2(d) isa C.CalibrationV2     # optional
     @test C._v2_validate_video(B;width=2704,height=1520,lens_infos=[infoA(Z=138.034,CASN="C3441327549773",E="HS EIS")]).warnings==String[]

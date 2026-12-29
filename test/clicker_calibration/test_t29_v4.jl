@@ -1,7 +1,8 @@
+# test-minutes: 3
 # T29 v4 (calibration_runs/lead_notes/t29_v4.txt) on synthetic data: sync bursts timed with a matched filter (port of
 # scripts/flac_video_sync_drift.py), the picture lag in preparation's frame mapping, the generic-4 protocol, the lag
 # estimate from the training blocks, the profile's timing block and the two acceptance criteria.
-#   julia --project=. --startup-file=no --threads=auto test/clicker_calibration/runtests_v2.jl test_t29_v4
+#   julia --project=. --startup-file=no --threads=auto test/clicker_calibration/test_t29_v4.jl
 using Test, Random, LinearAlgebra, Statistics, CSV, DataFrames, JSON
 include(joinpath(@__DIR__,"v2_common.jl"))
 if !isdefined(@__MODULE__,:ClickerCalibration)

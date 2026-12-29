@@ -1,0 +1,198 @@
+# What the tool is taught with: one [[source]] for each place or trip. After a change:
+#
+#     uv run marine-sound train
+#
+# That listens to what is new, teaches a model, tests it on places, trips and dates that it never heard, and stores it if it is as good as the one in use.
+#
+# A NEW PLACE OR TRIP. Copy these lines to the end of the file, without the # in front, and fill them in:
+#
+#     [[source]]
+#     name = "Irrawaddy 2027-01-15"                   any name. What is heard is kept in local/training/NAME, so the recordings are needed only once
+#     recordings = "Irrawaddy/15012027"               the folder with the .wav and .flac files. If it does not start with /, it begins at `drive` below
+#     species = "Irrawaddy dolphin"                   the animal that was followed. Leave the line out if nobody followed one. A new species is just a new name.
+#                                                     Names that end with the same word are a family: a dolphin that could be either is listed as "dolphin"
+#     unmarked = "not dugong"                         what a sound without a mark may be. "unknown" only where dugongs live and are marked.
+#                                                     A place where nobody knows whether dugongs live must not be in this file: Perlis-Kedah is missing on purpose
+#     marks = "local/marks/Irrawaddy 2027-01-15/*"    Raven tables. Their column may be Label, Types of sound, Notes or Note. Leave the line out if nothing is marked
+#     group = "5"                                     trips and recorders of the same days get the same group. The tests leave out one group at a time, so every
+#                                                     species needs marks in at least two groups
+#
+# RARELY NEEDED:
+#
+#     files, without       only these files, or not these: ["D1_080426/*"]. What stands in `without` below is never taken from any source
+#     column               the name of another column of the Raven tables
+#     channel              another channel than the first
+#     groups               instead of `group`, if one source has several: the files of each group
+#     handled              seconds in which people handled the recorder. What is heard then teaches nothing
+#     ratings              heard sounds that somebody has judged, for the chance in percent. marked: only sounds without a mark were judged, and the others count as this
+#     exam                 true: teaches nothing, only tests
+#     lines_per_hour       how many heard lines per hour the settings clean, balanced and complete list here. This sets the cuts, so it stays where it is
+
+drive = "/media/spin/anas2/data/marecet/Acoustics-Abel"
+without = ["sel.*"]
+
+# What the texts in the marks mean. The first line with a part that is in the text counts, capital letters do not matter. A text that fits nowhere is left out,
+# too. The command prints how it understood each text.
+[words]
+"leave out" = ["?", "possible", "check with", "bp", "burst"]              # a sound, but not a clear one of these. It teaches nothing
+ignore = ["boat", "checkpoint", "complete", "lunch"]                     # no mark of a sound
+chirp = ["chirp", "chrip", "chgirp"]
+trill = ["trill"]
+dolphin = ["whistle", "sweep", "sweeep", "upswep", "concave", "cocnave", "cooncave", "convex", "sine", "const"]      # a whistle of the dolphin that was followed
+
+[[source]]
+name = "April 2026"
+recordings = "Hydromoth - PAM/DRC - dugong"
+files = ["D1_080426/*", "D1_120426/*"]
+species = "dugong"
+unmarked = "unknown"
+marks = "local/marks/April 2026/*.txt"
+ratings = { file = "local/ratings/april_2026.tsv" }
+lines_per_hour = [10, 28, 40]
+groups = { A = ["20260408_*", "20260415_*"], B = ["20260409_*", "20260414_*"], C = ["20260410_*", "20260413_*"], D = ["20260411_*", "20260412_*"] }
+handled = { "20260408_090547" = [0, 180], "20260412_084505" = [0, 180] }
+
+[[source]]
+name = "June 2026"
+recordings = "Hydromoth - PAM/DRC - dugong"
+files = "D1_180626/*"
+species = "dugong"
+unmarked = "unknown"
+exam = true
+marks = "local/marks/June 2026/*.txt"
+ratings = { file = "local/ratings/june_2026.tsv", marked = 0.95 }
+handled = { "20260618_080058" = [0, 600], "20260622_100000" = [1500, 3600] }
+
+[[source]]
+name = "Langkawi 2021"
+recordings = "Hydromoth - PAM/Oct 2021 - LGK"
+unmarked = "not dugong"
+group = "1"
+
+[[source]]
+name = "Langkawi 2023"
+recordings = "Hydromoth - PAM/Feb 2023 - LGK"
+unmarked = "not dugong"
+group = "3"
+
+[[source]]
+name = "Langkawi 2025"
+recordings = "Hydromoth - PAM/Hydromoth 2025-LGK"
+unmarked = "not dugong"
+group = "2"
+
+[[source]]
+name = "Datai 2024"
+recordings = "SoundTrap - PAM & towed/PAM"
+unmarked = "not dugong"
+group = "3"
+
+[[source]]
+name = "No animals 2025"
+recordings = "No animals files"
+unmarked = "not dugong"
+group = "4"
+
+[[source]]
+name = "Porpoises 2025"
+recordings = "SoundTrap - PAM & towed/Porpoise clicks"
+unmarked = "not dugong"
+marks = "local/marks/Porpoises 2025/*.txt"
+group = "2"
+
+[[source]]
+name = "Humpback 2020-02-09"
+recordings = "Aquafeeler - towed/Indo-Pacific humpback dolphin/09022020"
+without = "Sc2/burst pulse selections only/*"      # cut out of another one
+species = "humpback dolphin"
+unmarked = "not dugong"
+group = "4"
+
+[[source]]
+name = "Humpback 2022-03-16"
+recordings = "Aquafeeler - towed/Indo-Pacific humpback dolphin/16032022"
+species = "humpback dolphin"
+unmarked = "not dugong"
+marks = "local/marks/Humpback 2022-03-16/*.txt"
+group = "2"
+
+[[source]]
+name = "Humpback 2022-06-18"
+recordings = "Aquafeeler - towed/Indo-Pacific humpback dolphin/18062022"
+species = "humpback dolphin"
+unmarked = "not dugong"
+marks = "local/marks/Humpback 2022-06-18/*.txt"
+group = "4"
+
+[[source]]
+name = "Humpback 2023-02-07"
+recordings = "Aquafeeler - towed/Indo-Pacific humpback dolphin/07022023"
+species = "humpback dolphin"
+unmarked = "not dugong"
+marks = "local/marks/Humpback 2023-02-07/*.txt"
+group = "3"
+
+[[source]]
+name = "Humpback 2023-02-10"
+recordings = "Aquafeeler - towed/Indo-Pacific humpback dolphin/10022023"
+species = "humpback dolphin"
+unmarked = "not dugong"
+marks = "local/marks/Humpback 2023-02-10/*.txt"
+group = "3"
+
+[[source]]
+name = "Humpback 2023-06-03"
+recordings = "Aquafeeler - towed/Indo-Pacific humpback dolphin/03062023"
+species = "humpback dolphin"
+unmarked = "not dugong"
+marks = "local/marks/Humpback 2023-06-03/*.txt"
+group = "4"
+
+[[source]]
+name = "Humpback 2024-05-14"
+recordings = "SoundTrap - PAM & towed/Indo-Pacific humpback dolphins/14052024 - Sc6"
+species = "humpback dolphin"
+unmarked = "not dugong"
+marks = "local/marks/Humpback 2024-05-14/*.txt"
+group = "3"
+
+[[source]]
+name = "Humpback 2024-05-22"
+recordings = "SoundTrap - PAM & towed/Indo-Pacific humpback dolphins/22052024 - Sc1"
+species = "humpback dolphin"
+unmarked = "not dugong"
+marks = "local/marks/Humpback 2024-05-22/*.txt"
+group = "1"
+
+[[source]]
+name = "Humpback 2025-03-20 pinger"
+recordings = "Hydromoth - PAM/Pinger data/20032025"
+species = "humpback dolphin"
+unmarked = "not dugong"
+marks = "local/marks/Humpback 2025-03-20 pinger/*.txt"
+group = "2"
+
+[[source]]
+name = "Irrawaddy 2023-07-07"
+recordings = "Aquafeeler - towed/Irrawaddy dolphin/07072023 - Ob1"
+species = "Irrawaddy dolphin"
+unmarked = "not dugong"
+marks = "local/marks/Irrawaddy 2023-07-07/*.txt"
+group = "4"
+
+[[source]]
+name = "Irrawaddy 2023-08-19"
+recordings = "Aquafeeler - towed/Irrawaddy dolphin/19082023 - Ob3"
+species = "Irrawaddy dolphin"
+unmarked = "not dugong"
+marks = "local/marks/Irrawaddy 2023-08-19/*.txt"
+group = "2"
+
+[[source]]
+name = "Irrawaddy 2024-05-24 pinger"
+recordings = "Hydromoth - PAM/Pinger data/24052024"
+without = "Ob3/H9/20240524_140143.WAV"      # a copy of the one in H8
+species = "Irrawaddy dolphin"
+unmarked = "not dugong"
+marks = "local/marks/Irrawaddy 2024-05-24 pinger/*.txt"
+group = "1"

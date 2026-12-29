@@ -145,7 +145,7 @@ end
     chapter_setting_mismatches_2_1(rig, profile, idents) -> Vector{String}
 
 T28/I07: plain reasons why the chapters of one recording cannot all use `profile`. Every chapter (`idents` =
-media_identity records) must be in the profile's camera setting (the rig's `camera.settings` entry of the profile's
+`identify_media` records) must be in the profile's camera setting (the rig's `camera.settings` entry of the profile's
 `setting_id`, when it has a `match`), and all chapters must agree on the GoPro setting keys (EISA, ZFOV, VFOV).
 Empty when they do.
 """

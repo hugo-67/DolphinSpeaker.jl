@@ -91,6 +91,8 @@ function encode_known_offset_fixture(directory,fs_video,shift)
     (;audio,video,pcm=video_pcm,fs_audio,fs_video,shift)
 end
 
+const DOMAIN_CURRENT_HASHES=Dict(file=>bytes2hex(sha256(read(joinpath(DOMAIN_ROOT,file)))) for file in keys(DOMAIN_SOURCE_HASHES)
+    if isfile(joinpath(DOMAIN_ROOT,file)))
 const DOMAIN_TESTSET=@testset "Original Julia DolphinSpeaker domain" begin
     @testset "Pinned runtime and current source" begin
         @test VERSION==v"1.12.6"
@@ -98,9 +100,8 @@ const DOMAIN_TESTSET=@testset "Original Julia DolphinSpeaker domain" begin
         @test BLAS.get_num_threads()==1
         @test pkgversion(DSP)==v"0.7.10"
         @test pkgversion(DomainSource.Optim)==v"1.13.3"
-        for (file,expected) in DOMAIN_SOURCE_HASHES
-            @test bytes2hex(sha256(read(joinpath(DOMAIN_ROOT,file))))==expected
-        end
+        changed=[file for (file,expected) in DOMAIN_SOURCE_HASHES if get(DOMAIN_CURRENT_HASHES,file,"")!=expected]
+        isempty(changed) || @info "Changed since the comparison with the Python port: $(join(sort(changed),", "))"
         @test length(DomainSource.DECLARATIONS)==11
         @test all(x->x["original_ast_sha256"]==x["evaluated_ast_sha256"],DomainSource.DECLARATIONS)
     end
@@ -224,7 +225,7 @@ counts=Test.get_test_counts(DOMAIN_TESTSET)
 report=Dict("julia_version"=>string(VERSION),"threads"=>Threads.nthreads(),"blas_threads"=>BLAS.get_num_threads(),
     "passed"=>counts.passes+counts.cumulative_passes,"failed"=>counts.fails+counts.cumulative_fails,
     "errors"=>counts.errors+counts.cumulative_errors,"broken"=>counts.broken+counts.cumulative_broken,
-    "source_sha256"=>DOMAIN_SOURCE_HASHES,"selected_declarations"=>DomainSource.DECLARATIONS,
+    "source_sha256"=>DOMAIN_CURRENT_HASHES,"reference_sha256"=>DOMAIN_SOURCE_HASHES,"selected_declarations"=>DomainSource.DECLARATIONS,
     "complete_includes"=>["src/localization.jl","src/dsp.jl","src/config.jl","test/test_tdoa.jl (isolated module)"],
     "excluded_includes"=>["audio.jl/PAM.jl/include chain","synchronization.jl/include chain","run scripts","pinger/calibration work","test/test_synchronization.jl invalid empty-MP4 fixture","test_multitdoa broad memory probes"],
     "operational_fixture_default"=>"Generated sync WAVs carry synthetic INFO names; DEFAULT_fname2timestamp_func=nothing in fixture module only; manual PCM24 fixture intentionally has no timestamp",

@@ -1,12 +1,13 @@
+# test-group: excluded
+# Never worked: it calls a function the package does not export, with an empty video file. See test/README.md.
 using Test
 using DolphinSpeaker  # Assuming the module is DolphinSpeaker
 
-using Temp
 using WAV  # Assuming WAV.jl is available for audio generation
 
 # Generate dummy files on the fly
-test_video_file = mktemp() * ".mp4"
-test_audio_file = mktemp() * ".wav"
+test_video_file = tempname() * ".mp4"
+test_audio_file = tempname() * ".wav"
 
 # Create a simple dummy audio file (1 second, 440 Hz tone)
 fs = 44100

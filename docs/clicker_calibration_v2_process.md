@@ -102,16 +102,15 @@ tools honour `$CALF_ROOT`.
 Run both after any change to the v2 code. Both use synthetic data and committed fixtures only.
 
 ```sh
-julia --project=. --startup-file=no --threads=auto test/clicker_calibration/runtests_v2.jl   # about 3.5-4.5 min
-test/clicker_calibration/run_v2_python_tests.sh                                             # about 30 s
+julia --project=. test/runtests.jl clicker_calibration     # Julia and Python
+julia --project=. test/runtests.jl test_v2_fit test_v2_session   # only the files with these names
 ```
 
-They need `uv sync` (`.venv`) and ffmpeg. The Julia suite also runs the v1 preset test, to show v1 is
-unchanged. Names after `runtests_v2.jl` (e.g. `fit session`) run only the matching files.
+They need `uv sync` (`.venv`) and ffmpeg. See [testing.md](testing.md).
 
-Data-dependent checks are separate: `test/clicker_calibration/data/runtests_v2_data.jl`. They need the frozen
-preregistrations, A's checkerboard intrinsics, the 2026-02-09 sessions and orientation CSVs under
-`calibration_runs/`; a check whose inputs are absent is skipped. The real folder sync also needs the
+Data-dependent checks are separate: `julia --project=. test/runtests.jl data clicker_calibration/data`. They
+need the frozen preregistrations, A's checkerboard intrinsics, the 2026-02-09 sessions and orientation CSVs
+under `calibration_runs/`; a check whose inputs are absent is skipped. The real folder sync also needs the
 2026-02-09 recording under `$CALF_ROOT` and `CLICKER_DATA_HEAVY=1` (about 13 min). Exact paths are in
 `test/clicker_calibration/data/README.md`.
 

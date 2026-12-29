@@ -118,7 +118,7 @@ Run `run_contiguous_folders_2` (exact-time frames, drift-aware sync, NaN-safe ov
 `select_profile_v2` from the first chapter's GPMF lens info (EISA, ZFOV, CASN) and the recording date; no or
 several matches is an error, and the registry entry, reason and warnings go into `calibration_used.json`
 (key `profile_selection`). A path uses that profile. Before any heavy work it refuses a video whose resolution or GPMF lens mode
-disagrees with the profile (`python -I tools/gpmf_lens_info.py`, python = `CLICKER_PYTHON`, else the repo `.venv`, else `python3`: VFOV, ZFOV within 0.01°, EISA, CASN of every chapter; unavailable → `@warn`) and warns outside the profile's
+disagrees with the profile (`gopro_info`: VFOV, ZFOV within 0.01°, EISA, CASN of every chapter; unavailable → `@warn`) and warns outside the profile's
 validity window. It asserts the calibration is active before and after the run and writes
 `calibration_used.json` into the results folder (`res_dir/<folder name>`). Returns what
 `run_contiguous_folders_2` returns with `flag_return=true`; remaining `kwargs` go to it.
@@ -140,7 +140,7 @@ function _run_contiguous_folders_calibrated(folder,device,res_dir,c_m_s,requeste
     isempty(vidlist) && error("No video files found in $folder")
 
     geometries=[_v2_video_geometry(v) for v in vidlist]
-    lens_infos=_clicker_call(:_v2_gpmf_lens_infos,vidlist)   # gpmf_lens_info.py, all chapters in one call
+    lens_infos=_clicker_call(:_v2_gpmf_lens_infos,vidlist)   # one record per chapter
     date=_clicker_call(:_v2_recording_date,vidlist[1];creation_time=geometries[1].creation_time)
     selection=auto ? _clicker_call(:_v2_auto_select_profile,device,first(lens_infos),date;creation_time=geometries[1].creation_time) : nothing
     auto && foreach(w->@warn(w),selection.warnings)

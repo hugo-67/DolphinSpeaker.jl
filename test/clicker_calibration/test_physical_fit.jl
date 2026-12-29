@@ -1,7 +1,5 @@
 # Standalone native-Julia bounded tests. No real recording or annotation input.
-# JULIA_DEPOT_PATH=/home/spin/Documents/GitHub/DolphinSpeaker.jl/calibration_runs/clicker_20260209/20261030_v1/julia_depot:/home/spin/.julia \
-# /home/spin/.julia/juliaup/julia-1.12.6+0.x64.linux.gnu/bin/julia \
-# --startup-file=no --compiled-modules=no --project=/home/spin/Documents/GitHub/DolphinSpeaker.jl test_physical_fit.jl
+#   julia --project=. test/clicker_calibration/test_physical_fit.jl
 module PhysicalFitTests
 using Test, CSV, DataFrames, JSON, SHA, Dates, Statistics, LinearAlgebra, Random, Optim
 include(joinpath(@__DIR__,"..","..","src","clicker_calibration","support.jl"))

@@ -158,19 +158,18 @@ end
 
 """
     validity_summary_2(status_path; fps, bin_s=10.0, out_csv=<dir>/validity_summary.csv,
-                       out_png=<dir>/validity_summary.png, python=_v2_default_python(), title="") -> DataFrame
+                       out_png=<dir>/validity_summary.png, title="") -> DataFrame
 
 Time-binned validity of one run's detection pixels. Time = `frame / fps` (the 0-based overlay-video frame of the
 status CSV). One row per (bin, kind): `kind` is "all", plus each value of the status CSV's `kind` column when present.
 Columns: `bin_start_s, bin_end_s, kind, n_total`, `n_<status>` for every §5.4 status (plus `n_no_direction`,
 `n_nonfinite`, `n_other`), and `frac_ok`, `frac_outside_image`, `frac_no_pixel` (fraction of rows without a pixel).
-The PNG (stacked fractions over time, made by `tools/plot_validity_summary_2.py`) is skipped with a warning when
-Python/matplotlib is unavailable; `out_png=nothing` skips it.
+The PNG (stacked fractions over time) is drawn by src/validity_plot.jl; `out_png=nothing` skips it.
 """
 function validity_summary_2(status_path::AbstractString; fps::Real, bin_s::Real=10.0,
         out_csv=joinpath(dirname(abspath(status_path)), "validity_summary.csv"),
         out_png=joinpath(dirname(abspath(status_path)), "validity_summary.png"),
-        python=_v2_default_python(), title::AbstractString="")
+        title::AbstractString="")
     fps > 0 && bin_s > 0 || throw(ArgumentError("fps and bin_s must be positive"))
     st = CSV.read(status_path, DataFrame)
     st = st[_ps2_finite.(st.frame), :]
@@ -195,12 +194,9 @@ function validity_summary_2(status_path::AbstractString; fps::Real, bin_s::Real=
     df = DataFrame([c => [r[c] for r in rows] for c in cols])
     out_csv === nothing || (mkpath(dirname(abspath(out_csv))); CSV.write(out_csv, df))
     if out_png !== nothing && out_csv !== nothing
-        script = normpath(joinpath(@__DIR__, "..", "..", "tools", "plot_validity_summary_2.py"))
-        try
-            run(pipeline(`$python -I $script $out_csv $out_png --title $title`; stdout=devnull))
-        catch err
-            @warn "validity_summary_2: PNG not written ($out_png): $(sprint(showerror, err))"
-        end
+        isdefined(@__MODULE__, :plot_validity_summary) || Base.include(@__MODULE__, joinpath(@__DIR__, "..", "validity_plot.jl"))
+        draw = Base.invokelatest(getglobal, @__MODULE__, :plot_validity_summary)
+        Base.invokelatest(draw, String(out_csv), String(out_png); title=String(title))
     end
     return df
 end

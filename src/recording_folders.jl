@@ -1,11 +1,14 @@
 # Finds the recordings in a data folder: which folders hold a device's videos with their recorder files, and which
 # files belong to each. Only folder and file names are looked at, nothing is opened or written, and only Base is needed.
+# A folder that cannot be read is left out and logged (problem_log.jl).
 #
 # Folder names vary between sessions (Old_device, "Old device", Old_acoustics, New_device/A, New_device_A, or the files
 # directly in Acoustics), so a recording is recognised by its files:
 #   - a folder that holds both videos and recorder files, or
 #   - a folder with the subfolders GoPro/ (videos) and Recorder/ or Recording/ (sound).
 # The old device's IP camera writes .mkv; every other video is a GoPro's.
+
+isdefined(@__MODULE__, :attempt) || include(joinpath(@__DIR__, "problem_log.jl"))
 
 const VIDEO_EXTENSIONS = (".mkv", ".mp4", ".mov", ".avi")
 const RECORDER_EXTENSIONS = (".mat", ".wav", ".flac", ".aif", ".aiff", ".ogg", ".mp3")
@@ -96,11 +99,13 @@ end
     find_recordings(root; skip=load_skip_list()) -> (; recordings, left_out)
 
 Every recording in `root` and its subfolders, at any depth, and what was left out as `path => reason`: names in the skip
-list, folders whose recorder files have no video next to them, and device folders whose videos have no recorder files.
+list, folders whose recorder files have no video next to them, device folders whose videos have no recorder files, and
+folders that cannot be read (also logged as an error, with everything below them).
 """
 function find_recordings(root; skip=load_skip_list())
     recordings = Recording[]; left_out = Pair{String,String}[]
-    function scan(folder)
+    """Look into one folder. Returns the subfolders that are left to look into."""
+    function look_into(folder)
         files, subfolders = folder_entries(folder)
         for path in vcat(files, subfolders)
             is_skipped(basename(path), skip) && push!(left_out, path => "in the skip list")
@@ -123,7 +128,12 @@ function find_recordings(root; skip=load_skip_list())
         elseif !isempty(videos) && device_of(folder, videos) !== :New      # not the folders of drones and other cameras
             push!(left_out, folder => NO_RECORDER_FILES)
         end
-        foreach(scan, subfolders)
+        return subfolders
+    end
+    function scan(folder)
+        subfolders = attempt(() -> look_into(folder), "searching for recordings"; file=folder, skipped="this folder and everything below it",
+            failed=reason -> push!(left_out, folder => "cannot be read: $reason"))
+        foreach(scan, something(subfolders, String[]))
     end
     scan(root)
     return (; recordings, left_out)
@@ -148,4 +158,43 @@ function results_folders(recordings, root, output; mirror=false)
     sessions = [session_folder(r, root) for r in recordings]
     allequal(sessions) && return fill(output, length(recordings))
     return [joinpath(output, replace(below_root(session), '/' => '-', '\\' => '-')) for session in sessions]
+end
+
+"""The folder that names a recording's rig: its own, or the nearest one above it called A or B (A/2.Off is rig A)."""
+function named_folder(recording, root)
+    folder = recording.folder
+    while recording.device === :New && folder != root
+        device_of(folder, String[]) in (:A, :B) && return folder
+        folder = dirname(folder)
+    end
+    return recording.folder
+end
+
+"""One session: its data folder, the folder for results about the session as a whole, and all its recordings."""
+struct Session
+    folder::String
+    results::String
+    recordings::Vector{Recording}
+end
+
+"""
+    group_sessions(recordings, results, root, output; mirror=false) -> Vector{Session}
+
+The recordings that were made together, in the order given. The device folders of a session can lie at two levels
+(<session>/New_device and <session>/Acoustics/Old_device); a folder with a date in its name that holds the files itself
+is a session of its own. `results`: from `results_folders`; the session's own lie next to its device folders.
+"""
+function group_sessions(recordings, results, root, output; mirror=false)
+    function folder_of(r)
+        r.folder != root && occursin(r"\d{1,2}_\d{1,2}_\d{4}|\d{8}", basename(r.folder)) && return r.folder
+        folder = session_folder(Recording(named_folder(r, root), r.device), root)
+        return folder != root && plain_name(basename(folder)) == "acoustics" ? dirname(folder) : folder
+    end
+    folders = folder_of.(recordings); sessions = unique(folders)
+    return map(sessions) do folder
+        mine = findall(==(folder), folders); below = folder == root ? "" : relpath(folder, root)
+        place = mirror ? joinpath(output, below) : allequal(results[mine]) ? results[mine[1]] :
+            length(sessions) == 1 ? output : joinpath(output, replace(below, '/' => '-', '\\' => '-'))
+        Session(folder, place, recordings[mine])
+    end
 end

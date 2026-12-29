@@ -7,7 +7,7 @@ Newest entry first. The steps are those of [PLAN.md](PLAN.md), the evidence is i
 - **The tables here keep the column `Type`**, as all results so far. The next tool will use `Label`. `--label-column` changes the name, and your annotator reads both.
 - **`--device`** chooses the processor or the graphics card. Apple's graphics (`mps`) still need a test on a Mac.
 - **A correction: half of the marked Irrawaddy whistles are taken for dugongs** on a trip the tool has never heard, 193 of 392. My "quarter" counted all their sounds. The hearing part hears 91% of them, so only the naming has to learn.
-- **Next: one training command without an LLM**, tried on these whistles and on humpback dolphins. It gets its own folder, `improvements/marine_sound`, with its [plan](../../marine_sound/PLAN.md). Progress is reported there from now on.
+- **Next: one training command without an LLM**, tried on these whistles and on humpback dolphins. It gets its own folder, `improvements/marine_sound`, with its [plan](../../marine_sound/docs/PLAN.md). Progress is reported there from now on.
 
 ## 28 December, 09:15: everything is done, and nothing is running
 

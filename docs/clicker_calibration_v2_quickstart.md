@@ -117,7 +117,7 @@ res = run_contiguous_folders_multitdoa_2(folder; res_dir=res_dir)   # each folde
   - **To change them for the rest of the session**, set them after the setter:
     `set_rig_calibration!(:A); global rgb_bands = [[1000,25000],[25000,45000],[45000,80000]]`.
   - **For one run only:** `run_contiguous_folders_multitdoa_2(folder; res_dir, rgb_bands=[...], rgb_bands_tonal=[...])`.
-  - **Bands that don't fit the recording** (above half the sample rate, or empty) are cut or left out. You get a yellow warning and a line in `<results>/error.txt`; the run goes on.
+  - **Bands that don't fit the recording** (above half the sample rate, or empty) are cut or left out. You get a yellow warning, also in `warning.md` in the results folder; the run goes on.
   - **Record:** `calibration_used.json` → `colour_bands` shows what was used.
   - **To compare band sets** on your own clicks, use `tools/analysis/rgb_bands_click_colours.ipynb`.
   - **All analysis settings** are listed in `config/analysis_settings.template.json` (documentation only).
@@ -158,10 +158,13 @@ res = run_contiguous_folders_multitdoa_2(folder; res_dir=res_dir)   # each folde
     - `clicktrain_params`: sections merged into `params.toml` (a Dict, a NamedTuple or a path to a params.toml), e.g.
       `(decisions=(close_copies="echo",),)`; every parameter is in the skill's `references/parameters.md`;
     - `click_features_kw`: keywords of the feature step, e.g. `(; channels=[1,2,3,4], ref_channel=4, max_tdoa_s=0.19e-3)`;
-    - `clicktrain_python`: the Python to use (default `"python3"`; it needs Python 3.11+ with numpy, pandas and numba).
+    - `clicktrain_python`: the Python to use (default: the project's own, set up by itself when needed, see
+      [python_environment.md](python_environment.md); another one needs Python 3.11+ with numpy, pandas, numba and tabulate).
   - Command line: `julia --project=. --threads=auto src/run_multitdoa_3.jl A --folder <recording folder> <results folder> --click-trains`
     (all flags in the script's header).
-  - A failure in this step is a warning: the CSVs stay, `calibration_used.json` gets `click_trains_error` and the
+  - A recording with fewer than 200 clicks (`inputs.min_detections`) gets 0 trains and an empty label file, because that is
+    too few to look for trains; `warning.md` says so.
+  - A failure in this step is written to `error.md`, the CSVs stay, `calibration_used.json` gets `click_trains_error` and the
     status `completed_with_errors`. Otherwise `calibration_used.json` → `click_trains` records the settings, files and
     counts.
   - Decoded sound files (non-WAV recorders) are kept until this step has read them, then removed as before.

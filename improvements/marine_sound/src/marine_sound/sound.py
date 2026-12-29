@@ -7,6 +7,7 @@
 `scramble` destroys every tone and keeps each swell and snap of the same minutes. What is still heard then, noise alone can do.
 """
 import math
+import os
 
 import torch
 import torch.nn.functional as F
@@ -14,7 +15,7 @@ import torch.nn.functional as F
 SR = 48000
 WIN, HOP = 1024, 256
 DF, FRAME = SR / WIN, HOP / SR                                       # Hz per bin, seconds per frame
-B0, BINS = 12, 288                                                   # 562 Hz to 14.0 kHz
+B0, BINS = 12, int(os.environ.get("MARINE_SOUND_BINS", 288))         # 562 Hz to 14.0 kHz. 480 bins reach 23 kHz: a trial, see docs/PLAN.md. A multiple of 16
 LOOK = WIN / 6                                                       # power of a unit-amplitude tone in one Hann look, in noise units
 LN2 = math.log(2)
 

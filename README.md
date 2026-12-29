@@ -1,242 +1,98 @@
-# Dolphin Speaker Localization
-<!--- 
-[![Stable](https://img.shields.io/badge/docs-stable-blue.svg)](https://juliaci.github.io/PkgTemplates.jl/stable)
-[![Dev](https://img.shields.io/badge/docs-dev-blue.svg)](https://juliaci.github.io/PkgTemplates.jl/dev)
-[![CI](https://github.com/JuliaCI/PkgTemplates.jl/actions/workflows/CI.yml/badge.svg?branch=master)](https://github.com/JuliaCI/PkgTemplates.jl/actions/workflows/CI.yml?query=branch%3Amaster)
-[![Codecov](https://codecov.io/gh/JuliaCI/PkgTemplates.jl/branch/master/graph/badge.svg?token=WsGRSymBmZ)](https://codecov.io/gh/JuliaCI/PkgTemplates.jl)
-[![Code Style: Blue](https://img.shields.io/badge/code%20style-blue-4495d1.svg)](https://github.com/invenia/BlueStyle)
-[![ColPrac: Contributor Guide on Collaborative Practices for Community Packages](https://img.shields.io/badge/ColPrac-Contributor%20Guide-blueviolet)](https://github.com/SciML/ColPrac)
+# DolphinSpeaker
 
-**PkgTemplates creates new Julia packages in an easy, repeatable, and customizable way.**
---->
-## 1. Installation
-### Install Julia runtime:  
-https://julialang.org/downloads/  
-https://julialang.org/downloads/platform
+Shows **where in the video a dolphin sound comes from**. A camera and several hydrophones record together; the program finds clicks and whistles in
+the sound, works out the direction each came from, and marks that place in the video.
 
-### Install this software with the Julia package manager [Pkg](https://pkgdocs.julialang.org/), just like any other registered Julia package:
-1. start Julia software
-1. Press "]" key
-1.
+It also calibrates such rigs, puts several rigs on one clock, groups clicks into click trains, and finds dugong calls and dolphin
+whistles in recordings from a single hydrophone.
+
+## Start here
+
+Install [Julia 1.12](https://julialang.org/downloads/) and [ffmpeg](https://ffmpeg.org/download.html), then:
+
 ```
-add https://github.com/AbelHo/DolphinSpeaker.jl#temp_commit
+git clone -b dev2 https://github.com/AbelHo/DolphinSpeaker.jl
+cd DolphinSpeaker.jl
+julia --project=. -e "using Pkg; Pkg.instantiate()"
 ```
 
-3. to include transparency for signal strength display:
-```
-add https://github.com/norpadon/ImageDraw.jl#norpadon/opacity
-```  
+See what would be processed, then process it. The recordings are only read, never changed:
 
-4. to go back to normal mode, press "backspace"
-
-## 2. Update software
-1. Press "]" key
-2.
 ```
-update
-```
-<div style="page-break-after: always;"></div>
-
-## 3. Usage
-### 3.1 Initialize
-```
-using DolphinSpeaker
+julia --project=. --threads=auto src/runners.jl "<session folder>" "<results folder>" --dry-run
+julia --project=. --threads=auto src/runners.jl "<session folder>" "<results folder>"
 ```
 
-### 4. Data Processing
+**[QUICKSTART.md](QUICKSTART.md)** has the commands for every use below, for Linux, Mac and Windows.
 
-#### 4.1 Convert .mat to .flac audio file
-Format:
-```
-mat2flac(input_folderpath; outfilepath=output_folderpath)
-```
-Example:
-```
-mat2flac("/Users/abel/Documents/data/calf/Clicktest/20190913"; outfilepath="/Users/abel/Documents/data/calf/Clicktest/20190913/flac")
-```
+## What do you want to do?
 
-#### 4.2 Convert .bin to .flac audio file
-Assumes Sampling Rate of _500kHz_ and _Float64/double_ precision data .bin binary file. 
-Usage same as all the ```mat2flac``` examples, just change the command to ```bin2flac(...)``` & ```bin2flac_check(...)``` instead
+| | Quick start | All details |
+|---|---|---|
+| Process a session, or hundreds overnight | [2](QUICKSTART.md#2-process-a-session), [3](QUICKSTART.md#3-process-many-sessions-overnight) | [session_runner.md](docs/session_runner.md) |
+| Put all rigs of a session on one clock | [4](QUICKSTART.md#4-put-all-rigs-of-a-session-on-one-clock) | [session_sync_format.md](docs/session_sync_format.md) |
+| Group clicks into click trains | [5](QUICKSTART.md#5-find-click-trains) | [click-train method](improvements/clicktrain_light_skill_20261210/README.md) |
+| Play video and recorder sound in sync | [6](QUICKSTART.md#6-play-video-and-sound-in-sync) | [sync_guide.md](docs/sync_guide.md) |
+| Calibrate a rig, or add a new one | [7](QUICKSTART.md#7-calibrate-a-rig) | [calibration quick start](docs/clicker_calibration_v2_quickstart.md), [one page for biologists](docs/calibrate_rig_biologist_guide.md) |
+| Find dugong calls and dolphin whistles | [8](QUICKSTART.md#8-find-dugong-calls-and-dolphin-whistles) | [marine-sound](improvements/marine_sound/README.md) |
+| Convert recordings to FLAC | [9](QUICKSTART.md#9-convert-recordings-to-flac) | |
+| Draw your own marks on a video | [10](QUICKSTART.md#10-draw-marks-on-a-video) | [overlay_annotations_features.md](docs/overlay_annotations_features.md) |
+| Call it from your own Julia code | [11](QUICKSTART.md#11-use-it-from-julia) | [calibration profiles](src/clicker_calibration/calibrations/README.md) |
 
-#### 4.3 Change Audio File Metadata
-Execute these commands to change the metadata parameter before running flac conversion
-```
-DolphinSpeaker.FILE_device_ID = "ophk_acoustic_D1.2.0"
-```
-```
-DolphinSpeaker.FILE_location_ID = "MMBRC_pool2"
-```
-```
-DolphinSpeaker.FILE_gain_setting = "0011"
-```
-<div style="page-break-after: always;"></div>
+## How it works
 
-##### 4.3.1 Example Audio File with Metadata
-![example_audio-metadata.jpg](img/example_audio-metadata.jpg)
-
-<div style="page-break-after: always;"></div>
-
-#### 4.4 Process and overlay one set of video and acoustic recording, provided to results directory/folder
-format:
 ```
-process_one_set(vidfname, aufname, res_dir)
-```
-Example:
-```
-process_one_set("/Users/abel/Documents/data/calf/Clicktest/20231129/20231129_15.20.54_log.mkv", "/Users/abel/Documents/data/calf/Clicktest/20231129/20231129_15.20.54_log.flac", "/Users/abel/Documents/data_res/calf/temp/test_laptop")
+find the recordings → choose rig and calibration → line up camera and recorder → find clicks and whistles
+   → time differences between the hydrophones → direction → place in the picture → tables, labels, video
 ```
 
-#### 4.5 Process entire folder automatically
-##### All devices of a session, or of many sessions
-Finds the recordings of the GoPro rigs (A, B) and the old device below a folder, and never writes to the data folder. See [docs/session_runner.md](docs/session_runner.md). How camera and recorder are synchronized, what each output file holds and how to build a viewer on them: [docs/sync_guide.md](docs/sync_guide.md). Several rigs on one clock: [docs/session_sync_format.md](docs/session_sync_format.md).
-```
-julia --project=. --threads=auto src/runners.jl "/path/to/session" "/path/to/results" --dry-run
-julia --project=. --threads=auto src/runners.jl "/path/to/session" "/path/to/results"
-```
+Known rigs: **A** and **B** (GoPro with a 3-hydrophone recorder) and the **old device**. Other rigs can be added in the calibration app.
 
-##### Old Device
-format:
-```
-process_folder(foldername; outfolder=res_dir)
-```
-Example:
-```
-process_folder("/Users/abel/Documents/data/calf/Clicktest/20231129"; outfolder="/Users/abel/Documents/data_res/calf/temp")
-```
-![process_folder](img/process_folder.jpg)
-<div style="page-break-after: always;"></div>
+## Where things are
 
-##### New Device
-Change setting for new device(D3):
-```
-set_device__ophk_acoustic_D3()
-```
-Clicker-calibrated D3 devices A/B (see [docs/clicker_calibration.md](docs/clicker_calibration.md)):
-```
-set_device__ophk_acoustic_D3_clicker_A()   # or set_device__ophk_acoustic_D3_clicker_B()
-```
+| Folder or file | |
+|---|---|
+| [src/runners.jl](src/runners.jl) | **the main program**: finds and processes recordings |
+| [src/run_multitdoa_2.jl](src/run_multitdoa_2.jl) | processes one recording: detection, direction, results |
+| [src/sync_rigs.jl](src/sync_rigs.jl), [sync_xdevice/](sync_xdevice/README.md) | several rigs on one clock, in Julia and as a Python package |
+| [src/clicker_calibration/](src/clicker_calibration/calibrations/README.md) | calibration and the installed calibration profiles |
+| [tools/calibrate_rig_app.py](tools/calibrate_rig_app.py), [tools/launchers/](tools/launchers/SETUP.md) | the calibration app and how to install it |
+| [tools/web/sync_player.js](tools/web/sync_player.js) | plays camera files and recorder files in sync in a browser |
+| [scripts/](scripts) | helpers, e.g. [run_batch.jl](scripts/run_batch.jl) for long batches and [compare_results.jl](scripts/compare_results.jl) |
+| [config/](config/README.md), [rigs/](rigs) | settings, the list of folders to skip, rig files |
+| [improvements/](improvements) | research and new methods, a folder per topic |
+| [notebooks/](notebooks) | worked examples about clocks and sync |
+| [reviews/](reviews) | plans, reviews and hand-offs of the development |
+| [test/](test/README.md) | the tests |
+| [.agents/skills/](.agents/skills) | instructions for AI agents: [run the analysis](.agents/skills/run-dolphin-analysis/SKILL.md) |
 
-Process data:
-```
-run_contiguous_folders("/folder/path"; res_dir = "/result/folder/path")
-```
+## Documents
 
-Process data in batch:
-```
-folder_list = ["/parent/folder/path1", "/parent/folder/path2", "/parent/folder/path3"]
-run_contiguous_folders(folder_list; res_dir = "/result/parent/folder/path")
-```
+**Processing and results**
+- [session_runner.md](docs/session_runner.md): the runner, its options, what `error.md` and `warning.md` mean
+- [sync_guide.md](docs/sync_guide.md): how recordings are lined up, every output file, how exact it is
+- [sync_delay.md](docs/sync_delay.md) (one rig) and [session_sync_format.md](docs/session_sync_format.md) (all rigs): the two sync tables
+- [sync_browser.md](docs/sync_browser.md): the browser player; [multi_rig_viewer.md](docs/multi_rig_viewer.md): the task for a viewer of several rigs
 
-###### Additional Functionalities:  
-1. Detection marker settings, eg: red and 0.5 alpha transparency -> default_color="red@0.5"  
-```
-run_contiguous_folders("/folder/path"; res_dir = "/result/folder/path", default_color="red@0.5")
-``` 
+**Calibration**
+- [clicker_calibration_v2_quickstart.md](docs/clicker_calibration_v2_quickstart.md): record, calibrate, use
+- [calibrate_rig_driver.md](docs/calibrate_rig_driver.md), [calibrate_rig_contract.md](docs/calibrate_rig_contract.md), [calibrate_rig_sync.md](docs/calibrate_rig_sync.md): command line, file formats, sync methods
+- [clicker_calibration_v2_process.md](docs/clicker_calibration_v2_process.md), [clicker_calibration_v2_handoff.md](docs/clicker_calibration_v2_handoff.md): what was found and decided
 
-2. when not set, the color will depends on the sound frequency content, it can be set by specifying rgb_bands in frequency bands(Hz):  
-```
-rgb_bands=[[1000,30000], [30000,60000], [60000,96000]]
-```
+**Dugongs**
+- [dugong_research_map.md](docs/dugong_research_map.md): where all dugong work is
 
-3. Add spectrogram visualization:
-```
-run_contiguous_folders("/path/to/data/folder"; res_dir="/path/to/results", flag_spectro=true)
-```
+**Development**
+- [testing.md](docs/testing.md): run and add tests
+- [python_environment.md](docs/python_environment.md): what needs Python, and how to set it up
 
+**Older, kept for reference**
+- [README_old.md](README_old.md): the README before December 2026, with the first functions (`process_folder`, `run_contiguous_folders`) and their settings
+- [clicker_calibration.md](docs/clicker_calibration.md) and [its quick start](docs/clicker_calibration_quickstart.md): the first calibration workflow, replaced by v2
+- [hydromoth_dugong_tonal.md](docs/hydromoth_dugong_tonal.md): the first dugong detector, replaced by marine-sound
+- [sync_drift_study.md](docs/sync_drift_study.md): how to repeat the study of the clocks
 
-### 5. Advance
-#### 5.1 Display conversion error results clearly
-```
-mat2flac_check(input_folderpath; outfilepath=output_folderpath)
-```
+## Good to know
 
-#### 5.2 Delete original input files(if conversion error is negligible)
-```
-mat2flac_check(input_folderpath; outfilepath=output_folderpath, remove_original=true)
-```
-
-#### 5.3 Convert to flac and output to the same filepath as input_folder
-```
-mat2flac_check(input_folderpath; outfilepath=:inplace)
-```
-1. Convert to flac and output to the same filepath as input_folder
-2. Delete original input files(if conversion error is negligible)
-```
-mat2flac_check(input_folderpath; outfilepath=:inplace, remove_original=true)
-```
-
-#### 5.4 Changing Parameters
-click threshold(eg: 4, default is 9):
-```
-DolphinSpeaker.impulsive_autothreshold_median_ratio = 4
-```
-frequency filter(eg: filtering to use only 5000Hz ~ 180,000Hz):
-```
-DolphinSpeaker.impulsive_band_pass = [5000, 180_000]
-```
-
-change settings for clicker detection:
-```
-DolphinSpeaker.set_device__hk_clicker()
-```
-
-change hydrophone location:  
-eg: hydrophones at [-1;0;0], [0;-1;0], [1;0;0], where [x;y;z] is the x,y,z coordinates of each hydrophone
-```
-DolphinSpeaker.rx_vect = [[-1;0;0] [0;-1;0] [1;0;0]]
-```
-
-change camera field of view:  
-eg: camera has a field of view of 80° in the x-axis and 40° in the y-axis
-```
- DolphinSpeaker.fov_angle = [80; 40]
-```
-
-#### 5.5 Spectrogram visualization
-
-This release adds an optional scrolling spectrogram visualization that can be generated and stacked under the annotated video output. It uses FFmpeg's `showspectrum` filter to produce a color spectrogram synchronized with the audio.
-
-Requirements
-- A working `ffmpeg`/`ffprobe` on PATH (the package uses them via FFMPEG.jl / system fallback).
-
-Simple (one-line) usage
-```
-using DolphinSpeaker
-run_contiguous_folders("/path/to/data/folder"; res_dir="/path/to/results", flag_spectro=true)
-```
-This will: 1) create the spectrogram video for the recorded audio, 2) create the overlaid video with detection boxes, and 3) combine them (main video above, spectrogram strip below) into the final muxed output saved in the results folder.
-
-Detailed / full-feature usage
-
-- Enable and configure spectrogram height (pixels):
-```
-run_contiguous_folders("/path/to/data"; res_dir="/path/to/results", flag_spectro=true, spectro_height=200)
-```
-
-- Create the spectrogram manually (useful for debugging or custom workflows):
-```
-using DolphinSpeaker
-audlist = ["/path/to/rec1.flac", "/path/to/rec2.flac"]
-spectro_out = "/path/to/results/session_spectro.mp4"
-# delays should match the video->audio sync offset (seconds)
-create_spectro_video(audlist, spectro_out; delays=0.0, vid_width=1920, vid_fps=30.0, spectro_height=200, channel=1)
-```
-
-- Combine an already-created overlaid video with an existing spectrogram video (manual combine):
-```
-# newvidname = overlaid video (video-only or with internal audio)
-# audlist is the audio(s) used for muxing
-combine_vidau("/path/to/overlaid_video.mkv", audlist; vidau_syncdiff=0.0, spectro_vidpath="/path/to/session_spectro.mp4")
-```
-
-Tips and verification
-- If you want to quickly verify the stacked output, extract a frame with ffmpeg:
-```bash
-ffmpeg -ss 00:02:00 -i /path/to/final_combined_normalized-audio.mp4 -frames:v 1 verify_frame.png
-```
-- If spectrogram frames look stretched or have the wrong width/fps, pass matching `vid_width` and `vid_fps` to `create_spectro_video` so the spectrogram matches the main video width and frame rate.
-
-If you want this documented as a short example script in the repository, tell me where you'd like it and I can add one under `examples/`.
-
-
+- Developed and tested on Linux. The runner has also been used on a Mac. Windows instructions are there, but nobody has tried them yet.
+- Licence: [MIT](LICENSE).

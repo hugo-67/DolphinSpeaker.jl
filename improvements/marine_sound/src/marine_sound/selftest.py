@@ -5,16 +5,19 @@ to two hours of sound, 24 pieces of five minutes spread evenly over all recordin
 background as then, and fainter. Each sequence is judged as if only it had been added. The same pieces are also heard with every tone
 destroyed: what is still listed there, noise alone can do.
 
-Used by report.py. What was heard is kept in RESULTS/selftest.npz, so another naming model or setting takes seconds.
+Used by report.py, and by gate.py for every place and trip that a model is tested on. What was heard is kept in RESULTS/selftest.npz, so another naming
+model or setting takes seconds.
 """
 from concurrent.futures import ThreadPoolExecutor
+from hashlib import sha256
+from pathlib import Path
 
 import numpy as np
 import soundfile as sf
 import torch
 
 from . import WEIGHTS, around, beside, computer, describe, ear, hear, name as N, near, one_call
-from .sound import HOP, LOOK, SR, scramble
+from .sound import BINS, HOP, LOOK, SR, scramble
 
 OWN = len(describe.NAMES)
 KNOWN = WEIGHTS / "known_calls.npz"
@@ -151,12 +154,26 @@ def run(files, heard, ear_file, channel=1, say=print):
                 rows=np.array(rows, np.float32).reshape(len(rows), len(N.FEATURES)))
 
 
+def kept(results, files, base, heard, ear_file, channel=1, say=print):
+    """The self-test of these recordings from RESULTS/selftest.npz. If it is not there, or was made with other recordings or another hearing model, it is made now. None if all are shorter than a minute."""
+    path, made_with, names = Path(results) / "selftest.npz", sha256(Path(ear_file).read_bytes() + KNOWN.read_bytes()).hexdigest()[:12] + f"-{BINS}" * (BINS != 288), [str(p.relative_to(base)) for p in files]
+    z = dict(np.load(path)) if path.exists() else {}
+    if str(z.get("made_with")) != made_with or list(z["recordings"]) != names:
+        if not spread([float(heard(p)["seconds"]) for p in files]):
+            return None
+        say("adding known dugong calls to pieces of the recordings, and destroying the tones in them:")
+        z = dict(run(files, heard, ear_file, channel, say), made_with=made_with, recordings=np.array(names))
+        path.parent.mkdir(parents=True, exist_ok=True)
+        np.savez_compressed(path, **z)
+    return z
+
+
 def judge(kept, names, cut):
     """What this naming model lists at this cut: for each added call 'dugong', 'either', 'dolphin', 'heard' or 'missed', and the number of dugong lines in noise alone."""
     rows, call = kept["rows"], kept["call"]
-    kind = np.where(kept["flat"], N.OTHER, N.who(N.chances(names, rows), cut)) if len(rows) else np.zeros(0, int)
+    kind = np.where(kept["flat"], N.NEITHER, N.who(N.chances(names, rows), cut, names["species"])) if len(rows) else np.zeros(0, "U1")
     out = np.full(len(kept["kind"]), "missed", "U7")
     out[call[call >= 0]] = "heard"
-    for what, name in ((N.DOLPHIN, "dolphin"), (N.EITHER, "either"), (N.DUGONG, "dugong")):          # the best of its lines counts
-        out[call[(call >= 0) & (kind == what)]] = name
+    for those, name in ((kind != N.NEITHER, "dolphin"), (np.char.endswith(kind, N.OR_DUGONG), "either"), (kind == N.DUGONG, "dugong")):          # the best of its lines counts
+        out[call[(call >= 0) & those]] = name
     return out, int(((call < 0) & (kind == N.DUGONG)).sum())

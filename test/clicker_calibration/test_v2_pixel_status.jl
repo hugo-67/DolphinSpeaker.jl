@@ -90,7 +90,7 @@ v2_scratch() do dir
             @test all_.frac_ok[1] == 0.5 && all_.frac_no_pixel == [0.0, 1.0, 1.0, 1.0]
             @test Set(df.kind) == Set(["all", "impulsive", "tonal"]) && sum(df.n_total[df.kind .== "tonal"]) == 3
             @test isfile(joinpath(dir, "validity_summary.csv"))
-            isfile(C._v2_default_python()) && @test isfile(joinpath(dir, "validity_summary.png"))
+            @test filesize(joinpath(dir, "validity_summary.png")) > 10_000                 # drawn in Julia, no Python
         end
     end
 end

@@ -156,10 +156,11 @@ response or nginx do. GoPro files have 4 GB: stream them, never load them into m
 | | 16 Dec 2026, three rigs |
 |---|---|
 | Session folder | `/media/spin/anas2/data/calf/upload/TT-shape/7males/03. 16_12_2026/Acoustics` |
-| Results | `/media/spin/anas2/data/calf/upload/results/new_20261223`: `A`, `B`, and `Old_device_temp` instead of `Old_device` |
+| Results | `/media/spin/anas2/data/calf/upload/results/20261216_runner_sync_rigs`: `A`, `B`, `Old_device`, made by one runner call with `--sync-rigs` |
 | `session_sync.csv` | already in that results folder |
 
-- `Old_device_temp` has only five of the six recordings: the last has no row in `sync_delay.csv`. A good test for an incomplete session.
+- The last old-device video (`20261214_16.03.47_log.mkv`) was cut off while recording: 99.9 s of good pictures, but no duration in its header. Do not rely on the duration that the file or the browser gives.
+- To test an incomplete session, use `/media/spin/anas2/data/calf/upload/results/new_20261223`: its old-device folder is called `Old_device_temp`, and that last recording has no row in `sync_delay.csv`.
 - Ignore the session's `od2` folder: the same old-device recordings as `.mat`, and a tap test.
 - More three-rig sessions, sound and video but no runner results yet: `/media/spin/anas2/data/calf/upload/TT-shape/TDA_06022026`.
 - The external drive is slow (about 150 MB/s) and shared. Copy what you test with, or use playback copies on the internal disk.

@@ -47,10 +47,10 @@ The [manual](../20261212_signal_machine/USAGE.md) has the commands.
 
 ## What helps next
 
-No step of this plan is open. The next task has [its own plan](../../marine_sound/PLAN.md). What helps most besides is recordings, not annotation:
+No step of this plan is open. The next task has [its own plan](../../marine_sound/docs/PLAN.md). What helps most besides is recordings, not annotation:
 
 1. **The next deployment at your site or a new one**, at least 20 hours, better 30. It is the only real test left. April chose the settings, June has been looked at, and the places without dugongs chose version 3.
-2. **Irrawaddy dolphins.** On a trip the tool has never heard, about a quarter of their sounds, and half of the marked whistles, are listed as dugongs, and there are only 1.3 hours of them on the drive. The 392 whistles already marked there are the first case for the [training command](../../marine_sound/PLAN.md), which is the next task. More trips would show whether it worked.
+2. **Irrawaddy dolphins.** On a trip the tool has never heard, about a quarter of their sounds, and half of the marked whistles, are listed as dugongs, and there are only 1.3 hours of them on the drive. The 392 whistles already marked there are the first case for the [training command](../../marine_sound/docs/PLAN.md), which is the next task. More trips would show whether it worked.
 3. **Any other place without dugongs.** The tool gets better with each one. Teaching it again takes about an hour of computing and nobody's ears.
 
 **Later: single low whistles.** At your site they are about 1% of the list. Neither pitch nor company tells them from trills. Dolphins also make clicks and burst pulses, and those near a whistle could give them away.

@@ -59,4 +59,7 @@ In `05_sound_sync/` (Python with numpy, scipy, soundfile, h5py). `CALF_DATA` = d
   hear the lighter; the camera sees it. Later in all four sessions (13-31 min) everything still lines up within 9 ms.
 - Step 2 (LED finder) done: measures the picture lag where the LEDs are clearly visible (24 of 33 presses), never wrong where it answered, but only
   2 of 9 on unseen sessions (sun, weak battery, lighter hidden). Lining up the rigs does not need it, so it stays a separate tool.
-- Step 4 (Julia) in progress.
+- Step 4 done: `src/sync_rigs.jl` (Julia, the default) and `sync_xdevice/` (Python), written separately after the same method. They agree on all 88
+  recorder files of the 11 sessions: same verdicts, starts within 2.1 ms. Both write `docs/session_sync_format.md`.
+- Known error of this prototype, corrected in both: it loses 2.4 ms at every boundary between recorder files, so later old-device files start up
+  to 5 ms too early here.

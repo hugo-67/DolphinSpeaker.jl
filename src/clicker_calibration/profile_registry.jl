@@ -113,7 +113,7 @@ end
 """
     _v2_auto_select_profile(device, lens_info, recording_date; creation_time=nothing, registry_path)
 
-`select_profile_v2` driven by one `gpmf_lens_info.py` record (the first chapter). Returns
+`select_profile_v2` driven by one `gopro_info` record (the first chapter). Returns
 `(path, entry, warnings, record)`; `record` is what the runner writes to `calibration_used.json`.
 `creation_time` is the video's tag; without a usable one the date came from the file mtime, which is warned.
 """

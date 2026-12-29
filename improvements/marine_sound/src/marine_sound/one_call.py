@@ -1,6 +1,6 @@
 """Which heard lines make up one call, and which are machine tones.
 
-One heard line is one call (Abel, 27 December 2026). Lines are joined when they
+One heard line is one call (the owner, 27 December 2026). Lines are joined when they
   - run together at the same pitch, or at two or three times the pitch: harmonics,
   - follow each other without a gap at the same pitch,
   - are trills at the same pitch with a pause of at most half a second.

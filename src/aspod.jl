@@ -163,26 +163,18 @@ end
 # vidfname = splitext(aufname)[1]*".mkv"
 # res_dir = "/Users/abel/Documents/data_res/calf/coop/20231128_test-20231215_tt2"
 # 2026-12-10: problems with the dot colour bands are said once per results folder: a yellow warning in the log and a
-# line in <res_dir>/error.txt. A Set of (folder, message) pairs already said, kept across calls (files, blocks).
+# entry in warning.md (problem_log.jl). A Set of (folder, message) pairs already said, kept across calls (files, blocks).
 isdefined(@__MODULE__, :RGB_BANDS_REPORTED) || (RGB_BANDS_REPORTED = Set{Tuple{String,String}}())
 
-"""Warn about colour-band problems `msgs` (from `check_rgb_bands`) once per results folder and add them to
-`<res_dir>/error.txt`; the run goes on (the colours are cut or set to 0, never NaN)."""
+"""Warn about colour-band problems `msgs` (from `check_rgb_bands`) once per results folder, also in the `warning.md` of
+the run, or of `res_dir` when no run is going on; the run goes on (the colours are cut or set to 0, never NaN)."""
 function report_rgb_bands(msgs, res_dir, aufname)
     folder = res_dir === nothing || isempty(res_dir) ? "" : abspath(res_dir)
     for m in msgs
         (folder, m) in RGB_BANDS_REPORTED && continue
         push!(RGB_BANDS_REPORTED, (folder, m))
-        @warn "Dot colours: $m"
-        isempty(folder) && continue
-        try
-            mkpath(folder)
-            open(joinpath(folder, "error.txt"), "a") do io
-                println(io, "$(Dates.format(Dates.now(), "yyyy-mm-dd HH:MM:SS"))  $(basename(string(aufname)))  dot colours: $m")
-            end
-        catch err
-            @warn "could not write error.txt in $folder" exception=err
-        end
+        warn() = log_warning("Dot colours: $m"; file=string(aufname))
+        isempty(folder) ? warn() : with_problem_log(warn, folder)
     end
     return nothing
 end
@@ -191,7 +183,7 @@ function process_detections(aufname, vidfname; res_dir=nothing, flag_color=true,
         rgb_bands=rgb_bands, rgb_bands_tonal=rgb_bands_tonal, rgb_report_dir=res_dir, kwargs...)
     # 2026-12-10: dot colour bands from the config.jl globals (or these keywords); whistles use rgb_bands when
     # rgb_bands_tonal is nothing. Bands that do not fit the recording are cut or skipped, with a warning and a line
-    # in <rgb_report_dir>/error.txt (default res_dir; report_rgb_bands); the colours themselves never become NaN (sig2rgb).
+    # in warning.md (of the run, else in <rgb_report_dir>, default res_dir; report_rgb_bands); the colours themselves never become NaN (sig2rgb).
     processed_skip_flag = false
     @info aufname
     data, fs, nbits, opt, timestamp = readAudio(aufname)

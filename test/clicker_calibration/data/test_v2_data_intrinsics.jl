@@ -1,3 +1,4 @@
+# test-group: data
 # DATA CHECK: A's measured checkerboard intrinsics: coverage regions as tools/checkerboard_coverage_check.py
 # reports them, and superview2d round trips on the measured parameters. From smoke t3_final_candidates/t3_sv2d.
 # Needs: calibration_records/intrinsics/A/{hs_eis,hs_boost__2025-09,off,hs_boost}/intrinsics.json (committed copies;

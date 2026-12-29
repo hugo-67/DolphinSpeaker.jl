@@ -308,7 +308,7 @@
       "adaptive_memory": "choose the number of files at once from the free memory",
       "allow_constant_fallback": "true: use one constant delay when the sync fails",
       "chunk_overlap_s": "overlap between blocks (s)",
-      "chunk_s": "block length (s) for long WAV files; auto = 3-minute blocks; null = whole files",
+      "chunk_s": "block length (s); auto = a fixed rule: 180 s blocks for files longer than 225 s; null or Inf = whole files; set it in config/runner_settings.json or with --chunk-s",
       "closure_max": "3-hydrophone delay consistency limit (samples) for the gated methods",
       "detection_types": "1 clicks, 2 whistles",
       "flag_shape": "shape of the dots of clicks that fail the consistency check",
